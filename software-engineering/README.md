@@ -37,7 +37,7 @@ graph TD
 
 ### 🎓 Courses
 *   **[Flagship Masterclass]** **[The Modern Software Architect: Master Curriculum](courses/master-course-curriculum.md)**
-    *   *Description*: A unified 20-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Harness Engineering, Agentic AI, MCP, LangGraph, the AI-Native SDLC, and AI Technical Due Diligence for Founders & Investors.
+    *   *Description*: A unified 21-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Harness Engineering, AI Software Factories, Agentic AI, MCP, LangGraph, the AI-Native SDLC, and AI Technical Due Diligence for Founders & Investors.
     *   *Status*: 📋 Master Program Defined
 *   **[Active]** **[Harness Engineering: Designing Reliable Agent Runtimes](courses/agentic-ai/harness-engineering/content/index.md)**
     *   *Description*: The shared foundational discipline of building the execution environment around any LLM—covering context engineering & compaction, bounded execution loops, tool sandboxing, deterministic verification loops, and trajectory replay harnesses.

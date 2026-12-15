@@ -17,6 +17,7 @@ By the end of this course, students will be able to:
 5.  **Build** a robust "safety net" using compilers and self-healing test pipelines to guide agentic code generation.
 6.  **Manage** and operate multi-agent systems where humans take on the role of system architect and code reviewer.
 7.  **Scale** AI-native dev patterns to enterprise teams under strict security and code ownership constraints.
+8.  **Design** an end-to-end **AI Software Factory** using headless sandboxed agents, holdout verification suites, and Light vs. Dark factory governance.
 
 ---
 
@@ -38,6 +39,7 @@ By the end of this course, students will be able to:
 | **Module 5** | **The Safety Net: AI-Native Testing & Verification** | Self-healing pipelines, Continuous Verification | [Module 5 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/ai-native-sdlc/modules/module-5-verification.md) |
 | **Module 6** | **The Future: Multi-Agent Teams & Systems** | Multi-agent orchestration, The Human Director | [Module 6 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/ai-native-sdlc/modules/module-6-future.md) |
 | **Module 7** | **Enterprise vs. Personal AI Teams** | Git merge conflicts, shared rulesets, security | [Module 7 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/ai-native-sdlc/modules/module-7-enterprise.md) |
+| **Module 8** | **The AI Software Factory** | Headless delivery, Light vs. Dark factories, holdout verification, comprehension debt | [Module 8 Guide](modules/module-8-software-factory.md) |
 
 ---
 
