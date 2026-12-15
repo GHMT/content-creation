@@ -24,6 +24,7 @@ Without sound architectural boundaries, AI coding agents generate unmaintainable
   * **Software Engineers & Senior Developers** transitioning from manual coding to system architecture and agent orchestration.
   * **Tech Leads & Software Architects** establishing development standards, developer tooling, and AI-native pipelines.
   * **Founders & Technical Product Managers** building next-generation agentic platforms (AaaS) and AI-augmented software products.
+  * **Investors (VCs, Angels & Technical Diligence Partners)** evaluating AI startup architectures, tokenomics, defensibility moats, and enterprise readiness.
 * **Prerequisites**:
   * Solid working knowledge of at least one backend or full-stack language (Python, TypeScript/JavaScript, Go, Java, or C#).
   * Fundamental understanding of web architecture, databases, and Git.
@@ -39,6 +40,7 @@ graph TD
     classDef sdlc fill:#10b981,stroke:#047857,color:#fff,stroke-width:2px;
     classDef agent fill:#8b5cf6,stroke:#6d28d9,color:#fff,stroke-width:2px;
     classDef ops fill:#f59e0b,stroke:#b45309,color:#fff,stroke-width:2px;
+    classDef inv fill:#0f766e,stroke:#115e59,color:#fff,stroke-width:2px;
     classDef cap fill:#ef4444,stroke:#b91c1c,color:#fff,stroke-width:2px;
 
     P1["Part 1: Clean Code & Architecture"]:::arch --> P2["Part 2: Distributed Systems & Scale"]:::dist
@@ -46,7 +48,8 @@ graph TD
     P3 --> P4["Part 4: Core Agentic AI Engineering"]:::agent
     P4 --> P5["Part 5: Multi-Agent Systems & AaaS"]:::agent
     P5 --> P6["Part 6: Production AgentOps & Security"]:::ops
-    P6 --> P7["Part 7: Master Capstone Project"]:::cap
+    P6 --> P7["Part 7: AI Technical Due Diligence & Investment Strategy"]:::inv
+    P7 --> P8["Part 8: Master Capstone Project"]:::cap
 ```
 
 ---
@@ -129,58 +132,83 @@ graph TD
 * **10.2 The ReAct Loop**: Step-by-step trace of Reasoning + Action execution.
 * **10.3 Function Calling & Tool Binding**: Validating schemas and handling dynamic tool invocations.
 
-#### Section 11: The Model Context Protocol (MCP)
-* **11.1 Understanding MCP**: The open standard for connecting AI models to tools and context.
-* **11.2 MCP Topology**: Clients, Hosts, and Servers explained.
-* **11.3 Building Custom MCP Servers**: Exposing internal databases, APIs, and file systems safely to agents.
+#### Section 11: Harness Engineering: Designing the Agent Runtime & Environment
+* **11.1 The Model vs. The Harness**: Why agent reliability is an environment problem, not just a model problem.
+* **11.2 Context Engineering & Compaction**: Progressive disclosure, context budgets, and preventing context rot.
+* **11.3 Execution Loops & Control Flow**: Step/cost budgets, timeouts, planning artifacts, and termination criteria.
+* **11.4 Tool Scaffolding & Sandboxing**: Least-privilege permissions, ephemeral sandboxes, and agent-ergonomic tool errors.
+* **11.5 Deterministic Feedback & Replay Harnesses**: Enforcing invariants with schemas/linters/verifiers and replaying trajectories in CI.
 
-#### Section 12: Memory & State Systems
-* **12.1 Context Windows vs. Persistent Memory**: Ephemeral conversation state vs. episodic and semantic storage.
-* **12.2 Multi-Tenant Data Isolation**: Securing agent memory across enterprise customer boundaries.
-* **12.3 Knowledge Retrieval**: Comparing standard Vector RAG with GraphRAG and Hybrid Search.
+#### Section 12: The Model Context Protocol (MCP)
+* **12.1 Understanding MCP**: The open standard for connecting AI models to tools and context.
+* **12.2 MCP Topology**: Clients, Hosts, and Servers explained.
+* **12.3 Building Custom MCP Servers**: Exposing internal databases, APIs, and file systems safely to agents.
+
+#### Section 13: Memory & State Systems
+* **13.1 Context Windows vs. Persistent Memory**: Ephemeral conversation state vs. episodic and semantic storage.
+* **13.2 Multi-Tenant Data Isolation**: Securing agent memory across enterprise customer boundaries.
+* **13.3 Knowledge Retrieval**: Comparing standard Vector RAG with GraphRAG and Hybrid Search.
 
 ---
 
 ### 🤝 Part 5: Multi-Agent Systems & Transforming SaaS into AaaS
 *Orchestrating agent teams and turning static software into autonomous services.*
 
-#### Section 13: Multi-Agent Orchestration Frameworks
-* **13.1 Topologies**: Hierarchical orchestrators vs. peer-to-peer collaborative agent networks.
-* **13.2 State Machines with LangGraph**: Cyclic graphs, persistence, and checkpointing.
-* **13.3 Role-Based Multi-Agent Teams with CrewAI**: Defining goals, backstories, and task delegations.
-* **13.4 Human-in-the-Loop (HITL)**: Approval gates, confidence thresholds, and break-glass workflows.
+#### Section 14: Multi-Agent Orchestration Frameworks
+* **14.1 Topologies**: Hierarchical orchestrators vs. peer-to-peer collaborative agent networks.
+* **14.2 State Machines with LangGraph**: Cyclic graphs, persistence, and checkpointing.
+* **14.3 Role-Based Multi-Agent Teams with CrewAI**: Defining goals, backstories, and task delegations.
+* **14.4 Human-in-the-Loop (HITL)**: Approval gates, confidence thresholds, and break-glass workflows.
 
-#### Section 14: Transforming SaaS into AaaS (Agents as a Service)
-* **14.1 The Business Model Shift**: Moving from manual UI dashboards to autonomous background outcomes.
-* **14.2 LLM Gateway Infrastructure**: Implementing LiteLLM, fallback routing, and token load balancing.
-* **14.3 Streaming & Asynchronous Queues**: Managing long-running agent workflows with Celery/Temporal/BullMQ.
+#### Section 15: Transforming SaaS into AaaS (Agents as a Service)
+* **15.1 The Business Model Shift**: Moving from manual UI dashboards to autonomous background outcomes.
+* **15.2 LLM Gateway Infrastructure**: Implementing LiteLLM, fallback routing, and token load balancing.
+* **15.3 Streaming & Asynchronous Queues**: Managing long-running agent workflows with Celery/Temporal/BullMQ.
 
 ---
 
 ### 🛡️ Part 6: Production AgentOps, Security & Economics
 *Deploying, securing, and maintaining production-grade agentic platforms.*
 
-#### Section 15: AgentOps, Evaluations & Guardrails
-* **15.1 Evaluating Non-Deterministic Systems**: Deterministic unit assertions vs. LLM-as-a-Judge evals.
-* **15.2 Guardrails & Security**: Mitigating Prompt Injection, Jailbreaks, and unintended tool executions.
-* **15.3 Full-Trace Observability**: Distributed tracing for agentic trees using OpenTelemetry and Langfuse/Arize.
+#### Section 16: AgentOps, Evaluations & Guardrails
+* **16.1 Evaluating Non-Deterministic Systems**: Deterministic unit assertions vs. LLM-as-a-Judge evals.
+* **16.2 Guardrails & Security**: Mitigating Prompt Injection, Jailbreaks, and unintended tool executions.
+* **16.3 Full-Trace Observability**: Distributed tracing for agentic trees using OpenTelemetry and Langfuse/Arize.
 
-#### Section 16: Economics, Governance & Edge Deployment
-* **16.1 Tokenomics**: Calculating unit economics, context window caching, and ROI per task.
-* **16.2 Data Privacy & Compliance**: GDPR, SOC2, and data isolation in agent ecosystems.
-* **16.3 Edge & Local Agent Deployment**: Running Small Language Models (SLMs) locally via Ollama / ONNX.
+#### Section 17: Economics, Governance & Edge Deployment
+* **17.1 Tokenomics**: Calculating unit economics, context window caching, and ROI per task.
+* **17.2 Data Privacy & Compliance**: GDPR, SOC2, and data isolation in agent ecosystems.
+* **17.3 Edge & Local Agent Deployment**: Running Small Language Models (SLMs) locally via Ollama / ONNX.
 
 ---
 
-### 🚀 Part 7: The Master Capstone Project
+### 💼 Part 7: Technical Due Diligence & AI Investment Strategy (Investor & Founder Track)
+*Evaluating AI startup defensibility, unit economics, organizational leverage, and production risk through an architect's lens.*
+
+#### Section 18: Architecture Moats, Data Flywheels & Business Model Shifts
+* **18.1 Reading an AI Architecture Diagram in 10 Minutes**: Separating durable IP (domain ontologies, deterministic invariants, stateful workflows) from thin prompt wrappers.
+* **18.2 Model Commoditization & Vendor Lock-In Stress Test**: Assessing whether foundation model upgrades crush or supercharge a startup's moat.
+* **18.3 Data Flywheel Myth vs. Reality**: Raw chat logs vs. structured human-correction loops and proprietary eval datasets.
+* **18.4 SaaS-to-AaaS Valuation Mechanics**: Per-seat compression, outcome-based pricing, System of Record vs. System of Action, and sizing TAM against labor/services budgets.
+* **18.5 Platform vs. Agency vs. AI Services Roll-Up**: Distinguishing scalable AaaS platforms from bespoke prompt-consulting shops via onboarding repeatability and margin trends.
+
+#### Section 19: Unit Economics, Team Leverage & Production Risk Diligence
+* **19.1 Software Margins (80%) vs. Naive AI Margins (45%)**: Auditing hidden AI COGS, compute scaling curves, and the 4 engineering levers of gross margin expansion (caching, SLM routing, pruning, batching).
+* **19.2 AI-Native SDLC & Capital Efficiency**: Evaluating ARR per employee, CTO AI readiness, vibe-coded MVP rewrite cliffs, and enterprise "build vs. buy" churn risk.
+* **19.3 The 5-Minute AgentOps Diligence Checklist**: Automated evals, multi-tenant memory isolation, cost-per-completed-task, and P95 reliability.
+* **19.4 Security, Liability & Compliance Moats**: Assessing prompt-injection defense-in-depth, single-provider outage exposure, and how SOC2/GDPR/EU AI Act auditability unlocks enterprise deals.
+
+---
+
+### 🚀 Part 8: The Master Capstone Project
 *Synthesizing all concepts into an end-to-end production application.*
 
-#### Section 17: Capstone: The Autonomous Enterprise Operations Platform
-* **17.1 Architecture & Domain Modeling**: Defining Bounded Contexts, Aggregates, and Clean Architecture boundaries.
-* **17.2 Backend Services & Custom MCP Server**: Implementing core APIs and exposing them via MCP.
-* **17.3 Multi-Agent Crew Implementation**: Building the autonomous orchestration loop with LangGraph.
-* **17.4 Self-Healing CI/CD & Evals**: Setting up automated verification and safety guardrails.
-* **17.5 Production Deployment & Review**: Deploying with token telemetry, tracing, and monitoring.
+#### Section 20: Capstone: The Autonomous Enterprise Operations Platform
+* **20.1 Architecture & Domain Modeling**: Defining Bounded Contexts, Aggregates, and Clean Architecture boundaries.
+* **20.2 Backend Services & Custom MCP Server**: Implementing core APIs and exposing them via MCP.
+* **20.3 Multi-Agent Crew Implementation**: Building the autonomous orchestration loop with LangGraph.
+* **20.4 Self-Healing CI/CD & Evals**: Setting up automated verification and safety guardrails.
+* **20.5 Production Deployment & Review**: Deploying with token telemetry, tracing, and monitoring.
 
 ---
 
@@ -192,6 +220,7 @@ graph TD
   * [Microservices Architecture Guide](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/microservices/content/index.md)
   * [Systems Design Guide](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/systems-design/content/index.md)
 * **Agentic Curricula**:
+  * [Harness Engineering Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/harness-engineering/content/index.md)
   * [The AI-Native SDLC Curriculum](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-development/ai-native-sdlc/curriculum.md)
   * [SaaS to AaaS Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/index.md)
   * [The Agentic AI Hub](file:///Users/maxtomasello/git/own/content-creation/software-engineering/agentic-ai-hub/README.md)

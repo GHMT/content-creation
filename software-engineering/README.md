@@ -19,12 +19,13 @@ graph TD
     A --> E[Ideas Inbox]
 
     B --> B0["The Modern Software Architect (Master Curriculum)"]:::active
-    B --> B1["The AI-Native SDLC Course"]:::active
-    B --> B2["SaaS to AaaS Course"]:::active
-    B --> B3["Domain-Driven Design Course"]:::planned
-    B --> B4["Microservices Course"]:::planned
-    B --> B5["Clean Architecture Course"]:::planned
-    B --> B6["Systems Design Course"]:::planned
+    B --> B1["Harness Engineering Course"]:::active
+    B --> B2["The AI-Native SDLC Course"]:::active
+    B --> B3["SaaS to AaaS Course"]:::active
+    B --> B4["Domain-Driven Design Course"]:::planned
+    B --> B5["Microservices Course"]:::planned
+    B --> B6["Clean Architecture Course"]:::planned
+    B --> B7["Systems Design Course"]:::planned
     C --> C1["Future Book Concepts"]:::planned
     D --> D1["Standalone Video Concepts"]:::planned
     E --> E1["Raw Brain Dumps"]:::active
@@ -36,8 +37,11 @@ graph TD
 
 ### 🎓 Courses
 *   **[Flagship Masterclass]** **[The Modern Software Architect: Master Curriculum](courses/master-course-curriculum.md)**
-    *   *Description*: A unified 17-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Agentic AI, MCP, LangGraph, and the AI-Native SDLC.
+    *   *Description*: A unified 20-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Harness Engineering, Agentic AI, MCP, LangGraph, the AI-Native SDLC, and AI Technical Due Diligence for Founders & Investors.
     *   *Status*: 📋 Master Program Defined
+*   **[Active]** **[Harness Engineering: Designing Reliable Agent Runtimes](courses/agentic-ai/harness-engineering/content/index.md)**
+    *   *Description*: The shared foundational discipline of building the execution environment around any LLM—covering context engineering & compaction, bounded execution loops, tool sandboxing, deterministic verification loops, and trajectory replay harnesses.
+    *   *Status*: 📝 Syllabus Defined
 *   **[Active]** **[The AI-Native SDLC: Building Software in the Era of Agentic AI](courses/agentic-ai/software-development/ai-native-sdlc/curriculum.md)**
     *   *Description*: A deep-dive curriculum exploring how modern software engineering teams leverage autonomous AI agents and AI-native workflows to conceptualize, write, test, and deploy applications.
     *   *Status*: 📝 Outlining & Content Generation
@@ -69,6 +73,7 @@ graph TD
 
 *   📁 [courses/](courses/) — Directories for structured courses:
     *   📄 [master-course-curriculum.md](courses/master-course-curriculum.md) — Master Unified Software Engineering Curriculum.
+    *   📁 [agentic-ai/harness-engineering/content/](courses/agentic-ai/harness-engineering/content/index.md) — Harness Engineering Course files.
     *   📁 [agentic-ai/software-development/ai-native-sdlc/](courses/agentic-ai/software-development/ai-native-sdlc/) — The AI-Native SDLC Course files.
     *   📁 [agentic-ai/software-products/saas-to-aaas/content/](courses/agentic-ai/software-products/saas-to-aaas/content/index.md) — Transforming SaaS into AaaS Course files.
     *   📁 [ddd/content/](courses/ddd/content/index.md) — Domain-Driven Design Course files.

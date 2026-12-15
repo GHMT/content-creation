@@ -33,6 +33,11 @@ mindmap
       Streaming Tokens
       Observability
       AgentOps
+    Investor & Valuation Lens
+      Moats vs Thin Wrappers
+      Gross Margin Engineering
+      Outcome Pricing & TAM
+      Technical Due Diligence
 ```
 
 ---
@@ -47,6 +52,7 @@ mindmap
 | **Chapter 4** | **State & Memory Systems** | Short & long-term memory, Multi-tenant isolation | [Chapter 4 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/4-state-memory/index.md) |
 | **Chapter 5** | **Knowledge Retrieval** | GraphRAG, Vector RAG pipelines, help center integrations | [Chapter 5 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/5-knowledge-retrieval/index.md) |
 | **Chapter 6** | **Operations, Security & Tokenomics** | Evals, Guardrails, Observability, AgentOps, billing plans | [Chapter 6 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/6-operations-security-tokenomics/index.md) |
+| **Chapter 7** | **AaaS Valuation, Moats & Technical Due Diligence** | Thin wrappers vs. IP, gross margin engineering, outcome pricing, investor diligence checklist | *Planned* |
 
 ---
 

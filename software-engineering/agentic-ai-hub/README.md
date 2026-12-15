@@ -19,19 +19,19 @@ It serves as our **Curator Track** content funnel, powering newsletters, blogs, 
 
 ## 📐 The Content Matrix: Tracks & Audiences
 
-The Agentic AI Hub operates on a two-dimensional taxonomy. Every core AI concept or technological milestone is analyzed to generate parallel **Content Outputs** tailored to three distinct stakeholders across two technical tracks:
+The Agentic AI Hub operates on a two-dimensional taxonomy. Every core AI concept or technological milestone is analyzed to generate parallel **Content Outputs** tailored to four distinct stakeholders across two technical tracks:
 
 ```
-                      +-------------------+------------------+-------------------+
-                      |     FOUNDERS      | PRODUCT MANAGERS |  SW ENGINEERS     |
-                      |  (Business Value) | (Product/Design) |  (Implementation) |
-+---------------------+-------------------+------------------+-------------------+
-| PRODUCTS & SERVICES | Strategic Impact, | Feature Benefits | Architecture,     |
-| (Theory/Concepts)   | ROI, Monetization | UX, Validation   | Logic, Math       |
-+---------------------+-------------------+------------------+-------------------+
-| AGENTIC ENGINEERING | Team Structure,   | Spec-Driven Design| AI-Assisted Coding|
-| (Modern Workflows)  | Delivery Economics| Feature definition| AI-SDLC pipelines |
-+---------------------+-------------------+------------------+-------------------+
+                      +-------------------+------------------+-------------------+---------------------+
+                      |     FOUNDERS      | PRODUCT MANAGERS |  SW ENGINEERS     |     INVESTORS       |
+                      |  (Business Value) | (Product/Design) |  (Implementation) | (Diligence & Moats) |
++---------------------+-------------------+------------------+-------------------+---------------------+
+| PRODUCTS & SERVICES | Strategic Impact, | Feature Benefits | Architecture,     | Moats, Tokenomics,  |
+| (Theory/Concepts)   | ROI, Monetization | UX, Validation   | Logic, Math       | Margins, TAM, Risk  |
++---------------------+-------------------+------------------+-------------------+---------------------+
+| AGENTIC ENGINEERING | Team Structure,   | Spec-Driven Design| AI-Assisted Coding| Capital Efficiency, |
+| (Modern Workflows)  | Delivery Economics| Feature definition| AI-SDLC pipelines | Org & CTO Diligence |
++---------------------+-------------------+------------------+-------------------+---------------------+
 ```
 
 ### 1. Dimension A: The Pathways (Tracks)
@@ -42,12 +42,13 @@ The Agentic AI Hub operates on a two-dimensional taxonomy. Every core AI concept
 *   **💼 Founders (Strategic / Executive):** Focuses on ROI, business models, monetization strategies, organizational shifts, and industry disruption.
 *   **📋 Product Managers (Functional / UX):** Focuses on user-facing features, product validation, operational workflows, and scoping requirements for agents.
 *   **💻 Software Engineers (Technical / Code):** Focuses on code blocks, specifications, mathematical logic, testing, framework comparisons, and debugging.
+*   **📈 Investors (VCs, Angels & Technical Diligence):** Focuses on architectural moats vs. thin wrappers, tokenomics & gross margin expansion, SaaS-to-AaaS valuation shifts, capital efficiency (ARR/employee), and AgentOps/compliance risk.
 
 ---
 
 ## ⚙️ The Content Matrix Engine (Pillar-Cluster Model)
 
-To maximize research efficiency and search engine authority, the hub operates on a **Pillar-Cluster content multiplication model**. When a new core Agentic AI topic is introduced (a "Pillar" of research), we multiply it into **6 parallel Content Nodes** (2 Tracks × 3 Stakeholders). 
+To maximize research efficiency and search engine authority, the hub operates on a **Pillar-Cluster content multiplication model**. When a new core Agentic AI topic is introduced (a "Pillar" of research), we multiply it into **8 parallel Content Nodes** (2 Tracks × 4 Stakeholders). 
 
 Each node represents a master **Content Output**—a structured repository of insights, technical specifications, and key takeaways—that is then adapted and spanned across all our active artifact formats:
 
@@ -59,8 +60,8 @@ Each node represents a master **Content Output**—a structured repository of in
                                          |
                                          v
                   +----------------------------------------------+
-                  |               6 CONTENT NODES                |
-                  |          (2 Pathways x 3 Stakeholders)       |
+                  |               8 CONTENT NODES                |
+                  |          (2 Pathways x 4 Stakeholders)       |
                   +----------------------+-----------------------+
                                          |
                                          v
@@ -72,7 +73,7 @@ Each node represents a master **Content Output**—a structured repository of in
 
 ### 🔄 The Multiplier & Adaptation Workflow
 1.  **Research Once:** Establish the core technical definitions, mechanics, and design parameters for a single topic.
-2.  **Produce Six Content Nodes:** Develop the master content outputs (insights, specifications, and data) for each track/stakeholder intersection.
+2.  **Produce Eight Content Nodes:** Develop the master content outputs (insights, specifications, and data) for each track/stakeholder intersection.
 3.  **Span Across Artifact Formats:** Render each content node into its corresponding format-specific outputs:
     *   ✍️ **Blog Articles:** Written deep-dives published on Medium/agentichub.io.
     *   📚 **Course Sections:** Video script transcripts and step-by-step modular lessons.
