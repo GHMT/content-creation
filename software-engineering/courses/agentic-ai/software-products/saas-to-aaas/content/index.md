@@ -38,6 +38,11 @@ mindmap
       Gross Margin Engineering
       Outcome Pricing & TAM
       Technical Due Diligence
+    Bonus: Production Secrets
+      KV-Cache & Latency Hacks
+      Token Compression
+      3 AM Failure Survival
+      Real-World War Stories
 ```
 
 ---
@@ -53,6 +58,7 @@ mindmap
 | **Chapter 5** | **Knowledge Retrieval** | GraphRAG, Vector RAG pipelines, help center integrations | [Chapter 5 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/5-knowledge-retrieval/index.md) |
 | **Chapter 6** | **Operations, Security & Tokenomics** | Evals, Guardrails, Observability, AgentOps, billing plans | [Chapter 6 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/6-operations-security-tokenomics/index.md) |
 | **Chapter 7** | **AaaS Valuation, Moats & Technical Due Diligence** | Thin wrappers vs. IP, gross margin engineering, outcome pricing, investor diligence checklist | *Planned* |
+| **Bonus** | **Production Secrets & Optimisations** | KV-cache layout, model cascading, token pruning, 3 AM failover & idempotency, real-world war stories | [Bonus Chapter Guide](bonus-production-secrets-optimisations/index.md) |
 
 ---
 

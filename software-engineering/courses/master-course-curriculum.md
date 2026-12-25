@@ -42,6 +42,7 @@ graph TD
     classDef ops fill:#f59e0b,stroke:#b45309,color:#fff,stroke-width:2px;
     classDef inv fill:#0f766e,stroke:#115e59,color:#fff,stroke-width:2px;
     classDef cap fill:#ef4444,stroke:#b91c1c,color:#fff,stroke-width:2px;
+    classDef bonus fill:#d97706,stroke:#92400e,color:#fff,stroke-width:2px;
 
     P1["Part 1: Clean Code & Architecture"]:::arch --> P2["Part 2: Distributed Systems & Scale"]:::dist
     P2 --> P3["Part 3: The AI-Native SDLC"]:::sdlc
@@ -50,6 +51,7 @@ graph TD
     P5 --> P6["Part 6: Production AgentOps & Security"]:::ops
     P6 --> P7["Part 7: AI Technical Due Diligence & Investment Strategy"]:::inv
     P7 --> P8["Part 8: Master Capstone Project"]:::cap
+    P8 -.-> B1["Bonus: Production Secrets & Optimisations"]:::bonus
 ```
 
 ---
@@ -218,6 +220,18 @@ graph TD
 
 ---
 
+### 🎁 Bonus: Production Secrets & Optimisations
+*Battle-tested field notes, pragmatic shortcuts, and real deployment war stories beyond textbook architectures.*
+
+#### Bonus Section: Real-World Production Secrets & Optimisations
+* **B.1 Latency & Perceived Speed Hacks**: Prompt prefix caching (KV-cache layout), chunked chat history eviction for multi-turn cache protection, model tiering/cascading, parallel tool execution, and streaming progress UX.
+* **B.2 Token & Cost Compression**: Tool-output pruning inside the harness, exact & semantic caching layers, and splitting realtime vs. discounted async batch queues.
+* **B.3 3 AM Production Survival**: Multi-provider rate-limit failover cascades, catching silent model drift via pinned snapshots & canary evals, idempotency keys for side-effecting tools, and hard runaway-loop kill switches.
+* **B.4 Pragmatic Architecture Shortcuts**: Knowing when *not* to use an agent (replacing fragile steps with deterministic code/SQL), hybrid BM25 + vector + reranking retrieval, and shadow deployments on mirrored live traffic.
+* **B.5 Real-World War Stories & Post-Mortems**: Anonymized lessons, cost/latency before-and-afters, and architectural refactors from live production systems.
+
+---
+
 ## 🔗 Related Resources in this Repository
 
 * **Foundational Course Modules**:
@@ -229,6 +243,7 @@ graph TD
   * [Harness Engineering Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/harness-engineering/content/index.md)
   * [The AI-Native SDLC Curriculum](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-development/ai-native-sdlc/curriculum.md)
   * [SaaS to AaaS Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/index.md)
+  * [Bonus: Production Secrets & Optimisations](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/bonus-production-secrets-optimisations/index.md)
   * [The Agentic AI Hub](file:///Users/maxtomasello/git/own/content-creation/software-engineering/agentic-ai-hub/README.md)
 * **Funnel & Monetization Strategy**:
   * [AI-Native SDLC Spin-Off & Funnel Plan](file:///Users/maxtomasello/git/own/content-creation/software-engineering/ideas/funnels/ai-native-sdlc.md)
