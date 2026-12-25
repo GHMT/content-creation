@@ -20,6 +20,7 @@ mindmap
       Human in the Loop
     Infrastructure
       MCP Servers & WebMCP
+      AEO & Agentic Discovery
       A2A Protocols
       LLM Gateways
       Rate Limiting
@@ -53,7 +54,7 @@ mindmap
 | :--- | :--- | :--- | :--- |
 | **Chapter 1** | **Foundational Software Engineering** | Auth boundaries, DDD, Clean Architecture, System -ilities | [Chapter 1 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/1-foundational-engineering/index.md) |
 | **Chapter 2** | **Orchestration & Reasoning** | ReAct loops, LangGraph, CrewAI, HITL, execution patterns | [Chapter 2 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/2-orchestration-reasoning/index.md) |
-| **Chapter 3** | **Infrastructure & Integration** | MCP (Tasks & Events), WebMCP, LLM gateways (LiteLLM), internal APIs, Rate Limiting | [Chapter 3 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/3-infrastructure-integration/index.md) |
+| **Chapter 3** | **Infrastructure & Integration** | MCP (Tasks & Events), WebMCP, AEO, LLM gateways (LiteLLM), internal APIs, Rate Limiting | [Chapter 3 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/3-infrastructure-integration/index.md) |
 | **Chapter 4** | **State & Memory Systems** | Short & long-term memory, Multi-tenant isolation | [Chapter 4 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/4-state-memory/index.md) |
 | **Chapter 5** | **Knowledge Retrieval** | GraphRAG, Vector RAG pipelines, help center integrations | [Chapter 5 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/5-knowledge-retrieval/index.md) |
 | **Chapter 6** | **Operations, Security & Tokenomics** | Evals, Guardrails, Observability, AgentOps, billing plans | [Chapter 6 Guide](file:///Users/maxtomasello/git/own/software-engineering/courses/saas-to-aaas/content/6-operations-security-tokenomics/index.md) |

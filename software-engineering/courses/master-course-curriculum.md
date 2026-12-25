@@ -175,6 +175,7 @@ graph TD
 * **16.1 The Business Model Shift**: Moving from manual UI dashboards to autonomous background outcomes.
 * **16.2 LLM Gateway Infrastructure**: Implementing LiteLLM, fallback routing, and token load balancing.
 * **16.3 Streaming & Asynchronous Queues**: Managing long-running agent workflows with Celery/Temporal/BullMQ.
+* **16.4 AEO (AI Engine Optimization) & Agentic Discovery**: Optimizing products and docs to be retrieved, cited, and recommended by AI answer engines and autonomous agents (`llms.txt`, Markdown negotiation, JSON-LD/Schema.org, SSR vs. crawler traps, separating training vs. retrieval bots, measuring Share of Model, and bridging AEO discovery to WebMCP/MCP action).
 
 ---
 
@@ -235,6 +236,15 @@ graph TD
 
 ---
 
+### 🧰 Appendix: Complementary Tools & Platforms for Agents
+*A curated ecosystem of open-source and paid infrastructure tools that give agents real-world capabilities (communication, identity, sandboxing, observability, and more). Maintained in full in [complementary-tools-and-platforms.md](agentic-ai/complementary-tools-and-platforms.md).*
+
+* **Communication & Agent Identity**:
+  * **[AgentMail](https://www.agentmail.to/)** *(Paid / API)*: Programmatic, dedicated email inboxes for AI agents with real-time inbound webhooks, two-way threading, isolated sender reputation, and audit logs.
+  * **[Telnyx](https://telnyx.com/)** *(Paid / API)*: Carrier-grade programmable telephony, SMS/MMS, and low-latency Voice AI infrastructure (co-located STT/LLM/TTS, bidirectional WebSocket media streams, and global phone numbers).
+
+---
+
 ## 🔗 Related Resources in this Repository
 
 * **Foundational Course Modules**:
@@ -247,6 +257,7 @@ graph TD
   * [The AI-Native SDLC Curriculum](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-development/ai-native-sdlc/curriculum.md)
   * [SaaS to AaaS Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/index.md)
   * [Bonus: Production Secrets & Optimisations](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/bonus-production-secrets-optimisations/index.md)
+  * [Complementary Tools & Platforms for Agents](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/complementary-tools-and-platforms.md)
   * [The Agentic AI Hub](file:///Users/maxtomasello/git/own/content-creation/software-engineering/agentic-ai-hub/README.md)
 * **Funnel & Monetization Strategy**:
   * [AI-Native SDLC Spin-Off & Funnel Plan](file:///Users/maxtomasello/git/own/content-creation/software-engineering/ideas/funnels/ai-native-sdlc.md)

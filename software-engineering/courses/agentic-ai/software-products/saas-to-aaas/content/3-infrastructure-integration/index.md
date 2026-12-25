@@ -19,22 +19,29 @@ This chapter covers the technical plumbing of agentic platforms: standardizing t
     - **Declarative HTML API**: Annotating standard `<form>` elements (`toolname`, `tooldescription`) so browsers automatically expose form actions as agent tools.
 *   **Best Practice**: Use WebMCP when the agent operates alongside a logged-in user in the browser (inheriting cookies, session state, and permissions automatically), and reserve Backend MCP servers for headless, background, or server-to-server agent workflows.
 
-### 3. Agent-to-Agent (A2A) Protocols
+### 3. AEO (AI Engine Optimization) & Agentic Discovery
+*   **Concept**: Evolving from traditional SEO (ranking for human clicks) to making your product, pricing, APIs, and documentation legible, retrievable, and citable by AI answer engines (ChatGPT, Perplexity, Claude, Gemini) and autonomous research/buying agents.
+*   **Technical Foundations**:
+    - **Machine-Readable Surfaces**: Publishing `llms.txt` / `llms-full.txt`, supporting Markdown content negotiation (`Accept: text/markdown`), and embedding structured JSON-LD / Schema.org metadata.
+    - **Crawler & Rendering Hygiene**: Avoiding JS-only rendering traps and configuring `robots.txt` / WAF rules to distinguish *model-training crawlers* from *live retrieval fetchers* so agents can still discover your product.
+    - **Discovery-to-Action Bridge**: Pairing **AEO** (so agents discover and recommend your product) with **WebMCP / MCP** (so those same agents can act and transact on it), while tracking **Share of Model** / citation visibility.
+
+### 4. Agent-to-Agent (A2A) Protocols
 *   **Concept**: Standardizing how independent agents running on different servers negotiate, pass state, and exchange JSON messages to solve distributed problems.
 *   **Best Practice**: Utilize structured JSON message envelopes containing message ID, sender ID, payload schemas, and session correlation IDs.
 
-### 4. Company API Integration
+### 5. Company API Integration
 *   **Concept**: Exposing internal enterprise systems (ERPs, CRMs, microservices) safely to agents.
 *   **Best Practice**: Wrap REST, GraphQL, or gRPC endpoints in tool definition schemas (such as OpenAPI specifications). Enforce strict parameter validation before the tool logic runs to block malicious/corrupted agent inputs.
 
-### 5. LLM Gateways (e.g., LiteLLM)
+### 6. LLM Gateways (e.g., LiteLLM)
 *   **Concept**: A centralized proxy server that sits between your applications and LLM providers.
 *   **Benefits**:
     - Standardizes all models (OpenAI, Anthropic, Cohere, local Llama) into a single API format.
     - Implements automated failover, request retries, and round-robin load-balancing.
     - Caches redundant requests to reduce API latency and cost.
 
-### 6. API Rate Limiting
+### 7. API Rate Limiting
 *   **Downstream Limits**: Implementing token-bucket or sliding-window rate limiters to control how fast agents call external tools, preventing them from spamming and exhausting external APIs.
 *   **Upstream Limits**: Handling LLM API rate limits (TPM/RPM limits) gracefully at the gateway level, queuing agent requests when limits are breached.
 
