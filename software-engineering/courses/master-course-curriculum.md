@@ -152,6 +152,8 @@ graph TD
 * **13.1 Understanding MCP**: The open standard for connecting AI models to tools and context.
 * **13.2 MCP Topology**: Clients, Hosts, and Servers explained.
 * **13.3 Building Custom MCP Servers**: Exposing internal databases, APIs, and file systems safely to agents.
+* **13.4 WebMCP: Client-Side Browser Tools & Frontend Agent Integration**: Turning web apps into in-session MCP servers via `navigator.modelContext.registerTool` (Imperative JS API) and Declarative HTML form attributes—eliminating brittle DOM scraping while inheriting browser auth/session state.
+* **13.5 Asynchronous MCP Extensions: MCP Tasks & MCP Events**: Solving long-running tool calls with **MCP Tasks** (`io.modelcontextprotocol/tasks` — durable task handles, state machines, `tasks/get`, mid-flight `input_required` / `tasks/update`) and proactive agent wakeups with **MCP Events** (`io.modelcontextprotocol/events` — server-initiated subscriptions and callbacks).
 
 #### Section 14: Memory & State Systems
 * **14.1 Context Windows vs. Persistent Memory**: Ephemeral conversation state vs. episodic and semantic storage.
