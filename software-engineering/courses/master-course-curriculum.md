@@ -148,12 +148,13 @@ graph TD
 * **12.4 Tool Scaffolding & Sandboxing**: Least-privilege permissions, ephemeral sandboxes, and agent-ergonomic tool errors.
 * **12.5 Deterministic Feedback & Replay Harnesses**: Enforcing invariants with schemas/linters/verifiers and replaying trajectories in CI.
 
-#### Section 13: The Model Context Protocol (MCP)
+#### Section 13: Agent Protocols, Discovery & Interoperability (MCP, WebMCP, NLWeb, A2A)
 * **13.1 Understanding MCP**: The open standard for connecting AI models to tools and context.
 * **13.2 MCP Topology**: Clients, Hosts, and Servers explained.
 * **13.3 Building Custom MCP Servers**: Exposing internal databases, APIs, and file systems safely to agents.
 * **13.4 WebMCP: Client-Side Browser Tools & Frontend Agent Integration**: Turning web apps into in-session MCP servers via `navigator.modelContext.registerTool` (Imperative JS API) and Declarative HTML form attributes—eliminating brittle DOM scraping while inheriting browser auth/session state.
 * **13.5 Asynchronous MCP Extensions: MCP Tasks & MCP Events**: Solving long-running tool calls with **MCP Tasks** (`io.modelcontextprotocol/tasks` — durable task handles, state machines, `tasks/get`, mid-flight `input_required` / `tasks/update`) and proactive agent wakeups with **MCP Events** (`io.modelcontextprotocol/events` — server-initiated subscriptions and callbacks).
+* **13.6 Open Web Interoperability: NLWeb, A2A & `auth.md`**: Turning websites into conversational `/ask` + MCP endpoints (**NLWeb**), cross-server agent discovery & task handoffs (**A2A**), and standardized machine-readable authentication/OAuth handshakes (**`auth.md`**).
 
 #### Section 14: Memory & State Systems
 * **14.1 Context Windows vs. Persistent Memory**: Ephemeral conversation state vs. episodic and semantic storage.
@@ -162,8 +163,8 @@ graph TD
 
 ---
 
-### 🤝 Part 5: Multi-Agent Systems & Transforming SaaS into AaaS
-*Orchestrating agent teams and turning static software into autonomous services.*
+### 🤝 Part 5: Multi-Agent Systems, Agentic UI & Commerce (SaaS to AaaS)
+*Orchestrating agent teams, rendering interactive agentic frontends, and enabling autonomous commerce.*
 
 #### Section 15: Multi-Agent Orchestration Frameworks
 * **15.1 Topologies**: Hierarchical orchestrators vs. peer-to-peer collaborative agent networks.
@@ -175,52 +176,65 @@ graph TD
 * **16.1 The Business Model Shift**: Moving from manual UI dashboards to autonomous background outcomes.
 * **16.2 LLM Gateway Infrastructure**: Implementing LiteLLM, fallback routing, and token load balancing.
 * **16.3 Streaming & Asynchronous Queues**: Managing long-running agent workflows with Celery/Temporal/BullMQ.
-* **16.4 AEO (AI Engine Optimization) & Agentic Discovery**: Optimizing products and docs to be retrieved, cited, and recommended by AI answer engines and autonomous agents (`llms.txt`, Markdown negotiation, JSON-LD/Schema.org, SSR vs. crawler traps, separating training vs. retrieval bots, measuring Share of Model, and bridging AEO discovery to WebMCP/MCP action).
+* **16.4 AEO (AI Engine Optimization) & Agentic Discovery**: Optimizing products and docs to be retrieved, cited, and discovered by AI answer engines and autonomous agents—covering `llms.txt`, `JSON-LD` / Schema.org, `/.well-known/ai-catalog.json`, `/.well-known/ard.json`, `/.well-known/poppy.json`, Markdown negotiation, crawler hygiene, and Share of Model tracking.
+
+#### Section 17: Agentic Frontend & Generative UI Protocols
+* **17.1 Beyond the Chat Wall**: Separating the **Transport Layer** (event/state streaming) from the **UI Generation Format** (declarative blueprints vs. sandboxed bundles).
+* **17.2 [AG-UI](https://docs.ag-ui.com/introduction) (Agent-User Interaction Protocol)**: Event-based bi-directional transport (SSE/WebSockets) for streaming tokens, tool lifecycles, and shared state into custom frontend apps you own.
+* **17.3 MCP Apps *(SEP-1865)***: Returning interactive HTML5/JS UI bundles from MCP tools inside sandboxed `iframe` containers (`postMessage`) across universal hosts (Claude, ChatGPT, IDEs).
+* **17.4 [A2UI](https://a2ui.org/) (Agent-to-User Interface)**: Declarative, native-first JSON UI blueprints (no executable code over the wire) rendered directly through your native React, Angular, Flutter, or SwiftUI design system.
+* **17.5 [OpenUI](https://www.openui.com/)**: Open-source generative UI component schemas and client runtimes for safe, dynamic layout rendering.
+
+#### Section 18: Agentic Commerce & Machine Payments
+* **18.1 The 3-Layer Agentic Commerce Stack**: Why human checkout pages fail for agents—separating Commerce Lifecycle, Authorization/Mandates, and Machine Settlement.
+* **18.2 Commerce Lifecycle — ACP & UCP**: **ACP (Agentic Commerce Protocol)** (OpenAI + Stripe checkout-centric sessions & feeds) vs. **UCP (Universal Commerce Protocol)** (Google + Shopify full-lifecycle discovery, OAuth linking, checkout, and order management).
+* **18.3 Authorization & Trust — AP2 (Agent Payments Protocol)**: Cryptographically signed human delegation mandates (Checkout & Payment Mandates) proving spending limits and auditability without exposing raw card numbers.
+* **18.4 Machine-to-Machine Settlement — MPP (Machine Payment Protocol)**: Internet-native API micropayments, session spending limits, and automated card/stablecoin settlement between agents and services.
 
 ---
 
 ### 🛡️ Part 6: Production AgentOps, Security & Economics
 *Deploying, securing, and maintaining production-grade agentic platforms.*
 
-#### Section 17: AgentOps, Evaluations & Guardrails
-* **17.1 Evaluating Non-Deterministic Systems**: Deterministic unit assertions vs. LLM-as-a-Judge evals.
-* **17.2 Guardrails & Security**: Mitigating Prompt Injection, Jailbreaks, and unintended tool executions.
-* **17.3 Full-Trace Observability**: Distributed tracing for agentic trees using OpenTelemetry and Langfuse/Arize.
+#### Section 19: AgentOps, Evaluations & Guardrails
+* **19.1 Evaluating Non-Deterministic Systems**: Deterministic unit assertions vs. LLM-as-a-Judge evals.
+* **19.2 Guardrails & Security**: Mitigating Prompt Injection, Jailbreaks, and unintended tool executions.
+* **19.3 Full-Trace Observability**: Distributed tracing for agentic trees using OpenTelemetry and Langfuse/Arize.
 
-#### Section 18: Economics, Governance & Edge Deployment
-* **18.1 Tokenomics**: Calculating unit economics, context window caching, and ROI per task.
-* **18.2 Data Privacy & Compliance**: GDPR, SOC2, and data isolation in agent ecosystems.
-* **18.3 Edge & Local Agent Deployment**: Running Small Language Models (SLMs) locally via Ollama / ONNX.
+#### Section 20: Economics, Governance & Edge Deployment
+* **20.1 Tokenomics**: Calculating unit economics, context window caching, and ROI per task.
+* **20.2 Data Privacy & Compliance**: GDPR, SOC2, and data isolation in agent ecosystems.
+* **20.3 Edge & Local Agent Deployment**: Running Small Language Models (SLMs) locally via Ollama / ONNX.
 
 ---
 
 ### 💼 Part 7: Technical Due Diligence & AI Investment Strategy (Investor & Founder Track)
 *Evaluating AI startup defensibility, unit economics, organizational leverage, and production risk through an architect's lens.*
 
-#### Section 19: Architecture Moats, Data Flywheels & Business Model Shifts
-* **19.1 Reading an AI Architecture Diagram in 10 Minutes**: Separating durable IP (domain ontologies, deterministic invariants, stateful workflows) from thin prompt wrappers.
-* **19.2 Model Commoditization & Vendor Lock-In Stress Test**: Assessing whether foundation model upgrades crush or supercharge a startup's moat.
-* **19.3 Data Flywheel Myth vs. Reality**: Raw chat logs vs. structured human-correction loops and proprietary eval datasets.
-* **19.4 SaaS-to-AaaS Valuation Mechanics**: Per-seat compression, outcome-based pricing, System of Record vs. System of Action, and sizing TAM against labor/services budgets.
-* **19.5 Platform vs. Agency vs. AI Services Roll-Up**: Distinguishing scalable AaaS platforms from bespoke prompt-consulting shops via onboarding repeatability and margin trends.
+#### Section 21: Architecture Moats, Data Flywheels & Business Model Shifts
+* **21.1 Reading an AI Architecture Diagram in 10 Minutes**: Separating durable IP (domain ontologies, deterministic invariants, stateful workflows) from thin prompt wrappers.
+* **21.2 Model Commoditization & Vendor Lock-In Stress Test**: Assessing whether foundation model upgrades crush or supercharge a startup's moat.
+* **21.3 Data Flywheel Myth vs. Reality**: Raw chat logs vs. structured human-correction loops and proprietary eval datasets.
+* **21.4 SaaS-to-AaaS Valuation Mechanics**: Per-seat compression, outcome-based pricing, System of Record vs. System of Action, and sizing TAM against labor/services budgets.
+* **21.5 Platform vs. Agency vs. AI Services Roll-Up**: Distinguishing scalable AaaS platforms from bespoke prompt-consulting shops via onboarding repeatability and margin trends.
 
-#### Section 20: Unit Economics, Team Leverage & Production Risk Diligence
-* **20.1 Software Margins (80%) vs. Naive AI Margins (45%)**: Auditing hidden AI COGS, compute scaling curves, and the 4 engineering levers of gross margin expansion (caching, SLM routing, pruning, batching).
-* **20.2 AI-Native SDLC & Capital Efficiency**: Evaluating ARR per employee, CTO AI readiness, vibe-coded MVP rewrite cliffs, and enterprise "build vs. buy" churn risk.
-* **20.3 The 5-Minute AgentOps Diligence Checklist**: Automated evals, multi-tenant memory isolation, cost-per-completed-task, and P95 reliability.
-* **20.4 Security, Liability & Compliance Moats**: Assessing prompt-injection defense-in-depth, single-provider outage exposure, and how SOC2/GDPR/EU AI Act auditability unlocks enterprise deals.
+#### Section 22: Unit Economics, Team Leverage & Production Risk Diligence
+* **22.1 Software Margins (80%) vs. Naive AI Margins (45%)**: Auditing hidden AI COGS, compute scaling curves, and the 4 engineering levers of gross margin expansion (caching, SLM routing, pruning, batching).
+* **22.2 AI-Native SDLC & Capital Efficiency**: Evaluating ARR per employee, CTO AI readiness, vibe-coded MVP rewrite cliffs, and enterprise "build vs. buy" churn risk.
+* **22.3 The 5-Minute AgentOps Diligence Checklist**: Automated evals, multi-tenant memory isolation, cost-per-completed-task, and P95 reliability.
+* **22.4 Security, Liability & Compliance Moats**: Assessing prompt-injection defense-in-depth, single-provider outage exposure, and how SOC2/GDPR/EU AI Act auditability unlocks enterprise deals.
 
 ---
 
 ### 🚀 Part 8: The Master Capstone Project
 *Synthesizing all concepts into an end-to-end production application.*
 
-#### Section 21: Capstone: The Autonomous Enterprise Operations Platform
-* **21.1 Architecture & Domain Modeling**: Defining Bounded Contexts, Aggregates, and Clean Architecture boundaries.
-* **21.2 Backend Services & Custom MCP Server**: Implementing core APIs and exposing them via MCP.
-* **21.3 Multi-Agent Crew Implementation**: Building the autonomous orchestration loop with LangGraph.
-* **21.4 Self-Healing CI/CD & Evals**: Setting up automated verification and safety guardrails.
-* **21.5 Production Deployment & Review**: Deploying with token telemetry, tracing, and monitoring.
+#### Section 23: Capstone: The Autonomous Enterprise Operations Platform
+* **23.1 Architecture & Domain Modeling**: Defining Bounded Contexts, Aggregates, and Clean Architecture boundaries.
+* **23.2 Backend Services & Custom MCP Server**: Implementing core APIs and exposing them via MCP.
+* **23.3 Multi-Agent Crew Implementation**: Building the autonomous orchestration loop with LangGraph.
+* **23.4 Self-Healing CI/CD & Evals**: Setting up automated verification and safety guardrails.
+* **23.5 Production Deployment & Review**: Deploying with token telemetry, tracing, and monitoring.
 
 ---
 
@@ -256,6 +270,8 @@ graph TD
   * [Harness Engineering Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/harness-engineering/content/index.md)
   * [The AI-Native SDLC Curriculum](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-development/ai-native-sdlc/curriculum.md)
   * [SaaS to AaaS Syllabus](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/index.md)
+  * [Agentic Frontend & Generative UI Guide](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/agentic-frontend-ui/index.md)
+  * [Agentic Commerce & Machine Payments Guide](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/agentic-commerce-payments/index.md)
   * [Bonus: Production Secrets & Optimisations](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/software-products/saas-to-aaas/content/bonus-production-secrets-optimisations/index.md)
   * [Complementary Tools & Platforms for Agents](file:///Users/maxtomasello/git/own/content-creation/software-engineering/courses/agentic-ai/complementary-tools-and-platforms.md)
   * [The Agentic AI Hub](file:///Users/maxtomasello/git/own/content-creation/software-engineering/agentic-ai-hub/README.md)

@@ -21,14 +21,18 @@ This chapter covers the technical plumbing of agentic platforms: standardizing t
 
 ### 3. AEO (AI Engine Optimization) & Agentic Discovery
 *   **Concept**: Evolving from traditional SEO (ranking for human clicks) to making your product, pricing, APIs, and documentation legible, retrievable, and citable by AI answer engines (ChatGPT, Perplexity, Claude, Gemini) and autonomous research/buying agents.
-*   **Technical Foundations**:
-    - **Machine-Readable Surfaces**: Publishing `llms.txt` / `llms-full.txt`, supporting Markdown content negotiation (`Accept: text/markdown`), and embedding structured JSON-LD / Schema.org metadata.
-    - **Crawler & Rendering Hygiene**: Avoiding JS-only rendering traps and configuring `robots.txt` / WAF rules to distinguish *model-training crawlers* from *live retrieval fetchers* so agents can still discover your product.
-    - **Discovery-to-Action Bridge**: Pairing **AEO** (so agents discover and recommend your product) with **WebMCP / MCP** (so those same agents can act and transact on it), while tracking **Share of Model** / citation visibility.
+*   **Machine-Readable Discovery Manifests**:
+    - **`llms.txt` / `llms-full.txt`**: Concise, Markdown-formatted site/docs indexes curated specifically for LLM ingestion.
+    - **`JSON-LD` / Schema.org**: Embedded structured entities (products, pricing, FAQs, APIs) for deterministic semantic extraction.
+    - **`/.well-known/ai-catalog.json`**: Domain-level inventory listing the MCP servers, A2A cards, APIs, and skills a service exposes.
+    - **`/.well-known/ard.json` (Agentic Resource Discovery)**: Search-ready manifest (`representativeQueries`) enabling agent harnesses to discover and load tools dynamically via progressive disclosure.
+    - **`/.well-known/poppy.json` (Personal Agent Protocol)**: Declares organization identity, OAuth issuers, permitted scopes, safety/reversibility hints, and links to commerce protocols (e.g., UCP) for personal agents acting on a user's behalf.
+*   **Crawler & Rendering Hygiene**: Supporting Markdown content negotiation (`Accept: text/markdown`), avoiding JS-only rendering traps, configuring `robots.txt` / WAF rules to distinguish *model-training crawlers* from *live retrieval fetchers*, and tracking **Share of Model** / citation visibility.
 
-### 4. Agent-to-Agent (A2A) Protocols
-*   **Concept**: Standardizing how independent agents running on different servers negotiate, pass state, and exchange JSON messages to solve distributed problems.
-*   **Best Practice**: Utilize structured JSON message envelopes containing message ID, sender ID, payload schemas, and session correlation IDs.
+### 4. Open Agent Interoperability: NLWeb, A2A & `auth.md`
+*   **NLWeb (Natural Language Web)**: Open protocol (introduced by Microsoft) turning any website into a conversational, queryable `/ask` endpoint (and MCP server) backed by Schema.org structured data so agents can query sites in natural language and receive structured JSON.
+*   **Agent-to-Agent (A2A) Protocols**: Standardizing how independent agents across different servers discover each other (Agent Cards), negotiate tasks, pass state, and exchange structured JSON envelopes with correlation IDs.
+*   **`auth.md`**: Standardized machine- and human-readable authentication guide accompanying agent manifests—documenting OAuth flows, token acquisition, scopes, and API key handshakes so agents can authenticate cleanly without brittle trial-and-error.
 
 ### 5. Company API Integration
 *   **Concept**: Exposing internal enterprise systems (ERPs, CRMs, microservices) safely to agents.
