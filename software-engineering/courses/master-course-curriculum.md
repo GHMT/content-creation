@@ -139,6 +139,7 @@ graph TD
 * **11.1 Anatomy of an Agent**: Perception, reasoning, planning, memory, and tool actuation.
 * **11.2 The ReAct Loop**: Step-by-step trace of Reasoning + Action execution.
 * **11.3 Function Calling & Tool Binding**: Validating schemas and handling dynamic tool invocations.
+* **11.4 Structured Outputs & Logit-Based Constrained Decoding**: Prompting + retry vs. logit-masking grammars (FSM/CFG, XGrammar, Outlines, GBNF, native JSON Schema modes) to guarantee valid machine-readable outputs.
 
 #### Section 12: Harness Engineering: Designing the Agent Runtime & Environment
 * **12.1 The Model vs. The Harness**: Why agent reliability is an environment problem, not just a model problem.

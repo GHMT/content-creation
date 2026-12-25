@@ -28,6 +28,9 @@ This bonus chapter goes beyond textbook architectures to share **battle-tested f
 
 ### 4. Pragmatic Architecture Secrets
 * **When *Not* to Use an Agent**: The highest-leverage optimization in production is often *deleting* an agent step and replacing it with deterministic code, a state machine, regex, or a SQL query. Reserve LLMs strictly for ambiguity.
+* **Constrained Decoding Gotchas (Logit-Based Structured Generation)**:
+  * *Why*: Forcing strict JSON/grammar masks at decode time eliminates syntax errors, but can silently degrade reasoning quality if the model is forced to emit structured fields before "thinking," and deeply nested/recursive schemas can add noticeable grammar-compilation latency on the first call.
+  * *Impact*: Put a `reasoning` / `scratchpad` field first in the schema (or decouple free-form reasoning from a fast formatting pass), and keep production schemas flat and cached.
 * **Hybrid Retrieval Over Naive RAG**: Combine lexical search (BM25) with vector embeddings and a lightweight reranker—pure vector search routinely misses exact IDs, error codes, and product SKUs.
 * **Shadow Deployments & Canary Prompts**: Replay or mirror a slice of live production traffic against candidate prompts/models silently in the background to compare latency, cost, and eval scores before exposing users.
 

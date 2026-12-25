@@ -63,6 +63,7 @@ mindmap
 
 ### Module 5: Deterministic Feedback & Verification Loops
 * **Shift from Prompting to Enforcement**: Moving critical rules out of prompts and into deterministic checks (JSON schemas, type checkers, custom architectural linters, policy engines).
+* **Decode-Time vs. Post-Generation Enforcement**: Choosing between **logit-based structured generation** (constrained decoding via grammars/FSMs that prevent invalid syntax before tokens are sampled) and **post-generation validators** (Pydantic, compilers, semantic linters) paired with retry loops.
 * **Closed-Loop Self-Correction**: Feeding structured verifier errors back into the agent loop so it can repair its own outputs before surfacing them.
 * **Entropy & Garbage Collection**: Automated cleanup jobs and drift checks to keep long-lived workspaces, states, and knowledge bases healthy.
 
