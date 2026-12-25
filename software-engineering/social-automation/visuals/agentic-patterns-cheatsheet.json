@@ -1,0 +1,66 @@
+{
+  "layout": "cheatsheet_grid",
+  "slug": "agentic-patterns-cheatsheet",
+  "eyebrow": "1-PAGE AI CHEATSHEET",
+  "title": "6 Production Agentic AI Patterns",
+  "subtitle": "Save this reference—pick the simplest pattern that solves your workflow reliably.",
+  "footer_left": "RULE OF THUMB: Start with ReAct or Deterministic Routing before adding Multi-Agent Crews",
+  "footer_right": "SAVE FOR LATER",
+  "preview_t": 0.25,
+  "cards": [
+    {
+      "badge": "PATTERN 01 · SINGLE AGENT",
+      "title": "ReAct Loop",
+      "line1": "Alternates Thought -> Tool Call -> Observation",
+      "line2": "until a deterministic 'done' check passes.",
+      "pill_label": "BEST FOR",
+      "pill_text": "80% of tool-using tasks (4–8 scoped tools)",
+      "accent": "#38bdf8"
+    },
+    {
+      "badge": "PATTERN 02 · LONG HORIZON",
+      "title": "Plan-and-Execute",
+      "line1": "Separates upfront task DAG planning from",
+      "line2": "step-by-step sandboxed execution.",
+      "pill_label": "BEST FOR",
+      "pill_text": "10+ step workflows without mid-task drift",
+      "accent": "#818cf8"
+    },
+    {
+      "badge": "PATTERN 03 · QUALITY GATE",
+      "title": "Evaluator-Optimizer",
+      "line1": "Pairs a Generator agent with a strict Critic",
+      "line2": "armed with schemas, linters & rubrics.",
+      "pill_label": "BEST FOR",
+      "pill_text": "Code, specs & high-stakes compliance drafts",
+      "accent": "#a855f7"
+    },
+    {
+      "badge": "PATTERN 04 · COST CONTROL",
+      "title": "Tiered Model Routing",
+      "line1": "Routes 70% of simple steps to cheap SLMs;",
+      "line2": "reserves frontier models for hard reasoning.",
+      "pill_label": "BEST FOR",
+      "pill_text": "Pushing AI gross margins from 45% -> 80%",
+      "accent": "#f59e0b"
+    },
+    {
+      "badge": "PATTERN 05 · BOUNDED DDD",
+      "title": "Hierarchical Supervisor",
+      "line1": "One orchestrator delegates to domain-scoped",
+      "line2": "sub-agents with isolated context & RBAC.",
+      "pill_label": "BEST FOR",
+      "pill_text": "Enterprise AaaS spanning multiple domains",
+      "accent": "#10b981"
+    },
+    {
+      "badge": "PATTERN 06 · HYBRID CORE",
+      "title": "Neuro-Symbolic Workflow",
+      "line1": "Deterministic code owns the state machine;",
+      "line2": "LLMs run strictly inside judgment nodes.",
+      "pill_label": "BEST FOR",
+      "pill_text": "Regulated finance, health & SLA-bound apps",
+      "accent": "#ec4899"
+    }
+  ]
+}

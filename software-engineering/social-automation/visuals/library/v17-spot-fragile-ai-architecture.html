@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>How to Spot Fragile Architecture in an AI Pitch</title>
+<style>
+  @page {
+    size: 1080px 1350px;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    padding: 92px 86px 112px 86px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f6fa 100%);
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1.2px, transparent 1.2px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  .slide::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #2563eb 0%, #059669 100%);
+  }
+  .slide > * { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    background: var(--soft);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    margin-bottom: 34px;
+  }
+  .eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Cover */
+  .cover-title {
+    font-size: 76px;
+    line-height: 1.07;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    color: #0f172a;
+    margin-bottom: 34px;
+  }
+  .cover-sub {
+    font-size: 30px;
+    line-height: 1.48;
+    color: #475569;
+    max-width: 860px;
+    margin-bottom: 58px;
+  }
+  .cover-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .cover-pill {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .cover-meta {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 1px;
+  }
+
+  /* Content */
+  .slide-title {
+    font-size: 52px;
+    line-height: 1.14;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin-bottom: 22px;
+  }
+  .slide-lead {
+    font-size: 26px;
+    line-height: 1.45;
+    color: #475569;
+    margin-bottom: 40px;
+  }
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .bullet-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    font-size: 25px;
+    line-height: 1.42;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1.2px solid #e2e8f0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
+    padding: 24px 28px;
+    border-radius: 14px;
+  }
+  .bullet-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 6px 10px;
+    border-radius: 8px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .callout {
+    padding: 26px 30px;
+    border-radius: 14px;
+    background: var(--soft);
+    border-left: 5px solid var(--accent);
+  }
+  .callout-label {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .callout-text {
+    font-size: 23px;
+    line-height: 1.45;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  /* Summary */
+  .sum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .sum-row {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 26px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.2px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.045);
+  }
+  .sum-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 10px 14px;
+    border-radius: 10px;
+    min-width: 60px;
+    text-align: center;
+  }
+  .sum-head {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .sum-sub {
+    font-size: 19px;
+    color: #475569;
+  }
+
+  /* Closing */
+  .closing-quote {
+    font-size: 56px;
+    line-height: 1.18;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin-bottom: 34px;
+  }
+  .closing-sub {
+    font-size: 27px;
+    line-height: 1.48;
+    color: #475569;
+    margin-bottom: 50px;
+  }
+  .closing-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 20px 30px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  /* Footer (no brand signature) */
+  .slide-footer {
+    position: absolute;
+    left: 86px;
+    right: 86px;
+    bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .progress-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .pdot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: #cbd5e1;
+  }
+  .pdot.active {
+    width: 30px;
+    background: var(--accent);
+  }
+  .page-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+        <section class="slide cover" style="--accent: #2563eb; --soft: #eff6ff;">
+          <div class="eyebrow"><span class="dot"></span>INVESTOR DILIGENCE · CLEAN ARCHITECTURE</div>
+          <h1 class="cover-title">How to Spot Fragile Architecture in an AI Pitch</h1>
+          <p class="cover-sub">One 10-minute architectural audit separates defensible vertical AI platforms from brittle prompt wrappers.</p>
+          <div class="cover-card">
+            <span class="cover-pill">Swipe for the 4 diligence checks  →</span>
+            <span class="cover-meta">6 SLIDES · 2 MIN READ</span>
+          </div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">01 / 06</span>
+      </div>
+    
+        </section>
+        
+
+    <section class="slide content" style="--accent: #2563eb; --soft: #eff6ff;">
+      <div class="eyebrow"><span class="dot"></span>CHECK 01 · SWAP SPEED</div>
+      <h2 class="slide-title">The 24-Hour Model Swap Test</h2>
+      <p class="slide-lead">Ask: &#x27;If your primary LLM doubles prices or goes down tomorrow, how long to switch?&#x27;</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Under 1 day: Clean hexagonal ports + gateway = strong engineering DNA</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Weeks of rewrite: Hardcoded vendor SDKs leaked into core business logic</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Model-agnostic startups capture every future foundation price drop</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">SIGNAL</div>
+          <div class="callout-text">Tightly coupled wrappers lose pricing power the moment model labs shift.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">02 / 06</span>
+      </div>
+    
+    </section>
+    
+
+    <section class="slide content" style="--accent: #059669; --soft: #ecfdf5;">
+      <div class="eyebrow"><span class="dot"></span>CHECK 02 · REAL IP</div>
+      <h2 class="slide-title">Domain Ontologies vs. Disposable Prompts</h2>
+      <p class="slide-lead">If a better system prompt next quarter replicates the product, it&#x27;s a feature—not a moat.</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Look for structured domain models, business invariants &amp; stateful workflows</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Verify deterministic rules enforce compliance, math, and policy outside the LLM</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Check whether customer state creates System-of-Record switching costs</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">MOAT CHECK</div>
+          <div class="callout-text">Chat history has zero lock-in. Structured domain state has 10-year retention.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">03 / 06</span>
+      </div>
+    
+    </section>
+    
+
+    <section class="slide content" style="--accent: #d97706; --soft: #fffbeb;">
+      <div class="eyebrow"><span class="dot"></span>CHECK 03 · DEBT CLIFF</div>
+      <h2 class="slide-title">Vibe-Coded MVP vs. Series-A Readiness</h2>
+      <p class="slide-lead">Fast prototyping wins Demo Day; modular boundaries win post-Series A scaling.</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Verify automated unit tests run in milliseconds without mocking live LLMs</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Check for clear Bounded Contexts instead of one giant shared schema</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Ensure architectural fitness functions stop AI coding drift in CI</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">CAPITAL EFFICIENCY</div>
+          <div class="callout-text">Clean modular codebases let 6 engineers out-ship a 30-person spaghetti org.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">04 / 06</span>
+      </div>
+    
+    </section>
+    
+
+        <section class="slide summary" style="--accent: #059669; --soft: #ecfdf5;">
+          <div class="eyebrow"><span class="dot"></span>DILIGENCE SCORECARD</div>
+          <h2 class="slide-title">4 Architecture Signals of Durable AI Winners</h2>
+          <div class="sum-list"><div class="sum-row">
+                  <span class="sum-num">01</span>
+                  <div>
+                    <div class="sum-head">Model-Agnostic Ports</div>
+                    <div class="sum-sub">Swap LLM providers in hours with zero domain rewrite</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">02</span>
+                  <div>
+                    <div class="sum-head">Deterministic Core Rules</div>
+                    <div class="sum-sub">Compliance &amp; invariants enforced in code, not prompts</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">03</span>
+                  <div>
+                    <div class="sum-head">Domain Ontology &amp; State</div>
+                    <div class="sum-sub">Structured customer state that compounds switching costs</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">04</span>
+                  <div>
+                    <div class="sum-head">Fast Automated Verification</div>
+                    <div class="sum-sub">Pure domain tests + CI evals protecting release speed</div>
+                  </div>
+                </div></div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span></div>
+        <span class="page-num">05 / 06</span>
+      </div>
+    
+        </section>
+        
+
+        <section class="slide closing" style="--accent: #2563eb; --soft: #eff6ff;">
+          <div class="eyebrow"><span class="dot"></span>THE BOTTOM LINE</div>
+          <h2 class="closing-quote">“Production AI is 80% classical software architecture and 20% model calls.”</h2>
+          <p class="closing-sub">Back founders who treat foundation models as replaceable adapters around a rock-solid domain.</p>
+          <div class="closing-pill">Save this scorecard for your next AI technical diligence</div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span></div>
+        <span class="page-num">06 / 06</span>
+      </div>
+    
+        </section>
+        
+</body>
+</html>

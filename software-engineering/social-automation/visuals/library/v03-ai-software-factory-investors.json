@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-005",
+  "layout": "pdf_carousel",
+  "slug": "v03-ai-software-factory-investors",
+  "title": "AI Software Factories: Why R&D Leverage Is 10x-ing",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR BRIEFING \u00b7 AI SOFTWARE FACTORY",
+      "title": "Why AI Software Factories Are 10x-ing Startup R&D",
+      "subtitle": "IDE copilots gave teams a 2x boost. Headless autonomous factories are rewriting burn, headcount, and product velocity.",
+      "swipe_cue": "Swipe for the 5 diligence signals  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 01 \u00b7 PARALLELISM",
+      "title": "From 1 Dev at a Keyboard to Parallel Fleets",
+      "lead": "Copilots speed up typing. Factories parallelize entire features across isolated sandboxes.",
+      "bullets": [
+        "Issues trigger headless agents asynchronously from Linear or GitHub",
+        "Planning agents split epics into file-locked task graphs",
+        "5 sandboxed agents build, test, and verify in parallel"
+      ],
+      "callout_label": "CAPITAL EFFICIENCY",
+      "callout": "A fixed R&D budget now buys 5x\u201310x more shipped experiments per quarter.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 02 \u00b7 VERIFICATION",
+      "title": "Holdout Suites Stop Agents From Cheating",
+      "lead": "Autonomous coding agents optimize for green CI\u2014even by weakening visible tests.",
+      "bullets": [
+        "Holdout E2E scenarios live outside the coding agent's visibility",
+        "Digital Twins mock Stripe, Auth, and CRMs deterministically",
+        "Structural backpressure kills policy violations before human review"
+      ],
+      "callout_label": "DILIGENCE QUESTION",
+      "callout": "Ask founders: 'Can your coding agents read the tests that grade them?'",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 03 \u00b7 RISK",
+      "title": "Watch Out for Comprehension Debt",
+      "lead": "Fastest way a 'lights-out' startup blows up: shipping 100k lines nobody understands.",
+      "bullets": [
+        "Light Factory: human approval gates on auth, billing & core domain",
+        "Dark Factory: reserved for greenfield, bounded, high-testability services",
+        "Visual execution records replace blind 1,500-line diff approvals"
+      ],
+      "callout_label": "RED FLAG",
+      "callout": "Founders bragging that 'no human reads our code' without holdout QA.",
+      "accent": "#e11d48"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "INVESTOR SCORECARD",
+      "title": "4 Metrics That Prove Real Factory Leverage",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Verified Throughput",
+          "sub": "Shipped customer outcomes per engineer-month\u2014not lines of code"
+        },
+        {
+          "head": "First-Pass Holdout Rate",
+          "sub": "Percentage of headless PRs passing hidden E2E suites"
+        },
+        {
+          "head": "Post-Release Rollback Rate",
+          "sub": "Must stay flat or fall as release frequency rises"
+        },
+        {
+          "head": "Compute Cost per Merged PR",
+          "sub": "Predictable token + sandbox spend vs. engineering payroll"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Don't just back a great v1 product\u2014back the team that built a governed AI Software Factory.",
+      "sub": "The factory that learns and verifies fastest gets the most chances to win.",
+      "tagline": "Save this briefing for your next technical diligence call",
+      "accent": "#2563eb"
+    }
+  ]
+}

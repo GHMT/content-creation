@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-198",
+  "layout": "cheatsheet_grid",
+  "slug": "v55-no-go-actions-cheatsheet",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "6 'No-Go' Actions Every Agent Must Refuse",
+  "subtitle": "Defining what your AI agent is forbidden to do is just as critical as what it can do.",
+  "footer_left": "PRODUCT SPEC RULE: Write explicit forbidden actions into every agent spec & enforce in code",
+  "footer_right": "HARD BOUNDARIES",
+  "cards": [
+    {
+      "badge": "NO-GO 01 \u00b7 DATA",
+      "title": "Hard Deletions",
+      "line1": "Never allow irreversible DB or file",
+      "line2": "deletes\u2014soft-delete or archive only.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "Remove DELETE tools from MCP server",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "NO-GO 02 \u00b7 MONEY",
+      "title": "Unapproved Transfers",
+      "line1": "Block refunds, payouts, or billing",
+      "line2": "changes above a strict dollar cap.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "Mandatory HITL gate + policy cap",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "NO-GO 03 \u00b7 EXTERNAL",
+      "title": "Blind External Sends",
+      "line1": "Never email clients, post publicly,",
+      "line2": "or call external webhooks unreviewed.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "Draft-only tier + 1-click user send",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "NO-GO 04 \u00b7 ACCESS",
+      "title": "IAM & Role Changes",
+      "line1": "Forbid granting permissions, rotating",
+      "line2": "keys, or altering tenant access rules.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "Protected paths + zero admin tokens",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "NO-GO 05 \u00b7 PROMISES",
+      "title": "Off-Policy Guarantees",
+      "line1": "Stop agents from inventing discounts,",
+      "line2": "SLAs, or legal/medical commitments.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "Output guardrail + cited policy RAG",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "NO-GO 06 \u00b7 PRIVACY",
+      "title": "Cross-Tenant Lookups",
+      "line1": "Reject any query attempting to read",
+      "line2": "another customer's memory or docs.",
+      "pill_label": "ENFORCEMENT",
+      "pill_text": "JWT-derived tenant namespace filter",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-164",
+  "layout": "pdf_carousel",
+  "slug": "v46-winning-ciso-security-reviews",
+  "title": "Winning Enterprise Security Reviews With Sandboxed Harnesses",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "CTO SALES WEAPON \u00b7 HARNESS ENGINEERING",
+      "title": "Winning Enterprise CISO Reviews With Sandboxed Harnesses",
+      "subtitle": "Most enterprise AI pilots die in security procurement\u2014not engineering. Build these 4 harness controls to close deals fast.",
+      "swipe_cue": "Swipe for the CISO-ready architecture  \u2192",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "CONTROL 01 \u00b7 ISOLATION",
+      "title": "Ephemeral MicroVMs for Every Untrusted Run",
+      "lead": "Never execute AI-generated code or shell commands on your shared application host.",
+      "bullets": [
+        "Boot a clean, disposable MicroVM or container per autonomous job",
+        "Enforce strict CPU, RAM, wall-clock, and outbound network egress caps",
+        "Destroy the sandbox immediately after capturing the execution artifact"
+      ],
+      "callout_label": "CISO REACTION",
+      "callout": "Hardware-level sandbox isolation removes 80% of remote-execution objections.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CONTROL 02 \u00b7 CREDENTIALS",
+      "title": "Zero Raw API Keys Inside the Agent Environment",
+      "lead": "If an agent can read an env variable, a prompt injection can exfiltrate it.",
+      "bullets": [
+        "Route all external calls through a least-privilege MCP security proxy",
+        "Inject short-lived, task-scoped OAuth tokens outside the LLM context",
+        "Separate Read, Draft, and Execute tool tiers with mandatory HITL on writes"
+      ],
+      "callout_label": "ZERO TRUST",
+      "callout": "Treat every autonomous agent as an untrusted actor with explicit allowlists.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "CONTROL 03 \u00b7 AUDITABILITY",
+      "title": "Full Trajectory Logs & PII-Scrubbed Traces",
+      "lead": "Regulated buyers demand proof of exactly what the AI saw, decided, and executed.",
+      "bullets": [
+        "Record every prompt, tool call, argument, and output as an immutable trace",
+        "Scrub PII and secrets before telemetry leaves your VPC boundary",
+        "Provide 1-click exportable audit reports + instant kill-switch flags"
+      ],
+      "callout_label": "SALES ACCELERATOR",
+      "callout": "A crisp 3-page AI security architecture brief shaves 60 days off procurement.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "CISO PACKET SUMMARY",
+      "title": "4 Controls That Turn Security Into a Moat",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Ephemeral Sandboxes",
+          "sub": "Isolated MicroVMs with strict egress allowlists"
+        },
+        {
+          "head": "Scoped MCP Proxy",
+          "sub": "Short-lived user-RBAC tokens, zero raw admin keys"
+        },
+        {
+          "head": "Deterministic Policy Engine",
+          "sub": "Hard guardrails & HITL gates enforced outside prompts"
+        },
+        {
+          "head": "PII-Safe Audit Trails",
+          "sub": "Full trajectory logs + zero-data-retention model terms"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Amateurs tell CISOs 'our prompt has safety rules.' Pros show sandboxed MicroVMs and deterministic control planes.",
+      "sub": "Treat security as core harness architecture and out-close every sloppy competitor.",
+      "tagline": "Save this checklist for your enterprise security packet",
+      "accent": "#2563eb"
+    }
+  ]
+}

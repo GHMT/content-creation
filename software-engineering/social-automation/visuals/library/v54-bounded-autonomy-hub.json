@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-196",
+  "layout": "hub_and_spoke",
+  "slug": "v54-bounded-autonomy-hub",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "Bounded Autonomy: The 6 Hard Harness Limits",
+  "subtitle": "Autonomy without deterministic boundaries is a blank check. Enforce all 6 in your harness.",
+  "ring_label": "DETERMINISTIC HARNESS ENFORCEMENT BOUNDARY",
+  "footer_left": "HARNESS LAW: Every autonomous loop must terminate cleanly under failure, cost, or time",
+  "footer_right": "SAFE AUTONOMY",
+  "hub": {
+    "badge": "RUNTIME KERNEL",
+    "title": "Agent Harness",
+    "sub1": "Deterministic Control Plane",
+    "sub2": "Wraps Probabilistic LLM Loop",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "LIMIT 01",
+      "title": "Step Budget",
+      "sub": "Max Reasoning Turns",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "LIMIT 02",
+      "title": "Dollar Cap",
+      "sub": "Hard Token Spend Limit",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "LIMIT 03",
+      "title": "Wall Clock",
+      "sub": "Global Timeout Deadline",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "LIMIT 04",
+      "title": "Loop Breaker",
+      "sub": "Kill Repeated Actions",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "LIMIT 05",
+      "title": "Done Predicate",
+      "sub": "Verified Exit Condition",
+      "accent": "#059669"
+    },
+    {
+      "badge": "LIMIT 06",
+      "title": "Kill Switch",
+      "sub": "1-Click Fleet Pause",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "anchor_id": "TOPIC-112",
+  "layout": "layered_stack",
+  "slug": "v32-end-to-end-agentops-stack",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "The 5-Layer Production AgentOps Stack",
+  "subtitle": "Demos work on happy-path prompts. Production requires defense-in-depth across 5 layers.",
+  "footer_left": "LEFT RAIL: Request Execution Flow   |   RIGHT RAIL: OpenTelemetry Trace & Eval Feedback",
+  "footer_right": "ENTERPRISE READY",
+  "layers": [
+    {
+      "step": "LAYER 01",
+      "badge": "PERIMETER & PRIVACY",
+      "title": "Input Guardrails & PII Redaction",
+      "sub": "Blocks prompt injection and scrubs secrets before external calls",
+      "accent": "#2563eb",
+      "pills": [
+        "Injection Filter",
+        "PII Scrubber"
+      ]
+    },
+    {
+      "step": "LAYER 02",
+      "badge": "CONTROL PLANE",
+      "title": "Bounded Harness & LLM Gateway",
+      "sub": "Tiered model routing, prefix caching, step caps & circuit breakers",
+      "accent": "#2563eb",
+      "pills": [
+        "LiteLLM",
+        "Step Caps",
+        "Cache"
+      ]
+    },
+    {
+      "step": "LAYER 03",
+      "badge": "ACTUATION BOUNDARY",
+      "title": "Sandboxed Tools & Scoped MCP Proxy",
+      "sub": "Least-privilege RBAC, idempotency keys & HITL approval gates",
+      "accent": "#d97706",
+      "pills": [
+        "MicroVMs",
+        "RBAC",
+        "HITL"
+      ]
+    },
+    {
+      "step": "LAYER 04",
+      "badge": "STATE & KNOWLEDGE",
+      "title": "Multi-Tenant Memory & Hybrid RAG",
+      "sub": "Strict tenant namespaces, permission-aware retrieval & reranking",
+      "accent": "#2563eb",
+      "pills": [
+        "Tenant Isolation",
+        "GraphRAG"
+      ]
+    },
+    {
+      "step": "LAYER 05",
+      "badge": "TELEMETRY & QUALITY",
+      "title": "Full-Trace Observability & CI Evals",
+      "sub": "OpenTelemetry spans, cost-per-task tracking & regression suites",
+      "accent": "#059669",
+      "pills": [
+        "OTel / Langfuse",
+        "CI Evals"
+      ]
+    }
+  ]
+}

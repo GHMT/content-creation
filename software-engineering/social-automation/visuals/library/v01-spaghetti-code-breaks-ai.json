@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-001",
+  "layout": "pipeline_loop",
+  "slug": "v01-spaghetti-code-breaks-ai",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "Why Clean Boundaries 10x AI Coding",
+  "subtitle": "Modular domains shrink context noise and stop cascading AI regressions.",
+  "footer_left": "PRINCIPLE: Clean Architecture Compounds AI Velocity \u00b7 Coupling Compounds AI Bugs",
+  "footer_right": "ZERO CONTEXT BLOAT",
+  "edge_labels": {
+    "e1": "Read Interface",
+    "e2": "Scoped Context",
+    "e3": "Run Pure Tests",
+    "e_retry": "Fail \u2192 Patch Core",
+    "e4": "Pass \u2192 Clean PR"
+  },
+  "governance_title": "ARCHITECTURE GUARDRAILS FOR CODING AGENTS",
+  "governance_items": [
+    [
+      "Small Cohesive Files",
+      "Agents fit full module in context"
+    ],
+    [
+      "Explicit Ports & DTOs",
+      "Zero hidden cross-file side effects"
+    ],
+    [
+      "Fast Pure Unit Tests",
+      "Milliseconds feedback without mocks"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "DOMAIN SPEC",
+      "title": "Scoped Task",
+      "details": [
+        "1 Bounded Context",
+        "Clear Invariants",
+        "Explicit I/O Types"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "CONTEXT MAP",
+      "title": "Clean Module",
+      "details": [
+        "Focused File Tree",
+        "Zero God Classes",
+        "Explicit Ports"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "AGENT EDIT",
+      "title": "Isolated Change",
+      "details": [
+        "Touches 1-2 Files",
+        "No Hidden Coupling",
+        "Preserves Contracts"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "VERIFIER",
+      "title": "Arch + Unit Gate",
+      "details": [
+        "Compiler & Types",
+        "Dependency Linter",
+        "Pure Domain Tests"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "OUTCOME",
+      "title": "Safe Merge",
+      "details": [
+        "Zero Regressions",
+        "Readable Diff",
+        "Compounding Speed"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

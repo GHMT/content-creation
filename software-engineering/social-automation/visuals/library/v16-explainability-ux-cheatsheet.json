@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-048",
+  "layout": "cheatsheet_grid",
+  "slug": "v16-explainability-ux-cheatsheet",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "6 Explainability Patterns That Win AI Trust",
+  "subtitle": "Users turn off black-box agents in a week. Build these 6 trust signals directly into UX.",
+  "footer_left": "UX TRUTH: Transparency beats mystery\u2014showing 3 steps taken builds instant adoption",
+  "footer_right": "AUDITABLE AI UX",
+  "cards": [
+    {
+      "badge": "SIGNAL 01 \u00b7 SOURCES",
+      "title": "Clickable Citations",
+      "line1": "Link every claim straight to the exact",
+      "line2": "doc paragraph, ticket, or DB row.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Cuts verification time from 5 min to 5 sec",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "SIGNAL 02 \u00b7 PROGRESS",
+      "title": "Live Step Milestones",
+      "line1": "Stream readable tool steps ('Checked",
+      "line2": "inventory -> Drafted reply') live.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Makes 12s waits feel fast & trustworthy",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "SIGNAL 03 \u00b7 RATIONALE",
+      "title": "Plain-English 'Why'",
+      "line1": "Explain why a claim was flagged or",
+      "line2": "prioritized in 1 clear sentence.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Eliminates black-box frustration",
+      "accent": "#059669"
+    },
+    {
+      "badge": "SIGNAL 04 \u00b7 CONTROL",
+      "title": "1-Click Undo / Diff",
+      "line1": "Show before/after state diffs and",
+      "line2": "offer instant rollback on edits.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Reversibility 5x's autonomous adoption",
+      "accent": "#059669"
+    },
+    {
+      "badge": "SIGNAL 05 \u00b7 UNCERTAINTY",
+      "title": "Confidence Escalation",
+      "line1": "When unsure, pause and ask the user",
+      "line2": "one crisp question instead of guessing.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Stops confident wrong actions",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "SIGNAL 06 \u00b7 COMPLIANCE",
+      "title": "Exportable Audit Log",
+      "line1": "1-click log of inputs, sources, action",
+      "line2": "& human approver with timestamp.",
+      "pill_label": "USER IMPACT",
+      "pill_text": "Turns compliance teams into champions",
+      "accent": "#2563eb"
+    }
+  ]
+}

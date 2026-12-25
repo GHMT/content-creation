@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-078",
+  "layout": "cheatsheet_grid",
+  "slug": "v23-confidence-thresholds-ux",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "6 Graceful Fallback Patterns for AI UX",
+  "subtitle": "Great AI products don't pretend to be 100% accurate\u2014they fail and escalate gracefully.",
+  "footer_left": "PRODUCT PRINCIPLE: Calibrate autonomy strictly to confidence score and action blast radius",
+  "footer_right": "TRUST-FIRST UX",
+  "cards": [
+    {
+      "badge": "ZONE 01 \u00b7 >95% CONF",
+      "title": "Silent Auto-Execute",
+      "line1": "Low-risk reads & reversible actions run",
+      "line2": "automatically with a clean audit entry.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Tagging tickets, summarizing call notes",
+      "accent": "#059669"
+    },
+    {
+      "badge": "ZONE 02 \u00b7 75\u201395% CONF",
+      "title": "Draft & 1-Click Approve",
+      "line1": "Agent prepares the full action & diff;",
+      "line2": "user approves or edits in 3 seconds.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Customer emails, CRM updates, PR drafts",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "ZONE 03 \u00b7 <75% CONF",
+      "title": "Single Crisp Question",
+      "line1": "Pause execution and ask the user for",
+      "line2": "the exact missing decision or fact.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Ambiguous refund policy or missing PO",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "ZONE 04 \u00b7 HIGH RISK",
+      "title": "Mandatory Break-Glass",
+      "line1": "Always require explicit human sign-off",
+      "line2": "regardless of model confidence score.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Payments, deletions, IAM policy changes",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "ZONE 05 \u00b7 OUTAGE",
+      "title": "Model Fallback Mode",
+      "line1": "Auto-switch to secondary provider or",
+      "line2": "queue job cleanly with status banner.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Provider 502s -> backup SLM or async queue",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "ZONE 06 \u00b7 RECOVERY",
+      "title": "1-Click Undo / Rollback",
+      "line1": "Attach compensating undo action so",
+      "line2": "users never fear enabling autonomy.",
+      "pill_label": "EXAMPLE",
+      "pill_text": "Revert ticket route or cancel draft send",
+      "accent": "#059669"
+    }
+  ]
+}

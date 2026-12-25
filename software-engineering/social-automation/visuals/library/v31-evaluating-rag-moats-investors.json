@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-110",
+  "layout": "pdf_carousel",
+  "slug": "v31-evaluating-rag-moats-investors",
+  "title": "Evaluating RAG Moats: Data Graphs vs. Generic Vectors",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR DILIGENCE \u00b7 CORE AGENTIC AI",
+      "title": "Evaluating RAG Moats: Knowledge Graphs vs. Generic Vectors",
+      "subtitle": "Anyone can wire up embeddings in a weekend. Here is how to spot real retrieval defensibility in a pitch.",
+      "swipe_cue": "Swipe for the 4 retrieval moat checks  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "REALITY 01 \u00b7 COMMODITY",
+      "title": "Why Vanilla Vector RAG Has Zero Moat",
+      "lead": "Chunking PDFs into Pinecone takes 2 hours\u2014and stalls at 80% accuracy on real queries.",
+      "bullets": [
+        "Pure vector search misses exact SKUs, error codes, and numeric constraints",
+        "Fails completely on multi-hop questions spanning 4 linked entities",
+        "Any competitor can replicate basic embeddings in an afternoon"
+      ],
+      "callout_label": "DILIGENCE SIGNAL",
+      "callout": "The first 80% of RAG accuracy is a commodity. The last 18% is the moat.",
+      "accent": "#e11d48"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 02 \u00b7 HYBRID + GRAPH",
+      "title": "Ontologies & GraphRAG Unlock Deep Precision",
+      "lead": "Knowledge Graphs store the facts; Ontologies encode the domain rules.",
+      "bullets": [
+        "Hybrid Search (BM25 + Vectors + Reranker) fixes keyword precision",
+        "GraphRAG traverses multi-hop relationships across contracts, orgs & events",
+        "Metadata & ACL filters enforce enterprise permissions before retrieval"
+      ],
+      "callout_label": "WHY IT STICKS",
+      "callout": "Encoding a messy industry's taxonomy takes domain mastery rivals can't copy overnight.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 03 \u00b7 FLYWHEEL",
+      "title": "Real Data Flywheels vs. Chat-Log Myths",
+      "lead": "Storing raw chat history is NOT a data flywheel.",
+      "bullets": [
+        "Real flywheels capture human edits, approved actions & failure corrections",
+        "Every correction updates the domain graph and permanent eval dataset",
+        "Accuracy compounds month over month per enterprise customer"
+      ],
+      "callout_label": "ASK FOUNDERS",
+      "callout": "'Show me how customer corrections measurably raised retrieval accuracy last quarter.'",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "INVESTOR SCORECARD",
+      "title": "4 Signals of a Defensible Knowledge Stack",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Hybrid + Reranking Pipeline",
+          "sub": "Moved well beyond naive cosine similarity"
+        },
+        {
+          "head": "Domain Ontology / GraphRAG",
+          "sub": "Captures structured multi-hop entity relationships"
+        },
+        {
+          "head": "Permission-Aware Retrieval",
+          "sub": "Enforces live document ACLs at query time"
+        },
+        {
+          "head": "Closed Correction Flywheel",
+          "sub": "Human feedback continuously upgrades evals & graph"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Generic vector search is a weekend feature. Proprietary domain knowledge graphs are a moat.",
+      "sub": "Look past the demo\u2014audit retrieval architecture and correction flywheels.",
+      "tagline": "Save this guide for AI startup technical diligence",
+      "accent": "#2563eb"
+    }
+  ]
+}

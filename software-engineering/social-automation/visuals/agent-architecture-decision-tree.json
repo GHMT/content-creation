@@ -1,0 +1,64 @@
+{
+  "layout": "decision_tree",
+  "slug": "agent-architecture-decision-tree",
+  "eyebrow": "ARCHITECTURE DECISION TREE",
+  "title": "Plain Code vs. Single Agent vs. Multi-Agent?",
+  "subtitle": "Don't over-orchestrate. Walk this 3-question tree before adding an agent framework.",
+  "footer_left": "PRINCIPLE: Use the lowest level of autonomy that reliably solves the business problem",
+  "footer_right": "ZERO OVER-ENGINEERING",
+  "preview_t": 0.68,
+  "questions": [
+    {
+      "badge": "DECISION 01",
+      "text": "Are all rules & steps 100% deterministic?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "DECISION 02",
+      "text": "Is the overall control flow predictable?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "DECISION 03",
+      "text": "Do contexts, RBAC, or models diverge?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "OUTCOME 01",
+      "title": "Plain Code",
+      "line1": "If/else, SQL & state",
+      "line2": "machines—no LLM.",
+      "metric": "0ms · $0 · 100% exact",
+      "accent": "#38bdf8"
+    },
+    {
+      "badge": "OUTCOME 02",
+      "title": "Workflow + AI",
+      "line1": "Code skeleton with",
+      "line2": "scoped LLM nodes.",
+      "metric": "High SLA · Low cost",
+      "accent": "#10b981"
+    },
+    {
+      "badge": "OUTCOME 03",
+      "title": "Single Agent",
+      "line1": "1 ReAct agent + 4–8",
+      "line2": "strict MCP tools.",
+      "metric": "Fast · Easy to eval",
+      "accent": "#f59e0b"
+    },
+    {
+      "badge": "OUTCOME 04",
+      "title": "Multi-Agent",
+      "line1": "Supervisor + DDD",
+      "line2": "bounded sub-agents.",
+      "metric": "Max scale · High ops",
+      "accent": "#a855f7"
+    }
+  ]
+}

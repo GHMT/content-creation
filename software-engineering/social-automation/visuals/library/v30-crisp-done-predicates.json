@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-108",
+  "layout": "cheatsheet_grid",
+  "slug": "v30-crisp-done-predicates",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "6 Deterministic 'Done' Criteria for Agents",
+  "subtitle": "Never let an agent guess when a task is finished\u2014verify completion in the harness.",
+  "footer_left": "HARNESS PRINCIPLE: Crisp termination predicates stop both premature quits and infinite loops",
+  "footer_right": "VERIFIED COMPLETION",
+  "cards": [
+    {
+      "badge": "DONE 01 \u00b7 CODE",
+      "title": "Build + Test Green",
+      "line1": "Type-checker, linter, unit & holdout",
+      "line2": "suites all return exit code 0.",
+      "pill_label": "VERIFIER",
+      "pill_text": "Deterministic CI runner in sandbox",
+      "accent": "#059669"
+    },
+    {
+      "badge": "DONE 02 \u00b7 DATA",
+      "title": "Strict Schema Match",
+      "line1": "Output parses cleanly into Pydantic/",
+      "line2": "Zod model with zero missing fields.",
+      "pill_label": "VERIFIER",
+      "pill_text": "JSON Schema validator + retry hint",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DONE 03 \u00b7 GROUNDING",
+      "title": "Citation Coverage",
+      "line1": "Every factual claim references a real",
+      "line2": "retrieved doc ID from this session.",
+      "pill_label": "VERIFIER",
+      "pill_text": "Regex / ID cross-check against RAG",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DONE 04 \u00b7 POLICY",
+      "title": "Invariant Compliance",
+      "line1": "Refund caps, permissions & required",
+      "line2": "disclaimers pass policy rules.",
+      "pill_label": "VERIFIER",
+      "pill_text": "Deterministic OPA / rule engine",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "DONE 05 \u00b7 ARTIFACT",
+      "title": "State Persisted",
+      "line1": "Target DB record, file, or PR exists",
+      "line2": "and passes post-write read check.",
+      "pill_label": "VERIFIER",
+      "pill_text": "Read-after-write assertion check",
+      "accent": "#059669"
+    },
+    {
+      "badge": "DONE 06 \u00b7 ESCALATION",
+      "title": "Clean Handoff Exit",
+      "line1": "If blocked after N retries, exit with",
+      "line2": "1 structured question for a human.",
+      "pill_label": "VERIFIER",
+      "pill_text": "Bounded loop breaker + HITL ticket",
+      "accent": "#e11d48"
+    }
+  ]
+}

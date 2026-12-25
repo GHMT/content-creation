@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-007",
+  "layout": "concentric_rings",
+  "slug": "v04-single-vs-multi-agent-rings",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "Expand Agent Complexity Only When Forced",
+  "subtitle": "Start at the core. Move outward only when context, RBAC, or models diverge.",
+  "footer_left": "RULE: 80% of 'multi-agent systems' should be one well-scoped agent with 4-8 tools",
+  "footer_right": "MINIMAL ORCHESTRATION",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 LAST RESORT",
+      "title": "Multi-Agent Supervisor",
+      "sub": "Separate DDD contexts \u00b7 Isolated RBAC \u00b7 Distinct models",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "RING 3 \u00b7 QUALITY LOOP",
+      "title": "Generator + Critic Pair",
+      "sub": "Separate verifier rubric \u00b7 Closed-loop self-correction",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 2 \u00b7 DEFAULT SWEET SPOT",
+      "title": "Single Scoped Agent",
+      "sub": "1 ReAct loop \u00b7 4\u20138 strict MCP tools \u00b7 Clean context",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Plain Code",
+      "sub": "If/else & Workflows",
+      "accent": "#059669"
+    }
+  ]
+}

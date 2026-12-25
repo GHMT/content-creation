@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-221",
+  "layout": "hub_and_spoke",
+  "slug": "v59-execution-records-over-diffs",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "Execution Records Over Raw Code Diffs",
+  "subtitle": "Reading a 1,500-line AI diff tells you syntax. Execution records prove what the app actually did.",
+  "ring_label": "ATTACHED AUTOMATICALLY TO EVERY FACTORY PR",
+  "footer_left": "REVIEW UPGRADE: Audit behavior, visual snapshots & holdout logs in 2 minutes\u2014not 2 hours",
+  "footer_right": "10X FASTER REVIEW",
+  "hub": {
+    "badge": "FACTORY ARTIFACT",
+    "title": "Execution Record",
+    "sub1": "Proves Runtime Behavior",
+    "sub2": "Eliminates Blind Diff Review",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "PROOF 01",
+      "title": "Visual Snapshots",
+      "sub": "Before / After UI Diffs",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PROOF 02",
+      "title": "Holdout Results",
+      "sub": "Hidden E2E Pass Logs",
+      "accent": "#059669"
+    },
+    {
+      "badge": "PROOF 03",
+      "title": "Trace Timeline",
+      "sub": "API & DB Call Spans",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PROOF 04",
+      "title": "Path Audit",
+      "sub": "Protected Files Check",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "PROOF 05",
+      "title": "Perf Delta",
+      "sub": "Latency & Query Count",
+      "accent": "#059669"
+    },
+    {
+      "badge": "PROOF 06",
+      "title": "Security Scan",
+      "sub": "SAST & Pkg Allowlist",
+      "accent": "#e11d48"
+    }
+  ]
+}

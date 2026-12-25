@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-168",
+  "layout": "split_comparison",
+  "slug": "v48-vibe-checks-vs-eval-targets",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "Vague AI Goals vs. Explicit Eval Budgets",
+  "subtitle": "Set concrete accuracy, latency, and cost-per-task targets before engineering writes line 1.",
+  "footer_left": "PM + ARCH ALIGNMENT: Explicit eval budgets let engineers pick the exact right model & stack",
+  "footer_right": "MEASURABLE AI",
+  "left": {
+    "badge": "VIBE-DRIVEN SHIPPING",
+    "title": "'Make the AI Smarter'",
+    "outcome": "Result: Endless Tweaks & Blown Margins",
+    "steps": [
+      {
+        "tag": "TRAP 01",
+        "title": "No Accuracy Bar",
+        "detail": "PM & devs disagree on what 'good' means"
+      },
+      {
+        "tag": "TRAP 02",
+        "title": "Test With 3 Chats",
+        "detail": "Every prompt edit silently breaks old cases"
+      },
+      {
+        "tag": "TRAP 03",
+        "title": "Default to Priciest LLM",
+        "detail": "Nobody models COGS until billing spikes"
+      },
+      {
+        "tag": "TRAP 04",
+        "title": "Silent User Churn",
+        "detail": "Users quit without clicking thumbs-down"
+      }
+    ]
+  },
+  "right": {
+    "badge": "EVAL-DRIVEN SHIPPING",
+    "title": "Explicit Eval Contract",
+    "outcome": "Result: Fast Iteration & Predictable Margin",
+    "steps": [
+      {
+        "tag": "SPEC 01",
+        "title": "Set Hard Targets Upfront",
+        "detail": ">=96% accuracy \u00b7 <8s P95 \u00b7 <$0.04/task"
+      },
+      {
+        "tag": "SPEC 02",
+        "title": "100-Trace Golden Suite",
+        "detail": "Built from real customer edge cases"
+      },
+      {
+        "tag": "SPEC 03",
+        "title": "Shadow Mode Rollout",
+        "detail": "Score new model vs. baseline on live traffic"
+      },
+      {
+        "tag": "SPEC 04",
+        "title": "Track Implicit Signals",
+        "detail": "Measure edit distance, undo & override rate"
+      }
+    ]
+  }
+}

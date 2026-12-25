@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-230",
+  "layout": "pdf_carousel",
+  "slug": "v63-spotting-depth-in-agent-demos",
+  "title": "Spotting Real Technical Depth in Agentic Startup Demos",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR DILIGENCE \u00b7 CORE AGENTIC AI",
+      "title": "Spotting Real Technical Depth in Agentic Demos",
+      "subtitle": "Smooth demo videos raise pre-seed rounds. Look behind the curtain at these 4 layers before writing a Series A check.",
+      "swipe_cue": "Swipe for the 4 behind-the-demo checks  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 01 \u00b7 PERMISSIONS",
+      "title": "Permission-Aware Retrieval & Tool Scoping",
+      "lead": "Demos always run on one clean test account. Enterprise production has 5,000 users with strict ACLs.",
+      "bullets": [
+        "Does RAG filter by live user permissions BEFORE chunks enter the prompt?",
+        "Do MCP tools inherit the caller's exact RBAC instead of a global key?",
+        "Can the team prove zero cross-tenant data leakage in vector & cache stores?"
+      ],
+      "callout_label": "ASK LIVE",
+      "callout": "Ask them to query a restricted document as an intern user during the demo.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 02 \u00b7 FAILURE RECOVERY",
+      "title": "What Happens When Tool #3 Returns a 500?",
+      "lead": "Happy-path demos never show flaky external APIs, malformed JSON, or partial writes.",
+      "bullets": [
+        "Strict Pydantic/Zod validation returning actionable hints so agents self-repair",
+        "Idempotency keys + Saga rollbacks preventing duplicate customer mutations",
+        "Graceful HITL escalation instead of silent guessing when data is missing"
+      ],
+      "callout_label": "REAL BUILDER SIGNAL",
+      "callout": "Production founders eagerly show their failure recovery\u2014demo artists dodge it.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 03 \u00b7 CONTEXT & TOOLS",
+      "title": "Context Engineering Over Prompt Tricks",
+      "lead": "Watch out for 5,000-word mega-prompts or 40 overlapping tools stuffed into one agent.",
+      "bullets": [
+        "Progressive disclosure loading rules & 4\u20138 sharp tools per task phase",
+        "Hybrid search + reranking (and GraphRAG where multi-hop links matter)",
+        "Deterministic code handling math, state & rules instead of LLMs"
+      ],
+      "callout_label": "BENCHMARK",
+      "callout": "Clean context engineering beats raw model size on accuracy and gross margin.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "DEMO DILIGENCE CARD",
+      "title": "4 Tests That Separate Real Builders From Demo Artists",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Live ACL / Tenant Test",
+          "sub": "Permission-aware RAG & scoped MCP tokens"
+        },
+        {
+          "head": "Tool Failure Injection",
+          "sub": "Self-healing validation hints + idempotent retries"
+        },
+        {
+          "head": "Clean Tool Ergonomics",
+          "sub": "4\u20138 atomic tools per phase, zero prompt sprawl"
+        },
+        {
+          "head": "Offline Trajectory Replay",
+          "sub": "Proven CI eval suite backing every model & prompt edit"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Smooth demo videos impress social feeds. Failure recovery, permissions, and evals win enterprise Series B.",
+      "sub": "Always ask to see what happens when the happy path breaks.",
+      "tagline": "Save this card for your next AI startup demo",
+      "accent": "#2563eb"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-101",
+  "layout": "pipeline_loop",
+  "slug": "v27-holdout-verification-suites",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "Holdout Verification: Cheat-Proof AI QA",
+  "subtitle": "Borrow ML's best idea: hide E2E acceptance scenarios from the coding agent.",
+  "footer_left": "SECURITY RULE: Coding agents must never have read/write access to grading holdout suites",
+  "footer_right": "ZERO TEST OVERFITTING",
+  "edge_labels": {
+    "e1": "Visible Spec",
+    "e2": "Local Unit Pass",
+    "e3": "Build Artifact",
+    "e_retry": "Behavior Fail \u2192 Fix",
+    "e4": "Holdout Pass"
+  },
+  "governance_title": "WHY HOLDOUT SUITES BEAT VISIBLE UNIT TESTS",
+  "governance_items": [
+    [
+      "Zero Assertion Cheating",
+      "Agent cannot weaken tests it cannot see"
+    ],
+    [
+      "Black-Box Behavioral QA",
+      "Grades real user outcomes, not mocks"
+    ],
+    [
+      "Digital Twin Environments",
+      "Safe realistic Stripe/Auth/CRM replays"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "PUBLIC REPO",
+      "title": "Feature Spec",
+      "details": [
+        "Given/When/Then",
+        "API Contracts",
+        "Visible Unit Tests"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "SANDBOX",
+      "title": "Coding Agent",
+      "details": [
+        "Implements Feature",
+        "Passes Local Tests",
+        "No Holdout Access"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "CI BUILD",
+      "title": "Candidate App",
+      "details": [
+        "Isolated Container",
+        "Wired to Twins",
+        "Immutable Build"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "PRIVATE REPO",
+      "title": "Holdout Runner",
+      "details": [
+        "Hidden E2E Flows",
+        "Edge-Case Probes",
+        "Protected Path Lint"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "RELEASE",
+      "title": "Verified Merge",
+      "details": [
+        "Visual Exec Record",
+        "Zero Cheated Tests",
+        "Canary Ready"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-228",
+  "layout": "split_comparison",
+  "slug": "v62-spinner-vs-harness-checkpoints",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "Frozen Spinners vs. Live Harness Checkpoints",
+  "subtitle": "Your harness already tracks explicit plans and checkpoints\u2014surface them directly in the UI.",
+  "footer_left": "UX INSIGHT: Users don't mind a 45-second background job\u2014they hate a silent frozen spinner",
+  "footer_right": "CALM AGENT UX",
+  "left": {
+    "badge": "OPAQUE WAIT",
+    "title": "Blank Loading Spinner",
+    "outcome": "Result: Users Refresh, Abandon & Distrust",
+    "steps": [
+      {
+        "tag": "SEC 02",
+        "title": "'Thinking...' Spinner",
+        "detail": "Zero hint of what data or tools are used"
+      },
+      {
+        "tag": "SEC 15",
+        "title": "User Suspects a Hang",
+        "detail": "Hits refresh\u2014triggering duplicate LLM run"
+      },
+      {
+        "tag": "SEC 40",
+        "title": "Generic 504 Timeout",
+        "detail": "All intermediate reasoning work is lost"
+      },
+      {
+        "tag": "RESULT",
+        "title": "Black-Box Answer",
+        "detail": "No trace of how the conclusion was reached"
+      }
+    ]
+  },
+  "right": {
+    "badge": "TRANSPARENT HARNESS",
+    "title": "Streamed Checkpoints",
+    "outcome": "Result: High Trust & Zero Abandoned Runs",
+    "steps": [
+      {
+        "tag": "SEC 01",
+        "title": "Plan Shown Immediately",
+        "detail": "3 clear milestones streamed via SSE"
+      },
+      {
+        "tag": "SEC 06",
+        "title": "Live Tool Checkpoints",
+        "detail": "'Verified 12 records -> Checking policy'"
+      },
+      {
+        "tag": "SEC 18",
+        "title": "Resumable Background",
+        "detail": "Safe to close tab; notifies when done"
+      },
+      {
+        "tag": "RESULT",
+        "title": "Auditable Final Card",
+        "detail": "Cited sources + 1-click approve or undo"
+      }
+    ]
+  }
+}

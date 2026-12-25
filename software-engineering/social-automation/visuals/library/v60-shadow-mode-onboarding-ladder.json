@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-223",
+  "layout": "maturity_ladder",
+  "slug": "v60-shadow-mode-onboarding-ladder",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "Progressive Autonomy: Onboarding Users Fast",
+  "subtitle": "Never force full autonomy on day 1. Earn trust in 5 steps starting with 5-minute Shadow Mode.",
+  "footer_left": "GROWTH PLAYBOOK: Shadow Mode proves accuracy on real data before turning on live actions",
+  "footer_right": "EARNED TRUST",
+  "levels": [
+    {
+      "badge": "MIN 05 \u00b7 CONNECT",
+      "title": "1-Click Read-Only Sync",
+      "detail": "Connect existing CRM/helpdesk via MCP\u2014zero manual doc uploads",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "DAY 01 \u00b7 PROVE",
+      "title": "Silent Shadow Mode",
+      "detail": "Agent drafts real outcomes beside humans so users verify accuracy",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "WEEK 01 \u00b7 ASSIST",
+      "title": "Draft & 1-Click Approve",
+      "detail": "Users review pre-built drafts with cited sources & instant edit",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "WEEK 03 \u00b7 SCALE",
+      "title": "Batch Policy Auto-Run",
+      "detail": "Low-risk proven patterns auto-execute; only exceptions hit inbox",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "MONTH 02 \u00b7 COMPOUND",
+      "title": "Full AaaS + Memory",
+      "detail": "Editable team memory sharpens accuracy every week automatically",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-012",
+  "layout": "decision_tree",
+  "slug": "v06-control-plane-vs-data-plane",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "Prompt vs. Harness Control Plane?",
+  "subtitle": "Never let a probabilistic LLM enforce its own security, budgets, or invariants.",
+  "footer_left": "RULE: Keep the harness thin on heuristics, ironclad on security, schemas & budgets",
+  "footer_right": "CONTROL PLANE FIRST",
+  "questions": [
+    {
+      "badge": "CHECK 01",
+      "text": "Does a failure risk security or money?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "CHECK 02",
+      "text": "Can a compiler, schema or linter check it?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "CHECK 03",
+      "text": "Does it need live human judgment?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "CONTROL PLANE",
+      "title": "Hard Guardrail",
+      "line1": "Sandbox, RBAC proxy",
+      "line2": "& policy engine.",
+      "metric": "Zero LLM trust",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "VERIFIER LOOP",
+      "title": "Deterministic",
+      "line1": "Strict JSON schema,",
+      "line2": "types & AST lint.",
+      "metric": "Auto self-fix",
+      "accent": "#059669"
+    },
+    {
+      "badge": "DATA PLANE",
+      "title": "Scoped Prompt",
+      "line1": "Progressive skill",
+      "line2": "+ few-shot guide.",
+      "metric": "Thin & flexible",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "ESCALATION",
+      "title": "HITL Gate",
+      "line1": "Pause checkpoint &",
+      "line2": "request sign-off.",
+      "metric": "Audited approval",
+      "accent": "#d97706"
+    }
+  ]
+}

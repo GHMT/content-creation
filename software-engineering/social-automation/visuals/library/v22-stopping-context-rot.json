@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-076",
+  "layout": "pipeline_loop",
+  "slug": "v22-stopping-context-rot",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "Stopping Context Rot in Long Agent Runs",
+  "subtitle": "Treat the context window as scarce RAM\u2014prune, compact, and reset between phases.",
+  "footer_left": "HARNESS RULE: Clean 8k-token context outperforms noisy 150k-token context every time",
+  "footer_right": "CONTEXT HYGIENE",
+  "edge_labels": {
+    "e1": "Lazy Load",
+    "e2": "Truncate Logs",
+    "e3": "Check Budget",
+    "e_retry": "Compact & Reset",
+    "e4": "Sharp Output"
+  },
+  "governance_title": "3 CAUSES OF CONTEXT ROT (AND THE FIX)",
+  "governance_items": [
+    [
+      "50KB Raw Tool Dumps",
+      "Summarize & strip HTML/stacktrace noise"
+    ],
+    [
+      "40 Unused Tool Schemas",
+      "Progressive disclosure loads only 4\u20138 tools"
+    ],
+    [
+      "Stale Multi-Phase History",
+      "Checkpoint structured facts & reset thread"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "LOAD",
+      "title": "Progressive Spec",
+      "details": [
+        "Load AGENTS.md",
+        "Active Phase Only",
+        "Minimal Tool Set"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "ACT",
+      "title": "Clean Execution",
+      "details": [
+        "Focused Reasoning",
+        "High Attention",
+        "Low Token Cost"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "FILTER",
+      "title": "Output Trimmer",
+      "details": [
+        "Drops Raw Noise",
+        "Keeps Error Signal",
+        "Caps Payload Size"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "BUDGET",
+      "title": "Context Monitor",
+      "details": [
+        "Tracks Token Fill",
+        "Detects Phase End",
+        "Triggers Compaction"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "CHECKPOINT",
+      "title": "Fresh Window",
+      "details": [
+        "Persists Key Facts",
+        "Clears Stale Turns",
+        "Sustains Accuracy"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

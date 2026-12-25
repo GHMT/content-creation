@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-162",
+  "layout": "cheatsheet_grid",
+  "slug": "v45-distributed-ai-patterns-grid",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "6 Distributed Patterns for Multi-Agent Scale",
+  "subtitle": "Production Agentic AI is a distributed systems problem. Master these 6 reliability patterns.",
+  "footer_left": "ARCHITECT RULE: Make unreliable probabilistic components reliable through deterministic infra",
+  "footer_right": "SCALE PATTERNS",
+  "cards": [
+    {
+      "badge": "PATTERN 01 \u00b7 COORDINATION",
+      "title": "Orchestration vs. Events",
+      "line1": "Use centralized Orchestration for strict",
+      "line2": "audits; Event Choreography for loose scale.",
+      "pill_label": "TRADE-OFF",
+      "pill_text": "Control & tracing vs. loose decoupling",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PATTERN 02 \u00b7 TRANSACTIONS",
+      "title": "Agentic Saga Pattern",
+      "line1": "Pair every multi-service agent write with",
+      "line2": "an explicit compensating rollback action.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Half-booked, double-charged workflows",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "PATTERN 03 \u00b7 RETRIES",
+      "title": "Idempotency Keys",
+      "line1": "Attach deterministic keys to every write",
+      "line2": "tool so LLM retries never duplicate state.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Duplicate invoices & double emails",
+      "accent": "#059669"
+    },
+    {
+      "badge": "PATTERN 04 \u00b7 ISOLATION",
+      "title": "Worker Bulkheads",
+      "line1": "Run heavy LLM agent workers in separate",
+      "line2": "compute pools from login & billing APIs.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Agent spikes taking down core SaaS",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PATTERN 05 \u00b7 OUTAGES",
+      "title": "LLM Circuit Breakers",
+      "line1": "Fail fast on provider 502s/slowness and",
+      "line2": "route automatically to backup models.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Thread exhaustion during vendor outages",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "PATTERN 06 \u00b7 DEAD LETTERS",
+      "title": "Agent Dead Letter Queue",
+      "line1": "Snapshot full state of failed runs into a",
+      "line2": "DLQ for inspection, fix, and safe replay.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Silent data loss on max-retry failures",
+      "accent": "#059669"
+    }
+  ]
+}

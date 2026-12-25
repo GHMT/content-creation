@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-046",
+  "layout": "concentric_rings",
+  "slug": "v15-strict-tool-schemas-rings",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "Strict Tool Schemas Beat Prompt Gymnastics",
+  "subtitle": "Stop begging LLMs to return valid JSON\u2014enforce deterministic validation layers.",
+  "footer_left": "PRINCIPLE: Return structured validation hints so the agent self-corrects on retry",
+  "footer_right": "ZERO PROMPT BEGGING",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 PROBABILISTIC",
+      "title": "LLM Tool Selection",
+      "sub": "Reads concise tool docstring & emits candidate args",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 3 \u00b7 CONTRACT GATE",
+      "title": "Pydantic / Zod Schema",
+      "sub": "Validates types, enums, ranges & required fields",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "RING 2 \u00b7 SECURITY GATE",
+      "title": "RBAC & Idempotency",
+      "sub": "Verifies user permissions & safe retry keys",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Safe Execution",
+      "sub": "Deterministic API/DB",
+      "accent": "#059669"
+    }
+  ]
+}

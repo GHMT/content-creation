@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-103",
+  "layout": "split_comparison",
+  "slug": "v28-agent-inbox-vs-dashboards",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "The 'Agent Inbox': New Home Screen of AaaS",
+  "subtitle": "When agents work asynchronously, users don't want 12 tabs\u2014they want 1 crisp triage inbox.",
+  "footer_left": "PRODUCT DESIGN: Group low-risk approvals in batches; surface only real exceptions",
+  "footer_right": "OUTCOME-FIRST UX",
+  "left": {
+    "badge": "LEGACY SAAS UI",
+    "title": "12-Tab Control Panel",
+    "outcome": "Result: Alert Fatigue & High Friction",
+    "steps": [
+      {
+        "tag": "PAIN 01",
+        "title": "Hunt Across 8 Menus",
+        "detail": "User manually checks queues & filters"
+      },
+      {
+        "tag": "PAIN 02",
+        "title": "50 Noisy Status Pings",
+        "detail": "Slack & email flooded with raw updates"
+      },
+      {
+        "tag": "PAIN 03",
+        "title": "Click Approve 200x/Day",
+        "detail": "Rubber-stamping destroys real oversight"
+      },
+      {
+        "tag": "PAIN 04",
+        "title": "Zero Decision Context",
+        "detail": "User opens 4 screens to verify 1 item"
+      }
+    ]
+  },
+  "right": {
+    "badge": "AGENTIC AAAS UI",
+    "title": "Unified Agent Inbox",
+    "outcome": "Result: 10-Second Daily Triage",
+    "steps": [
+      {
+        "tag": "FLOW 01",
+        "title": "Completed Automatically",
+        "detail": "Clean digest of verified background work"
+      },
+      {
+        "tag": "FLOW 02",
+        "title": "Needs Your Approval",
+        "detail": "High-risk drafts with 1-click diff & sign-off"
+      },
+      {
+        "tag": "FLOW 03",
+        "title": "Escalated Exceptions",
+        "detail": "1 crisp question + cited sources attached"
+      },
+      {
+        "tag": "FLOW 04",
+        "title": "Policy Auto-Learning",
+        "detail": "Approve pattern once -> automate next 100"
+      }
+    ]
+  }
+}

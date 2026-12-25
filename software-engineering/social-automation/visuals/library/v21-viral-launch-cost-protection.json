@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-074",
+  "layout": "maturity_ladder",
+  "slug": "v21-viral-launch-cost-protection",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "5 Layers of AI Traffic & Bill Protection",
+  "subtitle": "Going viral shouldn't bankrupt your startup. Put these 5 controls in place before launch.",
+  "footer_left": "CTO CHECKLIST: Never ship an autonomous agent loop without hard per-user spend caps",
+  "footer_right": "ZERO BILL SHOCK",
+  "levels": [
+    {
+      "badge": "DEFENSE 01",
+      "title": "Per-User Token Buckets",
+      "detail": "Throttle bursts and block runaway retry loops at the API gateway",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "DEFENSE 02",
+      "title": "Hard Run Step & $ Caps",
+      "detail": "Kill any single agent execution exceeding max steps or token ceiling",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DEFENSE 03",
+      "title": "Async Queues & Backpressure",
+      "detail": "Buffer traffic spikes smoothly instead of triggering 429 storms",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DEFENSE 04",
+      "title": "Prefix Cache & SLM Tiers",
+      "detail": "Slash marginal cost per viral signup by 50\u201370% automatically",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "DEFENSE 05",
+      "title": "Multi-Provider Circuit Breakers",
+      "detail": "Auto-failover across models & alert on abnormal hourly spend",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-232",
+  "layout": "concentric_rings",
+  "slug": "v64-defense-in-depth-tool-execution",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "Defense-in-Depth for Autonomous Tool Calls",
+  "subtitle": "Asking an LLM politely not to get hacked is not a security architecture. Layer 4 gates.",
+  "footer_left": "ZERO-TRUST AGENTOPS: Every autonomous tool call passes 4 independent deterministic checks",
+  "footer_right": "ZERO-TRUST AGENTS",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 INPUT PERIMETER",
+      "title": "Sanitizer & Injection Filter",
+      "sub": "Delimit untrusted data \u00b7 PII scrubber \u00b7 Classifier guard",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 3 \u00b7 IDENTITY & AUTH",
+      "title": "Least-Privilege MCP Proxy",
+      "sub": "Short-lived user RBAC tokens \u00b7 Egress allowlists",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 2 \u00b7 DETERMINISTIC GATE",
+      "title": "Schema, Policy & HITL",
+      "sub": "Strict arg validator \u00b7 OPA rules \u00b7 Approval on writes",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Sandboxed Exec",
+      "sub": "MicroVM + Audit Log",
+      "accent": "#059669"
+    }
+  ]
+}

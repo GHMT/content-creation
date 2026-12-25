@@ -1,0 +1,93 @@
+{
+  "slug": "agentops-diligence-carousel",
+  "title": "The 5-Minute AgentOps Diligence Checklist",
+  "brand": "AI SYSTEMS & AGENTOPS",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "FOR CTOS, FOUNDERS & INVESTORS",
+      "title": "The 5-Minute AgentOps Diligence Checklist",
+      "subtitle": "Anyone can build a viral AI agent demo in a weekend. Ask these 5 questions to see if it can survive production.",
+      "swipe_cue": "Swipe to see the 5 checks  →",
+      "accent": "#10b981"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 01 · QUALITY",
+      "title": "Show Me Your Automated Eval Suite",
+      "lead": "If a team edits a system prompt and 'tests it with 3 chats', they don't have evals—they have hope.",
+      "bullets": [
+        "Deterministic assertions for schemas, tool order, latency & cost",
+        "Calibrated LLM-as-a-Judge rubrics for qualitative reasoning",
+        "CI gate that blocks regressions on every prompt or model change"
+      ],
+      "callout_label": "RED FLAG",
+      "callout": "Founders who quote public model benchmarks instead of their own golden trajectory pass rate.",
+      "accent": "#38bdf8"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 02 · SECURITY",
+      "title": "Prove Multi-Tenant Data Isolation",
+      "lead": "A system prompt saying 'only answer for Tenant A' is not security.",
+      "bullets": [
+        "Strict tenant namespaces enforced at the vector DB & cache layer",
+        "Permission-aware RAG filtering documents before they hit the prompt",
+        "Zero cross-customer contamination in long-term episodic memory"
+      ],
+      "callout_label": "WHY IT MATTERS",
+      "callout": "One missing tenant filter leaks Customer A's secrets to Customer B—and ends enterprise deals overnight.",
+      "accent": "#818cf8"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 03 · UNIT ECONOMICS",
+      "title": "What Is Your Cost Per Completed Task?",
+      "lead": "Naive AI startups pitch 80% SaaS margins while silently running 45% margins on unoptimized token loops.",
+      "bullets": [
+        "Prompt prefix caching for repeated system rules & tool schemas",
+        "Tiered routing: cheap SLMs for 70% of steps, frontier models for 30%",
+        "Hard step & dollar ceilings inside the harness to kill runaway loops"
+      ],
+      "callout_label": "MARGIN CHECK",
+      "callout": "Verify that your happiest power users aren't your most unprofitable customers.",
+      "accent": "#a855f7"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 04 · CONTROL PLANE",
+      "title": "How Are Risky Tool Calls Sandboxed?",
+      "lead": "Indirect prompt injection stops being a joke the second an agent has write access to production APIs.",
+      "bullets": [
+        "Least-privilege MCP proxies—never raw admin DB credentials",
+        "Ephemeral MicroVMs for any code or shell execution",
+        "Human-in-the-Loop (HITL) approval gates on external mutating actions"
+      ],
+      "callout_label": "ENTERPRISE REALITY",
+      "callout": "CISOs don't buy black-box autonomy—they buy deterministic control planes wrapping smart models.",
+      "accent": "#f59e0b"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "SAVE THIS CHEATSHEET",
+      "title": "5 Pillars of Production-Ready AI",
+      "accent": "#10b981",
+      "items": [
+        { "head": "Automated Evals in CI", "sub": "Deterministic checks + calibrated rubrics on every change" },
+        { "head": "Storage-Layer Isolation", "sub": "Tenant & RBAC boundaries enforced outside the prompt" },
+        { "head": "Disciplined Tokenomics", "sub": "Tracked cost-per-task with caching, pruning & SLM routing" },
+        { "head": "Sandboxed Control Plane", "sub": "Scoped MCP proxies, MicroVMs & HITL approval gates" },
+        { "head": "Full-Trace Observability", "sub": "OpenTelemetry / Langfuse traces + offline trajectory replay" }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Production AI is 20% model calls and 80% disciplined software engineering.",
+      "sub": "Bookmark this checklist for your next architecture review or startup diligence call.",
+      "author": "AI Systems Architecture",
+      "tagline": "Clean Architecture · Harness Engineering · AI Software Factories · AgentOps",
+      "accent": "#38bdf8"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-185",
+  "layout": "pdf_carousel",
+  "slug": "v49-deterministic-guardrails-enterprise",
+  "title": "Deterministic Guardrails: Demo-Ware vs. Enterprise AI",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR DILIGENCE \u00b7 CLEAN ARCHITECTURE",
+      "title": "Deterministic Guardrails: Demo-Ware vs. Enterprise AI",
+      "subtitle": "Enterprise buyers don't reject AI for low intelligence\u2014they reject it for unpredictable behavior. Here is what closes Fortune 500 deals.",
+      "swipe_cue": "Swipe for the 4 enterprise guardrail signals  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SIGNAL 01 \u00b7 BOUNDARIES",
+      "title": "Domain Invariants Live in Code, Not Prompts",
+      "lead": "Amateurs put compliance rules inside system prompts. Pros lock them in deterministic domain code.",
+      "bullets": [
+        "Pricing math, refund ceilings, and legal rules execute deterministically",
+        "LLMs interpret unstructured input and draft actions\u2014never override policy",
+        "Unit tests verify 100% of business invariants in milliseconds"
+      ],
+      "callout_label": "ENTERPRISE PROOF",
+      "callout": "Deterministic core rules pass regulatory audits years ahead of prompt-only rivals.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SIGNAL 02 \u00b7 STATE MACHINES",
+      "title": "Explicit State Transitions Block Illegal Jumps",
+      "lead": "Even if an LLM hallucinates an out-of-order action, a domain state machine rejects it cleanly.",
+      "bullets": [
+        "Draft -> PendingApproval -> Approved -> Executed enforced in entities",
+        "Value Objects validate emails, currencies, dates & IDs at the boundary",
+        "Aggregate Roots guard transactional integrity across every tool write"
+      ],
+      "callout_label": "ZERO CORRUPTION",
+      "callout": "Probabilistic models wrapped in deterministic state machines deliver 99.9% reliability.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "SIGNAL 03 \u00b7 AUDITABILITY",
+      "title": "Event Sourcing Unlocks Regulated Markets",
+      "lead": "Healthcare, finance, and insurance require complete replay of every automated decision.",
+      "bullets": [
+        "Every perception, reasoning step & tool action stored as an immutable event",
+        "Auditors can rewind and inspect the exact state the agent saw",
+        "Turns compliance from a 9-month blocker into a competitive moat"
+      ],
+      "callout_label": "INVESTOR EDGE",
+      "callout": "In regulated verticals, the cleanest audit trail beats the flashiest model.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "DILIGENCE CHECKLIST",
+      "title": "Demo-Ware vs. Enterprise-Ready AI",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Code-Enforced Invariants",
+          "sub": "Business & compliance rules never left to prompt luck"
+        },
+        {
+          "head": "Domain State Machines",
+          "sub": "Illegal workflow transitions rejected deterministically"
+        },
+        {
+          "head": "Event-Sourced Audit Trail",
+          "sub": "Full decision replay for regulated enterprise buyers"
+        },
+        {
+          "head": "Hexagonal Model Isolation",
+          "sub": "Swap models cleanly without breaking domain guarantees"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Amateur founders show flashy chat demos. Pro founders show deterministic domain guardrails.",
+      "sub": "That single distinction predicts who closes enterprise renewals.",
+      "tagline": "Save this guide for Series A technical diligence",
+      "accent": "#2563eb"
+    }
+  ]
+}

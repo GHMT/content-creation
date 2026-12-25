@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-217",
+  "layout": "concentric_rings",
+  "slug": "v57-architectural-fitness-functions",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "Architectural Fitness Functions for AI Code",
+  "subtitle": "Don't rely on human PR review to catch AI architectural drift\u2014automate boundary checks in CI.",
+  "footer_left": "CI AUTOMATION: ArchUnit & dependency-cruiser fail the build the second an agent leaks layers",
+  "footer_right": "AUTO-ENFORCED ARCH",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 CI GATE",
+      "title": "Automated Fitness Checks",
+      "sub": "ArchUnit \u00b7 dependency-cruiser \u00b7 Cycle & import linters",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 3 \u00b7 INFRASTRUCTURE",
+      "title": "DBs, HTTP & LLM SDKs",
+      "sub": "Allowed to import Ports\u2014forbidden from leaking inward",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "RING 2 \u00b7 BOUNDARIES",
+      "title": "Ports & Module Facades",
+      "sub": "Explicit typed contracts enforced on every pull request",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Pure Domain",
+      "sub": "Zero Framework Imports",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-014",
+  "layout": "split_comparison",
+  "slug": "v07-single-vendor-vs-llm-gateway",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "Hardcoded LLM SDK vs. Model-Agnostic Gateway",
+  "subtitle": "Today's frontier model is tomorrow's overpriced legacy dependency.",
+  "footer_left": "ARCHITECTURAL RULE: Abstract model calls behind a gateway + open MCP tools on day one",
+  "footer_right": "ZERO LOCK-IN",
+  "left": {
+    "badge": "FRAGILE COUPLING",
+    "title": "Single Vendor Lock-In",
+    "outcome": "Result: Outage Risk & Margin Compression",
+    "steps": [
+      {
+        "tag": "RISK 01",
+        "title": "SDK Scattered Everywhere",
+        "detail": "Raw vendor calls inside 15 microservices"
+      },
+      {
+        "tag": "RISK 02",
+        "title": "Single Point of Outage",
+        "detail": "Vendor 502s take your whole product down"
+      },
+      {
+        "tag": "RISK 03",
+        "title": "Zero Pricing Leverage",
+        "detail": "Trapped paying frontier prices for easy steps"
+      },
+      {
+        "tag": "RISK 04",
+        "title": "Painful Model Migration",
+        "detail": "3-week rewrite every time a better model drops"
+      }
+    ]
+  },
+  "right": {
+    "badge": "RESILIENT STACK",
+    "title": "LLM Gateway + MCP",
+    "outcome": "Result: 99.9% Uptime & Instant Price Drops",
+    "steps": [
+      {
+        "tag": "WIN 01",
+        "title": "Unified Gateway Layer",
+        "detail": "LiteLLM / clean port isolates every provider"
+      },
+      {
+        "tag": "WIN 02",
+        "title": "Automatic Failover",
+        "detail": "Circuit breaker routes to backup in <200ms"
+      },
+      {
+        "tag": "WIN 03",
+        "title": "Tiered Cost Routing",
+        "detail": "Cheap SLMs for 70% of steps, frontier for 30%"
+      },
+      {
+        "tag": "WIN 04",
+        "title": "30-Min Canary Upgrades",
+        "detail": "Benchmark & switch models via CI eval replay"
+      }
+    ]
+  }
+}

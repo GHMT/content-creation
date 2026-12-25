@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-071",
+  "layout": "pipeline_loop",
+  "slug": "v20-langgraph-state-machine",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "Cyclic State Machines for Production Agents",
+  "subtitle": "Explicit nodes, persisted checkpoints, and bounded loops beat free-form agent chatter.",
+  "footer_left": "PATTERN: LangGraph / Explicit State Graphs for deterministic control & resumable HITL",
+  "footer_right": "RESUMABLE STATE",
+  "edge_labels": {
+    "e1": "Load Checkpoint",
+    "e2": "Route Node",
+    "e3": "Validate State",
+    "e_retry": "Retry (Max 3)",
+    "e4": "Commit & Exit"
+  },
+  "governance_title": "WHY STATE MACHINES WIN IN PRODUCTION",
+  "governance_items": [
+    [
+      "Persisted Checkpoints",
+      "Resume cleanly after crash or HITL pause"
+    ],
+    [
+      "Deterministic Edges",
+      "Code controls routing\u2014not wishful prompts"
+    ],
+    [
+      "Bounded Cycles",
+      "Hard retry caps prevent infinite token burn"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "STATE INIT",
+      "title": "Hydrate Graph",
+      "details": [
+        "Load Thread State",
+        "Restore Checkpoint",
+        "Set Step Budget"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "PLAN NODE",
+      "title": "LLM Decision",
+      "details": [
+        "Reads Typed State",
+        "Picks Next Edge",
+        "Emits Tool Args"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "TOOL NODE",
+      "title": "Scoped Action",
+      "details": [
+        "Executes MCP Call",
+        "Enforces Timeout",
+        "Appends Result"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "CRITIC NODE",
+      "title": "State Guard",
+      "details": [
+        "Checks Invariants",
+        "Verifies Output",
+        "Triggers HITL Gate"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "END NODE",
+      "title": "Persist & Emit",
+      "details": [
+        "Saves Final State",
+        "Streams Outcome",
+        "Logs Full Trace"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

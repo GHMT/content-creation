@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-010",
+  "layout": "pdf_carousel",
+  "slug": "v05-infra-lockin-vs-orchestration",
+  "title": "Where Real Value Accrues in Enterprise AI Startups",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR THESIS \u00b7 DISTRIBUTED AI",
+      "title": "Infrastructure Lock-In vs. Orchestration Leverage",
+      "subtitle": "Foundation models commoditize every 90 days. Durable enterprise value accrues to who owns the workflow and state.",
+      "swipe_cue": "Swipe for the margin & moat breakdown  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 01 \u00b7 MODEL AGNOSTICISM",
+      "title": "Rent the Model. Own the Gateway.",
+      "lead": "Startups hardcoded to one LLM vendor face sudden margin compression and outage exposure.",
+      "bullets": [
+        "LLM Gateways (LiteLLM) route traffic across providers automatically",
+        "Every new model price drop immediately expands gross margins",
+        "Canary routing benchmarks new frontier or open models safely in hours"
+      ],
+      "callout_label": "DILIGENCE CHECK",
+      "callout": "Ask: 'If your primary LLM provider goes down for 3 hours, what happens to customers?'",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 02 \u00b7 DURABLE STATE",
+      "title": "Workflow State Beats Stateless Prompts",
+      "lead": "Chat logs have zero switching cost. Multi-step durable state has 10-year retention.",
+      "bullets": [
+        "Durable execution (Temporal/queues) survives deploys & multi-hour HITL pauses",
+        "Idempotency keys and Sagas safely execute real financial & ERP actions",
+        "Deep integrations turn the product into a System of Action"
+      ],
+      "callout_label": "SWITCHING COST",
+      "callout": "Ripping out an embedded orchestration engine is like firing a trained ops department.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 03 \u00b7 GROSS MARGINS",
+      "title": "Systems Engineering Is a 30-Point Margin Lever",
+      "lead": "Two startups selling the exact same AI feature can have a 30% gross margin gap.",
+      "bullets": [
+        "Prompt prefix caching cuts repeated system-prompt spend by 40\u201370%",
+        "Tiered SLM routing handles 70% of simple steps at 1/10th the cost",
+        "Async batching slashes compute bills on overnight reporting & enrichment"
+      ],
+      "callout_label": "WATCH OUT",
+      "callout": "Unbounded agent loops turn customer growth into negative gross margin.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "INVESTOR CHECKLIST",
+      "title": "4 Signals of Durable AI Infrastructure",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Multi-Provider Failover",
+          "sub": "Swap models in 1 day with zero domain-code rewrite"
+        },
+        {
+          "head": "Durable Async Execution",
+          "sub": "No multi-step agents trapped inside 30s HTTP requests"
+        },
+        {
+          "head": "Sub-Linear Compute Curve",
+          "sub": "Cost-per-task drops quarterly via caching & SLM distillation"
+        },
+        {
+          "head": "Regional Compliance Ready",
+          "sub": "EU/US inference routing built in from day one"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Every drop in inference cost transfers margin from model labs to orchestration-layer winners.",
+      "sub": "Bet on distributed systems engineers building stateful AI workflows.",
+      "tagline": "Save this framework for evaluating Series A AI infrastructure",
+      "accent": "#2563eb"
+    }
+  ]
+}

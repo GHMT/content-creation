@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-191",
+  "layout": "hub_and_spoke",
+  "slug": "v52-preventing-multi-agent-loops",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "Stopping Infinite Loops in Multi-Agent Systems",
+  "subtitle": "Unbounded agents will politely thank each other for $50. Enforce 6 hard breakers.",
+  "ring_label": "DETERMINISTIC SUPERVISOR & BUDGET GUARDRAILS",
+  "footer_left": "RULE: Never run peer-to-peer multi-agent loops without max_steps and cycle detection",
+  "footer_right": "BOUNDED ORCHESTRATION",
+  "hub": {
+    "badge": "CONTROL PLANE",
+    "title": "Loop Supervisor",
+    "sub1": "Tracks Global Step & $ Budget",
+    "sub2": "Terminates Cycles Deterministically",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "BREAKER 01",
+      "title": "Max-Step Cap",
+      "sub": "Hard Turn Limit (e.g. 12)",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "BREAKER 02",
+      "title": "Cycle Detector",
+      "sub": "Hash Repeated Tool Calls",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "BREAKER 03",
+      "title": "Token Ceiling",
+      "sub": "Hard Dollar Cap per Run",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "BREAKER 04",
+      "title": "Wall Timeout",
+      "sub": "Global Deadline Budget",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "BREAKER 05",
+      "title": "Typed Handoffs",
+      "sub": "No Raw Chat Ping-Pong",
+      "accent": "#059669"
+    },
+    {
+      "badge": "BREAKER 06",
+      "title": "HITL Escalation",
+      "sub": "Clean Exit on Deadlock",
+      "accent": "#059669"
+    }
+  ]
+}

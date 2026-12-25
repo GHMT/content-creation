@@ -1,0 +1,44 @@
+{
+  "layout": "concentric_rings",
+  "slug": "clean-architecture-ai",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "The Dependency Rule for AI Backends",
+  "subtitle": "Dependencies always point inward. Swap LLMs or vector DBs without touching domain logic.",
+  "footer_left": "HEXAGONAL RULE: Deterministic Invariants in the Core  ·  Probabilistic LLMs at the Edge",
+  "footer_right": "ZERO VENDOR LOCK-IN",
+  "preview_t": 0.30,
+  "rings": [
+    {
+      "badge": "OUTER RING · VOLATILE DETAILS",
+      "title": "LLMs, Vector DBs & Frameworks",
+      "sub": "OpenAI / Anthropic / Gemini · Pinecone · LangGraph · HTTP",
+      "accent": "#a855f7",
+      "fill": "rgba(168, 85, 247, 0.08)",
+      "fill_active": "rgba(168, 85, 247, 0.16)"
+    },
+    {
+      "badge": "RING 3 · ADAPTERS & BOUNDARIES",
+      "title": "LLM Gateways, MCP & ACLs",
+      "sub": "LiteLLM Adapters · Prompt Templates · Schema Translators",
+      "accent": "#38bdf8",
+      "fill": "rgba(56, 189, 248, 0.10)",
+      "fill_active": "rgba(56, 189, 248, 0.20)"
+    },
+    {
+      "badge": "RING 2 · APPLICATION CORE",
+      "title": "Use Cases & Agent Ports",
+      "sub": "Abstract LLM Port · Memory Port · Pure Domain Tests",
+      "accent": "#f59e0b",
+      "fill": "rgba(245, 158, 11, 0.11)",
+      "fill_active": "rgba(245, 158, 11, 0.22)"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Domain Entities",
+      "sub": "Invariants & Rules",
+      "accent": "#10b981",
+      "fill": "rgba(16, 185, 129, 0.18)",
+      "fill_active": "rgba(16, 185, 129, 0.30)"
+    }
+  ]
+}

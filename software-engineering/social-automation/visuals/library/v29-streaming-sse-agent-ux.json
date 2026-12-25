@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-106",
+  "layout": "pipeline_loop",
+  "slug": "v29-streaming-sse-agent-ux",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "Streaming SSE & Async Queues for Agents",
+  "subtitle": "A 12-second streamed agent with live milestones feels 3x faster than a 5-second blank spinner.",
+  "footer_left": "ARCHITECTURE: HTTP POST Enqueues Job -> Redis Pub/Sub -> SSE Streams Live Events",
+  "footer_right": "SUB-300MS TTFT",
+  "edge_labels": {
+    "e1": "202 Accepted",
+    "e2": "Stream Status",
+    "e3": "Tool Progress",
+    "e_retry": "Retry w/ Backoff",
+    "e4": "Final Outcome"
+  },
+  "governance_title": "STREAMING DESIGN RULES FOR AGENT APPS",
+  "governance_items": [
+    [
+      "Instant 202 Ack",
+      "Never hold web threads open for 60s"
+    ],
+    [
+      "Typed Event Stream",
+      "Emit thinking, tool_call, diff & done events"
+    ],
+    [
+      "Resumable Cursors",
+      "Reconnect cleanly if mobile network drops"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "CLIENT",
+      "title": "User Trigger",
+      "details": [
+        "POST /agent/run",
+        "Opens SSE Stream",
+        "Zero Frozen UI"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "QUEUE",
+      "title": "Durable Broker",
+      "details": [
+        "Temporal / BullMQ",
+        "Decouples Workers",
+        "Absorbs Spikes"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "WORKER",
+      "title": "Agent Runner",
+      "details": [
+        "Executes ReAct",
+        "Publishes Milestones",
+        "Streams Tokens"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "RETRY GATE",
+      "title": "Resiliency Layer",
+      "details": [
+        "Idempotency Key",
+        "Provider Failover",
+        "Step Timeout Cap"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "UI FEED",
+      "title": "Live Experience",
+      "details": [
+        "Instant Progress",
+        "Cited Final Card",
+        "Persisted History"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

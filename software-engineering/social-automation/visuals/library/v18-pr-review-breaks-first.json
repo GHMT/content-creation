@@ -1,0 +1,67 @@
+{
+  "anchor_id": "TOPIC-067",
+  "layout": "layered_stack",
+  "slug": "v18-pr-review-breaks-first",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "The 5-Layer CI Gate for High-Volume AI PRs",
+  "subtitle": "AI triples PR volume overnight. Automate deterministic checks before humans ever review.",
+  "footer_left": "LEFT: Automated PR Pipeline   |   RIGHT: Self-Healing Failure Feedback to Coding Agent",
+  "footer_right": "ZERO REVIEW BOTTLENECK",
+  "layers": [
+    {
+      "step": "GATE 01",
+      "badge": "SYNTAX & TYPES",
+      "title": "Strict Type-Check & Formatters",
+      "sub": "Catches hallucinated signatures and schema mismatches in <5s",
+      "accent": "#2563eb",
+      "pills": [
+        "TypeScript / mypy",
+        "Zero Warnings"
+      ]
+    },
+    {
+      "step": "GATE 02",
+      "badge": "ARCHITECTURE",
+      "title": "Automated Boundary & Duplication Lint",
+      "sub": "Blocks domain-to-infra leaks and AI copy-paste helper sprawl",
+      "accent": "#2563eb",
+      "pills": [
+        "ArchUnit",
+        "Dep-Cruiser"
+      ]
+    },
+    {
+      "step": "GATE 03",
+      "badge": "SECURITY",
+      "title": "SAST, Secrets & Dependency Allowlist",
+      "sub": "Stops slopsquatting packages and subtle auth bypasses automatically",
+      "accent": "#d97706",
+      "pills": [
+        "SAST",
+        "Pkg Audit"
+      ]
+    },
+    {
+      "step": "GATE 04",
+      "badge": "BEHAVIOR",
+      "title": "Unit, Integration & Holdout Suites",
+      "sub": "Verifies real edge cases and feeds failures back for self-healing",
+      "accent": "#059669",
+      "pills": [
+        "TDD Loop",
+        "Holdout E2E"
+      ]
+    },
+    {
+      "step": "GATE 05",
+      "badge": "HUMAN LEVERAGE",
+      "title": "Scoped Senior Review + AI Pre-Check",
+      "sub": "Seniors focus 100% on domain design & protected paths\u2014not style",
+      "accent": "#059669",
+      "pills": [
+        "Small PRs",
+        "Exec Records"
+      ]
+    }
+  ]
+}

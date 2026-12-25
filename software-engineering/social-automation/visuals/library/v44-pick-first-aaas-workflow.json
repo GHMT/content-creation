@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-159",
+  "layout": "pdf_carousel",
+  "slug": "v44-pick-first-aaas-workflow",
+  "title": "How to Pick Your First Workflow to Convert From SaaS to AaaS",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "FOUNDER PLAYBOOK \u00b7 SAAS TO AAAS",
+      "title": "How to Pick Your First SaaS-to-AaaS Workflow",
+      "subtitle": "Don't rewrite your whole SaaS to become AI-native. Wrap one high-friction workflow in an autonomous agent first.",
+      "swipe_cue": "Swipe for the 4-filter selection framework  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "FILTER 01 \u00b7 PAIN & FREQUENCY",
+      "title": "Target High-Frequency, Hated Repetitive Work",
+      "lead": "Automate what users dread doing 50 times a week\u2014not your flashiest showcase feature.",
+      "bullets": [
+        "Run a 2-hour Event Storming session to map manual handoff bottlenecks",
+        "Look for multi-tab copy-paste routines across CRM, email, and billing",
+        "High frequency gives you fast feedback data to tune accuracy quickly"
+      ],
+      "callout_label": "BEST CANDIDATES",
+      "callout": "Triage, reconciliation, enrichment, compliance checks & first-draft responses.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "FILTER 02 \u00b7 VERIFIABILITY",
+      "title": "Pick a Workflow With Crisp Pass/Fail Criteria",
+      "lead": "If a human can't easily grade whether the output is right, your eval suite can't either.",
+      "bullets": [
+        "Start with narrow, single-aggregate scope (e.g., Lead Qualification)",
+        "Prefer workflows where schemas, rules, or numbers verify correctness",
+        "Keep high-risk writes behind a 1-click HITL approval gate initially"
+      ],
+      "callout_label": "STRANGLER FIG",
+      "callout": "Attach the agent alongside your existing SaaS backend\u2014zero risky rewrite.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "FILTER 03 \u00b7 MEASURABLE ROI",
+      "title": "Tie Directly to Hours or Dollars Saved",
+      "lead": "CFOs buy measurable outcomes\u2014not vague 'AI productivity' promises.",
+      "bullets": [
+        "Launch a 2-week Shadow Mode pilot comparing agent vs. human side by side",
+        "Track Autonomous Resolution Rate, Time Saved, and Cost per Task",
+        "Price via hybrid base platform fee + outcome/task credits"
+      ],
+      "callout_label": "GO-TO-MARKET",
+      "callout": "A 2-week Shadow Mode proof closes enterprise AaaS deals faster than 10 decks.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "THE 4-FILTER CHECKLIST",
+      "title": "Your Ideal First AaaS Workflow Scores 4/4",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "High Frequency",
+          "sub": "Executed dozens or hundreds of times per week"
+        },
+        {
+          "head": "Bounded Scope",
+          "sub": "Single domain aggregate with clean API/MCP tools"
+        },
+        {
+          "head": "Clear Verification",
+          "sub": "Objective pass/fail criteria + reversible HITL review"
+        },
+        {
+          "head": "Hard Dollar ROI",
+          "sub": "Directly measurable labor or operational savings"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Ship one narrow, 95%-autonomous workflow in Shadow Mode\u2014and let real proof pull you into full AaaS.",
+      "sub": "Strangler Fig beats big-bang AI rewrites every single time.",
+      "tagline": "Save this playbook before scoping your next AI roadmap",
+      "accent": "#2563eb"
+    }
+  ]
+}

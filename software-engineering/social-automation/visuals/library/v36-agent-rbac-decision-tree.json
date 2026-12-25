@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-127",
+  "layout": "decision_tree",
+  "slug": "v36-agent-rbac-decision-tree",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "Designing RBAC & Tool Permissions for Agents",
+  "subtitle": "Never run a customer-facing agent with a super-admin token. Scope every tool by risk.",
+  "footer_left": "SECURITY RULE: Agents inherit the triggering user's exact RBAC + short-lived scoped tokens",
+  "footer_right": "LEAST PRIVILEGE",
+  "questions": [
+    {
+      "badge": "PERM 01",
+      "text": "Does the tool only read tenant-scoped data?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "PERM 02",
+      "text": "Is the write reversible (draft / staging)?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "PERM 03",
+      "text": "Does it move money, email clients or delete?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "TIER 01 \u00b7 READ",
+      "title": "Auto-Execute",
+      "line1": "User JWT + tenant",
+      "line2": "namespace filter.",
+      "metric": "Zero friction",
+      "accent": "#059669"
+    },
+    {
+      "badge": "TIER 02 \u00b7 DRAFT",
+      "title": "Stage + Undo",
+      "line1": "Create reversible",
+      "line2": "draft w/ audit log.",
+      "metric": "1-click rollback",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "TIER 03 \u00b7 WRITE",
+      "title": "Policy Check",
+      "line1": "Idempotency key +",
+      "line2": "OPA rule engine.",
+      "metric": "Bounded blast",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "TIER 04 \u00b7 RISK",
+      "title": "HITL Gate",
+      "line1": "Pause & require",
+      "line2": "signed approval.",
+      "metric": "CISO approved",
+      "accent": "#e11d48"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-037",
+  "layout": "decision_tree",
+  "slug": "v11-light-vs-dark-factory-tree",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "Light Factory vs. Dark Factory?",
+  "subtitle": "Classify your codebase module by module\u2014never pick one autonomy level blindly.",
+  "footer_left": "RULE: Automate low-blast-radius edges dark; keep core auth, billing & domain light",
+  "footer_right": "RISK-BASED AUTONOMY",
+  "questions": [
+    {
+      "badge": "GATE 01",
+      "text": "Does it touch auth, billing, IAM or PII?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "GATE 02",
+      "text": "Is the codebase complex brownfield?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "GATE 03",
+      "text": "Do you have hidden holdout E2E suites?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "HUMAN LED",
+      "title": "Strict Light",
+      "line1": "Protected paths +",
+      "line2": "mandatory senior PR.",
+      "metric": "Zero silent risk",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "ENTERPRISE",
+      "title": "Light Factory",
+      "line1": "Headless PRs + exec",
+      "line2": "records + human merge.",
+      "metric": "High trust \u00b7 4x speed",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "UPGRADE QA",
+      "title": "Build Holdouts",
+      "line1": "Add hidden E2E &",
+      "line2": "Digital Twins first.",
+      "metric": "Close test-cheating",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "LIGHTS-OUT",
+      "title": "Dark Factory",
+      "line1": "Spec -> verify ->",
+      "line2": "canary auto-deploy.",
+      "metric": "Max 10x velocity",
+      "accent": "#059669"
+    }
+  ]
+}

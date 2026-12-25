@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Model Is the CPU. The Harness Is the OS.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #050814;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  .stage-wrap {
+    position: relative;
+    width: 1080px;
+    height: 1080px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  }
+  canvas { display: block; width: 1080px; height: 1080px; }
+  .toolbar {
+    position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 99;
+    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 14px; border-radius: 12px; backdrop-filter: blur(8px);
+  }
+  .toolbar button {
+    background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .toolbar button:hover { background: #1d4ed8; }
+  .toolbar button.secondary { background: #334155; }
+  .toolbar button.secondary:hover { background: #475569; }
+  .toolbar button:disabled { opacity: 0.6; cursor: wait; }
+  body.headless .toolbar { display: none; }
+</style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="canvas" width="1080" height="1080"></canvas>
+  </div>
+  <div class="toolbar" id="toolbar">
+    <button id="recordBtn">Record 8s Seamless Loop (.webm)</button>
+    <button id="pngBtn" class="secondary">Download PNG</button>
+  </div>
+
+<script>
+if (navigator.webdriver || location.search.includes('headless=1')) {
+  document.body.classList.add('headless');
+}
+
+const SPEC = {"slug": "harness-engineering-loop", "eyebrow": "HARNESS ENGINEERING", "title": "The Model Is the CPU. The Harness Is the OS.", "subtitle": "Most agent failures aren't model problems\u2014they're context, tool, and verifier problems.", "footer_left": "RELIABILITY FORMULA: Clean Context  \u00d7  Ergonomic Tools  \u00d7  Deterministic Verifiers", "footer_right": "BOUNDED AUTONOMY", "edge_labels": {"e1": "Scoped Context", "e2": "Typed Tool Call", "e3": "Verify Output", "e_retry": "Fail \u2192 Self-Correct", "e4": "Pass \u2192 Commit"}, "governance_title": "HARNESS CONTROL PLANE (OUTSIDE THE LLM)", "governance_items": [["Bounded Autonomy", "Hard step, token & wall-clock limits"], ["Context Hygiene", "Compaction & pruning stop context rot"], ["Deterministic Replay", "Offline CI evals from full trajectories"]], "nodes": [{"id": "context", "step": "01", "title": "Context Loader", "badge": "ON-DEMAND CONTEXT", "details": ["Loads AGENTS.md Lazily", "Scoped Tool Schemas", "Compacted State Only"], "accent": "#38bdf8", "x": 70, "y": 240, "w": 280, "h": 180}, {"id": "model", "step": "02", "title": "LLM Reasoning", "badge": "THE CPU (MODEL)", "details": ["Plans Next Action", "Selects Scoped Tool", "Emits Strict JSON Args"], "accent": "#818cf8", "x": 400, "y": 240, "w": 280, "h": 180}, {"id": "runtime", "step": "03", "title": "Tool Sandbox", "badge": "ISOLATED RUNTIME", "details": ["Ephemeral MicroVM", "Least-Privilege Proxy", "Truncates Noisy Output"], "accent": "#a855f7", "x": 730, "y": 240, "w": 280, "h": 180}, {"id": "verifier", "step": "04", "title": "Deterministic Verifier", "badge": "ZERO-PROMPT GUARDS", "details": ["Compilers, Types & Schemas", "Architectural Linters", "Crisp 'Done' Predicates"], "accent": "#f59e0b", "x": 630, "y": 555, "w": 380, "h": 195}, {"id": "trajectory", "step": "05", "title": "Trajectory & Output", "badge": "RECORD + REPLAY", "details": ["Logs Full Execution Trace", "Surfaces Verified Result", "Feeds CI Regression Suite"], "accent": "#10b981", "x": 70, "y": 555, "w": 340, "h": 195}]};
+const LAYOUT = SPEC.layout || 'pipeline_loop';
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1080;
+const FONT = '-apple-system, BlinkMacSystemFont, Inter, sans-serif';
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function bezierPoint(p0, p1, p2, p3, t) {
+  const u = 1 - t;
+  const tt = t * t, uu = u * u;
+  return {
+    x: uu * u * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + tt * t * p3.x,
+    y: uu * u * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + tt * t * p3.y,
+  };
+}
+
+function drawBackground() {
+  const grad = ctx.createRadialGradient(540, 280, 40, 540, 540, 820);
+  grad.addColorStop(0, '#131f3a');
+  grad.addColorStop(0.55, '#0b1120');
+  grad.addColorStop(1, '#060a14');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.11)';
+  for (let gx = 36; gx < W; gx += 36) {
+    for (let gy = 36; gy < H; gy += 36) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawHeader() {
+  const eyebrow = '●  ' + SPEC.eyebrow;
+  ctx.font = '700 13px ' + FONT;
+  const pillW = Math.max(200, ctx.measureText(eyebrow).width + 40);
+  roundRect(ctx, 70, 52, pillW, 34, 17);
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#34d399';
+  ctx.fillText(eyebrow, 88, 74);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '800 38px ' + FONT;
+  ctx.fillText(SPEC.title, 70, 134);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '400 19px ' + FONT;
+  ctx.fillText(SPEC.subtitle, 70, 168);
+}
+
+function drawFooter(cycleT) {
+  ctx.fillStyle = '#64748b';
+  ctx.font = '600 13px ' + FONT;
+  ctx.fillText(SPEC.footer_left || '', 70, 995);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#34d399';
+  ctx.fillText(SPEC.footer_right || '', 1010, 995);
+  ctx.textAlign = 'left';
+
+  roundRect(ctx, 70, 1018, 940, 4, 2);
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+  ctx.fill();
+  roundRect(ctx, 70, 1018, Math.max(8, 940 * cycleT), 4, 2);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fill();
+}
+
+function drawArrowHead(x, y, angle, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-11, -6);
+  ctx.lineTo(-11, 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPacket(x, y, color, radius = 7.5) {
+  ctx.save();
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 22;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  ctx.restore();
+}
+
+// =========================================================================
+// LAYOUT 1: pipeline_loop
+// =========================================================================
+function renderPipelineLoop(cycleT) {
+  const nodeIds = SPEC.nodes.map(n => n.id);
+  const EL = SPEC.edge_labels || {
+    e1: 'Parse Spec', e2: 'Dispatch DAG', e3: 'Open PR Artifact',
+    e_retry: 'Fail → Auto-Fix Loop', e4: 'Pass → Verified',
+  };
+  const EDGES = [
+    { id: 'e1', color: '#38bdf8', label: EL.e1, p0: {x:350,y:330}, p1: {x:375,y:330}, p2: {x:375,y:330}, p3: {x:400,y:330}, startT: 0.04, endT: 0.16 },
+    { id: 'e2', color: '#818cf8', label: EL.e2, p0: {x:680,y:330}, p1: {x:705,y:330}, p2: {x:705,y:330}, p3: {x:730,y:330}, startT: 0.20, endT: 0.32 },
+    { id: 'e3', color: '#a855f7', label: EL.e3, p0: {x:895,y:420}, p1: {x:895,y:495}, p2: {x:855,y:490}, p3: {x:855,y:555}, startT: 0.36, endT: 0.48 },
+    { id: 'e_retry', color: '#f59e0b', label: EL.e_retry, dashed: true, p0: {x:730,y:555}, p1: {x:730,y:475}, p2: {x:805,y:485}, p3: {x:805,y:420}, startT: 0.52, endT: 0.65 },
+    { id: 'e4', color: '#10b981', label: EL.e4, p0: {x:630,y:652}, p1: {x:545,y:652}, p2: {x:495,y:652}, p3: {x:410,y:652}, startT: 0.72, endT: 0.88 },
+  ];
+
+  for (const e of EDGES) {
+    const active = cycleT >= e.startT && cycleT <= e.endT;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(e.p0.x, e.p0.y);
+    ctx.bezierCurveTo(e.p1.x, e.p1.y, e.p2.x, e.p2.y, e.p3.x, e.p3.y);
+    ctx.strokeStyle = active ? e.color : 'rgba(148, 163, 184, 0.30)';
+    ctx.lineWidth = active ? 3.5 : 2.2;
+    if (e.dashed) { ctx.setLineDash([7, 7]); ctx.lineDashOffset = -cycleT * 240; }
+    if (active) { ctx.shadowColor = e.color; ctx.shadowBlur = 14; }
+    ctx.stroke();
+    ctx.restore();
+
+    const prev = bezierPoint(e.p0, e.p1, e.p2, e.p3, 0.96);
+    drawArrowHead(e.p3.x, e.p3.y, Math.atan2(e.p3.y - prev.y, e.p3.x - prev.x), active ? e.color : 'rgba(148, 163, 184, 0.55)');
+
+    if (e.id === 'e_retry' || e.id === 'e4' || e.id === 'e3') {
+      const mid = bezierPoint(e.p0, e.p1, e.p2, e.p3, 0.5);
+      let lx = mid.x, ly = mid.y;
+      if (e.id === 'e_retry') { lx -= 105; ly -= 4; }
+      if (e.id === 'e3') { lx += 92; ly -= 4; }
+      if (e.id === 'e4') { ly += 32; }
+      ctx.save();
+      ctx.font = '700 13px ' + FONT;
+      const tw = ctx.measureText(e.label).width;
+      roundRect(ctx, lx - tw / 2 - 12, ly - 13, tw + 24, 26, 13);
+      ctx.fillStyle = active ? 'rgba(15, 23, 42, 0.96)' : 'rgba(15, 23, 42, 0.82)';
+      ctx.fill();
+      ctx.strokeStyle = active ? e.color : 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = active ? e.color : '#cbd5e1';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.label, lx, ly + 4);
+      ctx.restore();
+    }
+
+    if (active) {
+      const localT = (cycleT - e.startT) / (e.endT - e.startT);
+      const pt = bezierPoint(e.p0, e.p1, e.p2, e.p3, localT);
+      for (let i = 3; i >= 1; i--) {
+        const tp = bezierPoint(e.p0, e.p1, e.p2, e.p3, Math.max(0, localT - i * 0.045));
+        ctx.beginPath(); ctx.arc(tp.x, tp.y, 7 - i * 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = e.color + '55'; ctx.fill();
+      }
+      drawPacket(pt.x, pt.y, e.color, 8);
+    }
+  }
+
+  const windows = {
+    [nodeIds[0]]: [[0.00, 0.09]], [nodeIds[1]]: [[0.14, 0.24]],
+    [nodeIds[2]]: [[0.30, 0.40], [0.62, 0.72]], [nodeIds[3]]: [[0.46, 0.56], [0.68, 0.76]],
+    [nodeIds[4]]: [[0.85, 0.98]],
+  };
+  for (const n of SPEC.nodes) {
+    let pulse = 0;
+    for (const [s, e] of (windows[n.id] || [])) {
+      if (cycleT >= s && cycleT <= e) {
+        const mid = (s + e) / 2, half = (e - s) / 2;
+        pulse = Math.max(pulse, 1 - Math.abs(cycleT - mid) / half);
+      }
+    }
+    ctx.save();
+    roundRect(ctx, n.x, n.y, n.w, n.h, 18);
+    const g = ctx.createLinearGradient(n.x, n.y, n.x, n.y + n.h);
+    g.addColorStop(0, pulse > 0.1 ? '#172542' : '#111b31');
+    g.addColorStop(1, '#0c1324');
+    ctx.fillStyle = g;
+    if (pulse > 0.05) { ctx.shadowColor = n.accent; ctx.shadowBlur = 28 * pulse; }
+    ctx.fill();
+    ctx.lineWidth = pulse > 0.1 ? 2.6 : 1.5;
+    ctx.strokeStyle = pulse > 0.1 ? n.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.stroke();
+    ctx.restore();
+
+    roundRect(ctx, n.x + 20, n.y, n.w - 40, 3.5, 2);
+    ctx.fillStyle = n.accent; ctx.fill();
+
+    ctx.fillStyle = n.accent;
+    ctx.font = '800 13px ' + FONT;
+    ctx.fillText(n.step + '  ·  ' + n.badge, n.x + 22, n.y + 34);
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(n.x + n.w - 24, n.y + 30, 5 + pulse * 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = pulse > 0.1 ? n.accent : 'rgba(148, 163, 184, 0.35)';
+    if (pulse > 0.1) { ctx.shadowColor = n.accent; ctx.shadowBlur = 12; }
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 24px ' + FONT;
+    ctx.fillText(n.title, n.x + 22, n.y + 70);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(n.x + 22, n.y + 84); ctx.lineTo(n.x + n.w - 22, n.y + 84); ctx.stroke();
+
+    ctx.font = '500 15px ' + FONT;
+    n.details.forEach((line, idx) => {
+      const ly = n.y + 112 + idx * 26;
+      ctx.fillStyle = n.accent; ctx.fillText('›', n.x + 22, ly);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText(line, n.x + 36, ly);
+    });
+  }
+
+  roundRect(ctx, 70, 815, 940, 125, 16);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#38bdf8'; ctx.font = '800 13px ' + FONT;
+  ctx.fillText(SPEC.governance_title || 'FACTORY GOVERNANCE & SAFETY LAYER', 96, 846);
+  const items = SPEC.governance_items || [
+    ['Light vs. Dark Factory', 'Human gates on auth, IAM & billing'],
+    ['Zero Comprehension Debt', 'Visual execution records over diffs'],
+    ['Cheat-Proof Holdout QA', 'Grading suites hidden from agents'],
+  ];
+  items.forEach(([head, sub], i) => {
+    const bx = 96 + i * 305;
+    ctx.fillStyle = '#f8fafc'; ctx.font = '700 16px ' + FONT; ctx.fillText(head, bx, 882);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '400 13px ' + FONT; ctx.fillText(sub, bx, 906);
+  });
+}
+
+// =========================================================================
+// LAYOUT 2: hub_and_spoke (e.g., MCP Topology / LLM Gateway / Supervisor)
+// =========================================================================
+function renderHubAndSpoke(cycleT) {
+  const cx = 540, cy = 545;
+  const hub = SPEC.hub;
+  const spokes = SPEC.spokes;
+  const N = spokes.length;
+  const radiusX = 345, radiusY = 265;
+
+  // Outer dashed protocol ring
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 225, 175, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash([6, 8]);
+  ctx.lineDashOffset = -cycleT * 180;
+  ctx.stroke();
+  ctx.restore();
+
+  // Ring label
+  if (SPEC.ring_label) {
+    ctx.save();
+    ctx.font = '700 12px ' + FONT;
+    const tw = ctx.measureText(SPEC.ring_label).width;
+    roundRect(ctx, cx - tw / 2 - 14, cy - 175 - 13, tw + 28, 26, 13);
+    ctx.fillStyle = '#0d172b'; ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center';
+    ctx.fillText(SPEC.ring_label, cx, cy - 175 + 4);
+    ctx.restore();
+  }
+
+  // Compute spoke positions evenly around ellipse (starting top-right, skipping exact top/bottom collisions)
+  const angles = [-Math.PI * 0.78, -Math.PI * 0.22, 0.0, Math.PI * 0.25, Math.PI * 0.75, Math.PI];
+  const positions = spokes.map((s, i) => {
+    const a = angles[i % angles.length];
+    return { x: cx + Math.cos(a) * radiusX, y: cy + Math.sin(a) * radiusY };
+  });
+
+  // Draw spoke lines + animated bidirectional packets
+  spokes.forEach((s, i) => {
+    const pos = positions[i];
+    const slotStart = i / N;
+    const slotEnd = (i + 1) / N;
+    const active = cycleT >= slotStart && cycleT < slotEnd;
+    const localT = active ? (cycleT - slotStart) / (slotEnd - slotStart) : 0;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.strokeStyle = active ? s.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = active ? 3.2 : 1.8;
+    if (active) { ctx.shadowColor = s.accent; ctx.shadowBlur = 14; }
+    ctx.stroke();
+    ctx.restore();
+
+    if (active) {
+      // Outbound (0 -> 0.45), Return (0.55 -> 1.0)
+      let pFrac = localT < 0.5 ? (localT / 0.5) : (1 - (localT - 0.5) / 0.5);
+      const px = cx + (pos.x - cx) * (0.28 + pFrac * 0.52);
+      const py = cy + (pos.y - cy) * (0.28 + pFrac * 0.52);
+      drawPacket(px, py, s.accent, 7.5);
+    }
+  });
+
+  // Draw spoke cards
+  spokes.forEach((s, i) => {
+    const pos = positions[i];
+    const cw = 230, ch = 108;
+    const x = pos.x - cw / 2, y = pos.y - ch / 2;
+    const slotStart = i / N, slotEnd = (i + 1) / N;
+    const active = cycleT >= slotStart && cycleT < slotEnd;
+
+    ctx.save();
+    roundRect(ctx, x, y, cw, ch, 16);
+    const g = ctx.createLinearGradient(x, y, x, y + ch);
+    g.addColorStop(0, active ? '#182745' : '#111b31');
+    g.addColorStop(1, '#0b1222');
+    ctx.fillStyle = g;
+    if (active) { ctx.shadowColor = s.accent; ctx.shadowBlur = 24; }
+    ctx.fill();
+    ctx.lineWidth = active ? 2.4 : 1.4;
+    ctx.strokeStyle = active ? s.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.stroke();
+    ctx.restore();
+
+    roundRect(ctx, x + 16, y, cw - 32, 3, 2);
+    ctx.fillStyle = s.accent; ctx.fill();
+
+    ctx.fillStyle = s.accent;
+    ctx.font = '800 11.5px ' + FONT;
+    ctx.fillText(s.badge, x + 18, y + 28);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 19px ' + FONT;
+    ctx.fillText(s.title, x + 18, y + 58);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 13.5px ' + FONT;
+    ctx.fillText(s.sub, x + 18, y + 84);
+  });
+
+  // Central Hub Node
+  const hw = 250, hh = 152;
+  const hx = cx - hw / 2, hy = cy - hh / 2;
+  const hubPulse = 0.5 + 0.5 * Math.sin(cycleT * Math.PI * 12);
+  ctx.save();
+  roundRect(ctx, hx, hy, hw, hh, 24);
+  const hg = ctx.createLinearGradient(hx, hy, hx, hy + hh);
+  hg.addColorStop(0, '#1a2d52');
+  hg.addColorStop(1, '#0d172c');
+  ctx.fillStyle = hg;
+  ctx.shadowColor = hub.accent;
+  ctx.shadowBlur = 22 + hubPulse * 14;
+  ctx.fill();
+  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = hub.accent;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = hub.accent;
+  ctx.font = '800 12px ' + FONT;
+  ctx.fillText(hub.badge, cx, hy + 36);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '800 25px ' + FONT;
+  ctx.fillText(hub.title, cx, hy + 74);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '500 14px ' + FONT;
+  ctx.fillText(hub.sub1, cx, hy + 105);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText(hub.sub2, cx, hy + 128);
+  ctx.textAlign = 'left';
+}
+
+// =========================================================================
+// LAYOUT 3: split_comparison (Old vs. New / SaaS vs. AaaS / Amateur vs. Pro)
+// =========================================================================
+function renderSplitComparison(cycleT) {
+  const sides = [
+    { data: SPEC.left, x: 70, accent: SPEC.left.accent || '#f43f5e' },
+    { data: SPEC.right, x: 565, accent: SPEC.right.accent || '#10b981' },
+  ];
+  const colW = 445, colY = 215, colH = 720;
+
+  // VS badge in center
+  ctx.save();
+  ctx.beginPath(); ctx.arc(540, 560, 26, 0, Math.PI * 2);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)'; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.fillStyle = '#f8fafc'; ctx.font = '800 14px ' + FONT; ctx.textAlign = 'center';
+  ctx.fillText('VS', 540, 565);
+  ctx.restore();
+
+  sides.forEach((side, sIdx) => {
+    const d = side.data;
+    const x = side.x;
+
+    // Outer container
+    ctx.save();
+    roundRect(ctx, x, colY, colW, colH, 20);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.fill();
+    ctx.strokeStyle = side.accent + '66';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Header strip
+    roundRect(ctx, x + 22, colY + 22, colW - 44, 78, 14);
+    ctx.fillStyle = side.accent + '1c'; ctx.fill();
+    ctx.strokeStyle = side.accent + '55'; ctx.lineWidth = 1.2; ctx.stroke();
+
+    ctx.fillStyle = side.accent;
+    ctx.font = '800 12px ' + FONT;
+    ctx.fillText(d.badge, x + 40, colY + 48);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 24px ' + FONT;
+    ctx.fillText(d.title, x + 40, colY + 82);
+
+    // Animated vertical flow track through 4 step cards
+    const steps = d.steps;
+    const stepH = 112, gap = 22, startY = colY + 124;
+
+    // Vertical spine line
+    const spineX = x + 46;
+    ctx.save();
+    ctx.strokeStyle = side.accent + '44';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(spineX, startY + 28);
+    ctx.lineTo(spineX, startY + (steps.length - 1) * (stepH + gap) + 28);
+    ctx.stroke();
+    ctx.restore();
+
+    // Left moves slowly/choppily; Right moves smoothly & 2x faster to visually show velocity contrast!
+    const speedT = sIdx === 0 ? cycleT : ((cycleT * 2) % 1);
+    const activeIdx = Math.floor(speedT * steps.length);
+
+    // Animated glowing packet on spine
+    const totalSpan = (steps.length - 1) * (stepH + gap);
+    const py = startY + 28 + speedT * totalSpan;
+    drawPacket(spineX, py, side.accent, 6.5);
+
+    steps.forEach((st, idx) => {
+      const sy = startY + idx * (stepH + gap);
+      const isAct = idx === activeIdx;
+
+      ctx.save();
+      roundRect(ctx, x + 70, sy, colW - 92, stepH, 14);
+      ctx.fillStyle = isAct ? '#162440' : '#0d1527';
+      if (isAct) { ctx.shadowColor = side.accent; ctx.shadowBlur = 18; }
+      ctx.fill();
+      ctx.lineWidth = isAct ? 2 : 1.2;
+      ctx.strokeStyle = isAct ? side.accent : 'rgba(148, 163, 184, 0.2)';
+      ctx.stroke();
+      ctx.restore();
+
+      // Spine node dot
+      ctx.beginPath(); ctx.arc(spineX, sy + 28, isAct ? 8 : 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = isAct ? side.accent : '#1e293b'; ctx.fill();
+      ctx.strokeStyle = side.accent; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.fillStyle = side.accent;
+      ctx.font = '800 11.5px ' + FONT;
+      ctx.fillText(st.tag, x + 88, sy + 28);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 18px ' + FONT;
+      ctx.fillText(st.title, x + 88, sy + 56);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 14px ' + FONT;
+      ctx.fillText(st.detail, x + 88, sy + 84);
+    });
+
+    // Bottom metric pill inside column
+    roundRect(ctx, x + 22, colY + colH - 68, colW - 44, 46, 12);
+    ctx.fillStyle = side.accent + '22'; ctx.fill();
+    ctx.strokeStyle = side.accent + '66'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 15px ' + FONT;
+    ctx.fillText(d.outcome, x + colW / 2, colY + colH - 40);
+    ctx.textAlign = 'left';
+  });
+}
+
+// =========================================================================
+// LAYOUT 4: concentric_rings (Clean Architecture / Defense-in-Depth)
+// =========================================================================
+function renderConcentricRings(cycleT) {
+  const cx = 540, cy = 575;
+  const rings = SPEC.rings; // outer to inner (4 rings)
+  const radii = [365, 275, 185, 102];
+
+  // Draw rings outer -> inner
+  rings.forEach((r, i) => {
+    const rad = radii[i];
+    const active = Math.floor(cycleT * rings.length) === i;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fillStyle = active ? r.fill_active : r.fill;
+    if (active) { ctx.shadowColor = r.accent; ctx.shadowBlur = 24; }
+    ctx.fill();
+    ctx.lineWidth = active ? 3 : 1.8;
+    ctx.strokeStyle = active ? r.accent : r.accent + '88';
+    ctx.stroke();
+    ctx.restore();
+
+    // Label at top of each ring band
+    ctx.save();
+    ctx.textAlign = 'center';
+    if (i < 3) {
+      const ly = cy - rad + 34;
+      ctx.fillStyle = r.accent;
+      ctx.font = '800 13px ' + FONT;
+      ctx.fillText(r.badge, cx, ly);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 19px ' + FONT;
+      ctx.fillText(r.title, cx, ly + 24);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 13.5px ' + FONT;
+      ctx.fillText(r.sub, cx, ly + 45);
+    } else {
+      // Innermost core
+      ctx.fillStyle = r.accent;
+      ctx.font = '800 12px ' + FONT;
+      ctx.fillText(r.badge, cx, cy - 22);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 21px ' + FONT;
+      ctx.fillText(r.title, cx, cy + 8);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '500 13px ' + FONT;
+      ctx.fillText(r.sub, cx, cy + 32);
+    }
+    ctx.restore();
+  });
+
+  // Animated inward dependency arrows along 4 diagonal spokes (showing Dependency Rule!)
+  const spokeAngles = [Math.PI * 0.22, Math.PI * 0.78, Math.PI * 1.18, Math.PI * 1.82];
+  spokeAngles.forEach((a, idx) => {
+    const xOut = cx + Math.cos(a) * 355;
+    const yOut = cy + Math.sin(a) * 355;
+    const xIn = cx + Math.cos(a) * 112;
+    const yIn = cy + Math.sin(a) * 112;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.lineDashOffset = cycleT * 180;
+    ctx.beginPath(); ctx.moveTo(xOut, yOut); ctx.lineTo(xIn, yIn); ctx.stroke();
+    ctx.restore();
+
+    drawArrowHead(xIn, yIn, Math.atan2(yIn - yOut, xIn - xOut), '#38bdf8');
+
+    // Inward moving packet
+    const pT = (cycleT + idx * 0.25) % 1;
+    const px = xOut + (xIn - xOut) * pT;
+    const py = yOut + (yIn - yOut) * pT;
+    drawPacket(px, py, '#38bdf8', 6.5);
+  });
+}
+
+// =========================================================================
+// LAYOUT 5: layered_stack (5-tier vertical architecture stack)
+// =========================================================================
+function renderLayeredStack(cycleT) {
+  const layers = SPEC.layers;
+  const N = layers.length;
+  const lx = 110, lw = 860, lh = 118, gap = 22, startY = 220;
+
+  // Left vertical Request Flow rail (top -> bottom) & Right vertical Telemetry rail (bottom -> top)
+  const leftRailX = 76, rightRailX = 1004;
+  const topY = startY + 55, botY = startY + (N - 1) * (lh + gap) + 55;
+
+  // Left rail
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(leftRailX, topY); ctx.lineTo(leftRailX, botY); ctx.stroke();
+  drawArrowHead(leftRailX, botY, Math.PI / 2, '#38bdf8');
+  ctx.restore();
+
+  // Right rail
+  ctx.save();
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)'; ctx.lineWidth = 3;
+  ctx.setLineDash([6, 6]); ctx.lineDashOffset = cycleT * 200;
+  ctx.beginPath(); ctx.moveTo(rightRailX, botY); ctx.lineTo(rightRailX, topY); ctx.stroke();
+  drawArrowHead(rightRailX, topY, -Math.PI / 2, '#10b981');
+  ctx.restore();
+
+  // Active tier sweeps down (0..0.5) and telemetry sweeps up (0.5..1.0)
+  const downPhase = cycleT < 0.55;
+  const frac = downPhase ? (cycleT / 0.55) : ((cycleT - 0.55) / 0.45);
+  const activeIdx = downPhase
+    ? Math.min(N - 1, Math.floor(frac * N))
+    : Math.max(0, N - 1 - Math.floor(frac * N));
+
+  if (downPhase) {
+    drawPacket(leftRailX, topY + frac * (botY - topY), '#38bdf8', 7.5);
+  } else {
+    drawPacket(rightRailX, botY - frac * (botY - topY), '#10b981', 7.5);
+  }
+
+  layers.forEach((layer, i) => {
+    const y = startY + i * (lh + gap);
+    const active = i === activeIdx;
+
+    ctx.save();
+    roundRect(ctx, lx, y, lw, lh, 16);
+    const g = ctx.createLinearGradient(lx, y, lx + lw, y);
+    g.addColorStop(0, active ? '#172747' : '#111b31');
+    g.addColorStop(1, '#0b1222');
+    ctx.fillStyle = g;
+    if (active) { ctx.shadowColor = layer.accent; ctx.shadowBlur = 22; }
+    ctx.fill();
+    ctx.lineWidth = active ? 2.5 : 1.4;
+    ctx.strokeStyle = active ? layer.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.stroke();
+    ctx.restore();
+
+    // Left colored stripe
+    roundRect(ctx, lx, y + 18, 5, lh - 36, 3);
+    ctx.fillStyle = layer.accent; ctx.fill();
+
+    // Step + Badge
+    ctx.fillStyle = layer.accent;
+    ctx.font = '800 12.5px ' + FONT;
+    ctx.fillText(layer.step + '  ·  ' + layer.badge, lx + 26, y + 34);
+
+    // Title
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 23px ' + FONT;
+    ctx.fillText(layer.title, lx + 26, y + 68);
+
+    // Subtitle
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 14.5px ' + FONT;
+    ctx.fillText(layer.sub, lx + 26, y + 96);
+
+    // Right-side capability pills
+    let px = lx + lw - 22;
+    ctx.font = '600 13px ' + FONT;
+    [...layer.pills].reverse().forEach(p => {
+      const pw = ctx.measureText(p).width + 24;
+      px -= pw;
+      roundRect(ctx, px, y + 42, pw, 32, 16);
+      ctx.fillStyle = active ? layer.accent + '28' : 'rgba(30, 41, 59, 0.9)';
+      ctx.fill();
+      ctx.strokeStyle = active ? layer.accent : 'rgba(148, 163, 184, 0.3)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = active ? '#ffffff' : '#cbd5e1';
+      ctx.textAlign = 'center';
+      ctx.fillText(p, px + pw / 2, y + 63);
+      ctx.textAlign = 'left';
+      px -= 10;
+    });
+  });
+}
+
+// =========================================================================
+// LAYOUT 6: cheatsheet_grid (2x3 1-Page Save-Worthy Cheatsheet)
+// =========================================================================
+function renderCheatsheetGrid(cycleT) {
+  const cards = SPEC.cards; // 6 cards (2 cols x 3 rows)
+  const cw = 455, ch = 222, gapX = 30, gapY = 22;
+  const startX = 70, startY = 218;
+  const activeIdx = Math.floor(cycleT * cards.length);
+
+  cards.forEach((c, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = startX + col * (cw + gapX);
+    const y = startY + row * (ch + gapY);
+    const active = i === activeIdx;
+
+    ctx.save();
+    roundRect(ctx, x, y, cw, ch, 18);
+    const g = ctx.createLinearGradient(x, y, x, y + ch);
+    g.addColorStop(0, active ? '#182848' : '#111b31');
+    g.addColorStop(1, '#0b1222');
+    ctx.fillStyle = g;
+    if (active) { ctx.shadowColor = c.accent; ctx.shadowBlur = 24; }
+    ctx.fill();
+    ctx.lineWidth = active ? 2.5 : 1.4;
+    ctx.strokeStyle = active ? c.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.stroke();
+    ctx.restore();
+
+    // Top accent bar
+    roundRect(ctx, x + 20, y, cw - 40, 3.5, 2);
+    ctx.fillStyle = c.accent; ctx.fill();
+
+    // Badge + status dot
+    ctx.fillStyle = c.accent;
+    ctx.font = '800 12px ' + FONT;
+    ctx.fillText(c.badge, x + 22, y + 32);
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x + cw - 24, y + 28, active ? 6.5 : 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = active ? c.accent : 'rgba(148, 163, 184, 0.3)';
+    if (active) { ctx.shadowColor = c.accent; ctx.shadowBlur = 12; }
+    ctx.fill();
+    ctx.restore();
+
+    // Title
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 22px ' + FONT;
+    ctx.fillText(c.title, x + 22, y + 66);
+
+    // Description (2 crisp lines)
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 14.5px ' + FONT;
+    ctx.fillText(c.line1, x + 22, y + 98);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(c.line2, x + 22, y + 122);
+
+    // Bottom pill (Best For / Trade-off)
+    roundRect(ctx, x + 22, y + 150, cw - 44, 48, 12);
+    ctx.fillStyle = active ? c.accent + '22' : 'rgba(15, 23, 42, 0.85)';
+    ctx.fill();
+    ctx.strokeStyle = active ? c.accent + '88' : 'rgba(148, 163, 184, 0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = c.accent;
+    ctx.font = '800 11.5px ' + FONT;
+    ctx.fillText(c.pill_label, x + 36, y + 170);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '600 13.5px ' + FONT;
+    ctx.fillText(c.pill_text, x + 36, y + 189);
+  });
+}
+
+// =========================================================================
+// LAYOUT 7: decision_tree (Animated Binary Yes/No Architecture Flowchart)
+// =========================================================================
+function renderDecisionTree(cycleT) {
+  const qNodes = SPEC.questions; // 3 question nodes (Q1, Q2, Q3)
+  const outcomes = SPEC.outcomes; // 4 outcome cards (O1, O2, O3, O4)
+
+  // Fixed clean coordinates for 3 cascading binary decisions -> 4 outcomes
+  const Q_POS = [
+    { x: 140, y: 215, w: 460, h: 92 },
+    { x: 320, y: 395, w: 460, h: 92 },
+    { x: 480, y: 575, w: 460, h: 92 },
+  ];
+  const O_POS = [
+    { x: 70,  y: 780, w: 216, h: 155 },
+    { x: 311, y: 780, w: 216, h: 155 },
+    { x: 552, y: 780, w: 216, h: 155 },
+    { x: 793, y: 780, w: 216, h: 155 },
+  ];
+
+  // 4 animated decision paths cycling every 2 seconds
+  const pathIdx = Math.floor(cycleT * 4);
+  const localT = (cycleT * 4) % 1;
+
+  // Define connector segments
+  const segs = {
+    q1_o1: { p0: {x: 240, y: 307}, p1: {x: 178, y: 480}, p2: {x: 178, y: 600}, p3: {x: 178, y: 780}, label: qNodes[0].yes_label || 'YES', color: outcomes[0].accent },
+    q1_q2: { p0: {x: 470, y: 307}, p1: {x: 520, y: 345}, p2: {x: 550, y: 355}, p3: {x: 550, y: 395}, label: qNodes[0].no_label  || 'NO',  color: '#94a3b8' },
+    q2_o2: { p0: {x: 430, y: 487}, p1: {x: 419, y: 580}, p2: {x: 419, y: 660}, p3: {x: 419, y: 780}, label: qNodes[1].yes_label || 'YES', color: outcomes[1].accent },
+    q2_q3: { p0: {x: 640, y: 487}, p1: {x: 685, y: 525}, p2: {x: 710, y: 535}, p3: {x: 710, y: 575}, label: qNodes[1].no_label  || 'NO',  color: '#94a3b8' },
+    q3_o3: { p0: {x: 650, y: 667}, p1: {x: 660, y: 710}, p2: {x: 660, y: 735}, p3: {x: 660, y: 780}, label: qNodes[2].yes_label || 'NO',  color: outcomes[2].accent },
+    q3_o4: { p0: {x: 840, y: 667}, p1: {x: 901, y: 710}, p2: {x: 901, y: 735}, p3: {x: 901, y: 780}, label: qNodes[2].no_label  || 'YES', color: outcomes[3].accent },
+  };
+
+  const activePaths = [
+    ['q1_o1'],
+    ['q1_q2', 'q2_o2'],
+    ['q1_q2', 'q2_q3', 'q3_o3'],
+    ['q1_q2', 'q2_q3', 'q3_o4'],
+  ];
+  const curPath = activePaths[pathIdx];
+  const activeColor = outcomes[pathIdx].accent;
+
+  // Draw all edges
+  for (const [key, s] of Object.entries(segs)) {
+    const isAct = curPath.includes(key);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(s.p0.x, s.p0.y);
+    ctx.bezierCurveTo(s.p1.x, s.p1.y, s.p2.x, s.p2.y, s.p3.x, s.p3.y);
+    ctx.strokeStyle = isAct ? activeColor : 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = isAct ? 3.4 : 1.8;
+    if (isAct) { ctx.shadowColor = activeColor; ctx.shadowBlur = 14; }
+    ctx.stroke();
+    ctx.restore();
+
+    const prev = bezierPoint(s.p0, s.p1, s.p2, s.p3, 0.94);
+    drawArrowHead(s.p3.x, s.p3.y, Math.atan2(s.p3.y - prev.y, s.p3.x - prev.x), isAct ? activeColor : 'rgba(148, 163, 184, 0.5)');
+
+    // YES/NO pill
+    const mid = bezierPoint(s.p0, s.p1, s.p2, s.p3, 0.45);
+    ctx.save();
+    ctx.font = '800 12px ' + FONT;
+    const tw = ctx.measureText(s.label).width;
+    roundRect(ctx, mid.x - tw / 2 - 10, mid.y - 11, tw + 20, 22, 11);
+    ctx.fillStyle = isAct ? '#0f172a' : 'rgba(15, 23, 42, 0.9)';
+    ctx.fill();
+    ctx.strokeStyle = isAct ? activeColor : 'rgba(148, 163, 184, 0.35)';
+    ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = isAct ? activeColor : '#94a3b8';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.label, mid.x, mid.y + 4);
+    ctx.restore();
+  }
+
+  // Animate packet along curPath segments
+  const segCount = curPath.length;
+  const segPos = Math.min(segCount - 0.001, localT * segCount);
+  const segIdx = Math.floor(segPos);
+  const segT = segPos - segIdx;
+  const activeSeg = segs[curPath[segIdx]];
+  const pkt = bezierPoint(activeSeg.p0, activeSeg.p1, activeSeg.p2, activeSeg.p3, segT);
+  drawPacket(pkt.x, pkt.y, activeColor, 7.5);
+
+  // Draw Question Cards
+  qNodes.forEach((q, i) => {
+    const p = Q_POS[i];
+    const isHit = (i === 0) || (i === 1 && pathIdx >= 1) || (i === 2 && pathIdx >= 2);
+    ctx.save();
+    roundRect(ctx, p.x, p.y, p.w, p.h, 16);
+    ctx.fillStyle = isHit ? '#152340' : '#0f172a';
+    if (isHit) { ctx.shadowColor = activeColor; ctx.shadowBlur = 16; }
+    ctx.fill();
+    ctx.lineWidth = isHit ? 2.2 : 1.4;
+    ctx.strokeStyle = isHit ? activeColor : 'rgba(148, 163, 184, 0.28)';
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = isHit ? activeColor : '#94a3b8';
+    ctx.font = '800 11.5px ' + FONT;
+    ctx.fillText(q.badge, p.x + 20, p.y + 28);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px ' + FONT;
+    ctx.fillText(q.text, p.x + 20, p.y + 62);
+  });
+
+  // Draw 4 Outcome Cards
+  outcomes.forEach((o, i) => {
+    const p = O_POS[i];
+    const isWin = i === pathIdx && localT > 0.55;
+    ctx.save();
+    roundRect(ctx, p.x, p.y, p.w, p.h, 16);
+    const g = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
+    g.addColorStop(0, isWin ? '#182b4c' : '#111b31');
+    g.addColorStop(1, '#0b1222');
+    ctx.fillStyle = g;
+    if (isWin) { ctx.shadowColor = o.accent; ctx.shadowBlur = 26; }
+    ctx.fill();
+    ctx.lineWidth = isWin ? 2.6 : 1.4;
+    ctx.strokeStyle = isWin ? o.accent : 'rgba(148, 163, 184, 0.25)';
+    ctx.stroke();
+    ctx.restore();
+
+    roundRect(ctx, p.x + 16, p.y, p.w - 32, 3.5, 2);
+    ctx.fillStyle = o.accent; ctx.fill();
+
+    ctx.fillStyle = o.accent;
+    ctx.font = '800 11px ' + FONT;
+    ctx.fillText(o.badge, p.x + 16, p.y + 30);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 18px ' + FONT;
+    ctx.fillText(o.title, p.x + 16, p.y + 60);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 13px ' + FONT;
+    ctx.fillText(o.line1, p.x + 16, p.y + 92);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(o.line2, p.x + 16, p.y + 114);
+    ctx.fillStyle = o.accent;
+    ctx.font = '700 12.5px ' + FONT;
+    ctx.fillText(o.metric, p.x + 16, p.y + 140);
+  });
+}
+
+// =========================================================================
+// LAYOUT 8: maturity_ladder (Ascending Level 1 -> Level 5 Staircase)
+// =========================================================================
+function renderMaturityLadder(cycleT) {
+  const levels = SPEC.levels; // 5 levels ordered Level 1 (bottom) -> Level 5 (top)
+  const N = levels.length;
+  const activeIdx = Math.floor(cycleT * N);
+
+  const cardW = 560, cardH = 114;
+  // Staggered ascending staircase from bottom-left (i=0) to top-right (i=4)
+  const coords = levels.map((lv, i) => ({
+    x: 70 + i * 95,
+    y: 790 - i * 140,
+  }));
+
+  // Draw glowing ascending curve connecting the left-center of each step
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(coords[0].x + 28, coords[0].y + cardH / 2);
+  for (let i = 1; i < N; i++) {
+    ctx.lineTo(coords[i].x + 28, coords[i].y + cardH / 2);
+  }
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 7]);
+  ctx.lineDashOffset = -cycleT * 200;
+  ctx.stroke();
+  ctx.restore();
+
+  // Traveling packet climbing from Level 1 -> Level 5
+  const climbPos = cycleT * (N - 1);
+  const seg = Math.min(N - 2, Math.floor(climbPos));
+  const segT = climbPos - seg;
+  const px = coords[seg].x + 28 + (coords[seg + 1].x - coords[seg].x) * segT;
+  const py = coords[seg].y + cardH / 2 + (coords[seg + 1].y - coords[seg].y) * segT;
+  drawPacket(px, py, levels[activeIdx].accent, 8);
+
+  // Subtle vertical axis label on far left
+  ctx.save();
+  ctx.translate(42, 570);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = '#64748b';
+  ctx.font = '800 12px ' + FONT;
+  ctx.textAlign = 'center';
+  ctx.fillText('AUTONOMY & ENGINEERING LEVERAGE  →', 0, 0);
+  ctx.restore();
+
+  // Draw Level Cards
+  levels.forEach((lv, i) => {
+    const { x, y } = coords[i];
+    const active = i === activeIdx;
+    const passed = i <= activeIdx;
+
+    ctx.save();
+    roundRect(ctx, x, y, cardW, cardH, 16);
+    const g = ctx.createLinearGradient(x, y, x + cardW, y);
+    g.addColorStop(0, active ? '#18294a' : '#111b31');
+    g.addColorStop(1, '#0b1222');
+    ctx.fillStyle = g;
+    if (active) { ctx.shadowColor = lv.accent; ctx.shadowBlur = 24; }
+    ctx.fill();
+    ctx.lineWidth = active ? 2.6 : 1.4;
+    ctx.strokeStyle = active ? lv.accent : (passed ? lv.accent + '66' : 'rgba(148, 163, 184, 0.24)');
+    ctx.stroke();
+    ctx.restore();
+
+    // Level pill on left
+    roundRect(ctx, x + 16, y + 20, 74, 74, 14);
+    ctx.fillStyle = active ? lv.accent + '28' : 'rgba(15, 23, 42, 0.85)';
+    ctx.fill();
+    ctx.strokeStyle = lv.accent;
+    ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = lv.accent;
+    ctx.font = '800 11px ' + FONT;
+    ctx.fillText('LEVEL', x + 53, y + 46);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '900 28px ' + FONT;
+    ctx.fillText(String(i + 1), x + 53, y + 78);
+    ctx.textAlign = 'left';
+
+    // Title & detail
+    ctx.fillStyle = lv.accent;
+    ctx.font = '800 11.5px ' + FONT;
+    ctx.fillText(lv.badge, x + 108, y + 32);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 21px ' + FONT;
+    ctx.fillText(lv.title, x + 108, y + 62);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 13.5px ' + FONT;
+    ctx.fillText(lv.detail, x + 108, y + 90);
+  });
+}
+
+
+// =========================================================================
+// MAIN ANIMATION LOOP
+// =========================================================================
+const DURATION_MS = 8000;
+let startTime = null;
+
+function renderFrame(now) {
+  if (startTime === null) startTime = now;
+  const elapsed = Math.max(0, now - startTime);
+  const headlessT = SPEC.preview_t !== undefined ? SPEC.preview_t : 0.58;
+  const cycleT = document.body.classList.contains('headless')
+    ? headlessT
+    : Math.min(0.999999, (elapsed % DURATION_MS) / DURATION_MS);
+
+  drawBackground();
+  drawHeader();
+
+  if (LAYOUT === 'pipeline_loop') renderPipelineLoop(cycleT);
+  else if (LAYOUT === 'hub_and_spoke') renderHubAndSpoke(cycleT);
+  else if (LAYOUT === 'split_comparison') renderSplitComparison(cycleT);
+  else if (LAYOUT === 'concentric_rings') renderConcentricRings(cycleT);
+  else if (LAYOUT === 'layered_stack') renderLayeredStack(cycleT);
+  else if (LAYOUT === 'cheatsheet_grid') renderCheatsheetGrid(cycleT);
+  else if (LAYOUT === 'decision_tree') renderDecisionTree(cycleT);
+  else if (LAYOUT === 'maturity_ladder') renderMaturityLadder(cycleT);
+
+  drawFooter(cycleT);
+
+  if (!document.body.classList.contains('headless')) {
+    requestAnimationFrame(renderFrame);
+  }
+}
+
+requestAnimationFrame(renderFrame);
+
+document.getElementById('recordBtn').addEventListener('click', () => {
+  const btn = document.getElementById('recordBtn');
+  btn.disabled = true;
+  btn.textContent = 'Recording 8s loop...';
+  startTime = null;
+  const stream = canvas.captureStream(60);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+  const chunks = [];
+  recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = SPEC.slug + '.webm';
+    a.click();
+    btn.disabled = false;
+    btn.textContent = 'Record 8s Seamless Loop (.webm)';
+  };
+  recorder.start();
+  setTimeout(() => recorder.stop(), DURATION_MS);
+});
+
+document.getElementById('pngBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = SPEC.slug + '.png';
+  a.click();
+});
+</script>
+</body>
+</html>

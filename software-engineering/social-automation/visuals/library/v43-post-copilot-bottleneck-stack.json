@@ -1,0 +1,67 @@
+{
+  "anchor_id": "TOPIC-157",
+  "layout": "layered_stack",
+  "slug": "v43-post-copilot-bottleneck-stack",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "Breaking the Post-Copilot Delivery Bottleneck",
+  "subtitle": "Faster laptop coding just jams PR review & QA. Upgrade all 5 layers of the delivery pipe.",
+  "footer_left": "SYSTEMS TRUTH: Optimizing 1 step (coding) without upgrading verification creates queues",
+  "footer_right": "END-TO-END FLOW",
+  "layers": [
+    {
+      "step": "STAGE 01",
+      "badge": "INTENT LAYER",
+      "title": "Atomic Specs & Acceptance Scenarios",
+      "sub": "Replaces vague epics with crisp, verifiable Markdown blueprints",
+      "accent": "#2563eb",
+      "pills": [
+        "1-Page Spec",
+        "Edge Table"
+      ]
+    },
+    {
+      "step": "STAGE 02",
+      "badge": "GENERATION",
+      "title": "Parallel Sandboxed Coding Agents",
+      "sub": "Isolated git worktrees & MicroVMs execute file-locked task DAGs",
+      "accent": "#2563eb",
+      "pills": [
+        "Worktrees",
+        "MicroVMs"
+      ]
+    },
+    {
+      "step": "STAGE 03",
+      "badge": "VERIFICATION",
+      "title": "Hidden Holdout E2E + Digital Twins",
+      "sub": "Independent grading eliminates test-cheating & manual staging QA",
+      "accent": "#d97706",
+      "pills": [
+        "Holdout QA",
+        "Digital Twins"
+      ]
+    },
+    {
+      "step": "STAGE 04",
+      "badge": "INTEGRATION",
+      "title": "Automated Merge Queues & Backpressure",
+      "sub": "Re-verifies stacked PRs & blocks protected path violations automatically",
+      "accent": "#059669",
+      "pills": [
+        "Merge Queue",
+        "Protected Paths"
+      ]
+    },
+    {
+      "step": "STAGE 05",
+      "badge": "OVERSIGHT",
+      "title": "Execution Records & Canary Flags",
+      "sub": "Humans audit visual behavior in 2 minutes & ship progressively",
+      "accent": "#059669",
+      "pills": [
+        "Exec Records",
+        "Feature Flags"
+      ]
+    }
+  ]
+}

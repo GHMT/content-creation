@@ -1,0 +1,26 @@
+{
+  "layout": "hub_and_spoke",
+  "slug": "mcp-topology",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "MCP: The 'USB-C' Standard for AI Tools",
+  "subtitle": "One open protocol replaces fragile M x N glue code—with least-privilege boundaries.",
+  "ring_label": "OAUTH + LEAST-PRIVILEGE MCP LAYER",
+  "footer_left": "MCP TOPOLOGY: Host / Client  ↔  Stateless HTTP MCP Servers  ↔  Internal Systems",
+  "footer_right": "ZERO RAW DB CREDENTIALS",
+  "preview_t": 0.22,
+  "hub": {
+    "badge": "AI HOST & CLIENT",
+    "title": "Autonomous Agent",
+    "sub1": "Discovers Schemas Dynamically",
+    "sub2": "Enforces Scoped Tool Calls",
+    "accent": "#38bdf8"
+  },
+  "spokes": [
+    { "badge": "MCP SERVER 01", "title": "GitHub / Git", "sub": "PRs, Diffs & CI Logs", "accent": "#38bdf8" },
+    { "badge": "MCP SERVER 02", "title": "Postgres (RO)", "sub": "Scoped Tenant Queries", "accent": "#818cf8" },
+    { "badge": "MCP SERVER 03", "title": "Linear / Jira", "sub": "Specs & Issue State", "accent": "#a855f7" },
+    { "badge": "MCP SERVER 04", "title": "Internal APIs", "sub": "Billing & CRM Actions", "accent": "#f59e0b" },
+    { "badge": "MCP SERVER 05", "title": "Graph / Vector", "sub": "Permission-Aware RAG", "accent": "#10b981" },
+    { "badge": "MCP SERVER 06", "title": "Slack / Alerts", "sub": "HITL Approval Gates", "accent": "#ec4899" }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-130",
+  "layout": "pdf_carousel",
+  "slug": "v37-async-background-work-platforms",
+  "title": "The Rise of Async 'Background Work' Platforms in AI",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "MARKET THESIS \u00b7 DISTRIBUTED AI",
+      "title": "The Next $10B AI Companies Won't Look Like Chatbots",
+      "subtitle": "The biggest B2B AI winners look like invisible distributed engines completing thousands of back-office workflows per hour.",
+      "swipe_cue": "Swipe for the 4 investment signals  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "THESIS 01 \u00b7 UX SHIFT",
+      "title": "Chat Boxes Are High-Friction. Background Work Is Invisible.",
+      "lead": "Users don't wake up wanting to prompt a chatbot\u2014they want invoices reconciled and tickets resolved.",
+      "bullets": [
+        "Domain events (new claim, lead, invoice) trigger agents automatically",
+        "Async execution lets agents reason deeply, cross-check & self-verify",
+        "Humans only open an Agent Inbox to approve the 5% of tricky exceptions"
+      ],
+      "callout_label": "TAM EXPANSION",
+      "callout": "Background AaaS replaces BPO & operational headcount\u20145x\u201310x larger than SaaS TAM.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "THESIS 02 \u00b7 ARCHITECTURE",
+      "title": "Durable Execution Beats Fragile Sync Scripts",
+      "lead": "A 2-minute autonomous workflow cannot live inside a 30-second HTTP request.",
+      "bullets": [
+        "Temporal / durable queues survive server deploys and multi-hour HITL waits",
+        "Idempotency keys & Sagas prevent double-charges on retries",
+        "Bulkheads isolate heavy AI worker pools from core customer APIs"
+      ],
+      "callout_label": "DILIGENCE CHECK",
+      "callout": "Ask how the startup handles a 5x traffic spike without triggering LLM 429 storms.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "THESIS 03 \u00b7 MARGINS",
+      "title": "Batching & Async Routing Unlock 80% Gross Margins",
+      "lead": "Real-time synchronous AI forces expensive fast models. Async unlocks massive cost optimization.",
+      "bullets": [
+        "Overnight batching cuts inference spend by up to 50% on heavy ops",
+        "Tiered SLM routing handles routine extraction & triage at pennies",
+        "Prompt prefix caching eliminates redundant system-context billing"
+      ],
+      "callout_label": "INVESTOR EDGE",
+      "callout": "Async architectures convert compute latency into higher accuracy AND higher margins.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "PORTFOLIO FILTER",
+      "title": "4 Signs of a True Background-Work Winner",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Event-Triggered Execution",
+          "sub": "Starts from real business events, not a blank prompt box"
+        },
+        {
+          "head": "Durable State & Sagas",
+          "sub": "Safe retries, idempotency & compensating rollbacks"
+        },
+        {
+          "head": "Outcome-Based Pricing",
+          "sub": "Monetizes completed tasks rather than human seats"
+        },
+        {
+          "head": "Exception-Only Human UX",
+          "sub": "95% automated + 10-second review for the 5% edge cases"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "The most valuable B2B AI platforms often have the simplest UIs\u2014because the real product runs in the background.",
+      "sub": "Look for durable distributed engines quietly owning high-volume enterprise work.",
+      "tagline": "Save this thesis for B2B AI deal sourcing",
+      "accent": "#2563eb"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "layout": "maturity_ladder",
+  "slug": "ai-coding-maturity-ladder",
+  "eyebrow": "AI-NATIVE SDLC MATURITY",
+  "title": "The 5 Levels of AI Software Engineering",
+  "subtitle": "Most teams stop at Level 2. Real 5x–10x R&D leverage starts at Level 3 and above.",
+  "footer_left": "SELF-AUDIT: Which level is your engineering team actually operating at today?",
+  "footer_right": "LEVEL 1  →  LEVEL 5",
+  "preview_t": 0.65,
+  "levels": [
+    {
+      "badge": "INDIVIDUAL SPEED",
+      "title": "IDE Autocomplete",
+      "detail": "Inline tab completions; human still writes & structures all code",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "PROMPT PING-PONG",
+      "title": "Interactive Chat Coding",
+      "detail": "Devs chat in the IDE, copy-paste diffs & debug manually",
+      "accent": "#38bdf8"
+    },
+    {
+      "badge": "TEAM STANDARD",
+      "title": "Spec-Driven IDE Agents",
+      "detail": "Markdown specs, AGENTS.md rules & self-healing local test loops",
+      "accent": "#818cf8"
+    },
+    {
+      "badge": "HEADLESS PIPELINE",
+      "title": "Light AI Software Factory",
+      "detail": "Async sandboxed agents open PRs; humans gate auth & merges",
+      "accent": "#f59e0b"
+    },
+    {
+      "badge": "LIGHTS-OUT DELIVERY",
+      "title": "Dark AI Software Factory",
+      "detail": "Holdout E2E verification + Digital Twins + automated canary ship",
+      "accent": "#10b981"
+    }
+  ]
+}

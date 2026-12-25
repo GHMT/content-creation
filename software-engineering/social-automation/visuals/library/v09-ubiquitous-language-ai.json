@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-033",
+  "layout": "split_comparison",
+  "slug": "v09-ubiquitous-language-ai",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "Ubiquitous Language Cuts AI Hallucinations",
+  "subtitle": "Before tweaking your system prompts, align the vocabulary across specs, code, and docs.",
+  "footer_left": "DDD INSIGHT: Shared vocabulary eliminates ambiguity for both human teams and AI agents",
+  "footer_right": "ZERO SEMANTIC DRIFT",
+  "left": {
+    "badge": "AMBIGUOUS VOCABULARY",
+    "title": "Drifting Terminology",
+    "outcome": "Result: Confident AI Hallucinations",
+    "steps": [
+      {
+        "tag": "GAP 01",
+        "title": "PM Writes 'Client'",
+        "detail": "PRD defines billing rules for a 'Client'"
+      },
+      {
+        "tag": "GAP 02",
+        "title": "Code Uses 'Account'",
+        "detail": "DB table & API expose 'Organization'"
+      },
+      {
+        "tag": "GAP 03",
+        "title": "Support Says 'Workspace'",
+        "detail": "Help docs mix 3 overlapping terms"
+      },
+      {
+        "tag": "GAP 04",
+        "title": "AI Invents the Bridge",
+        "detail": "Agent joins wrong tables & guesses logic"
+      }
+    ]
+  },
+  "right": {
+    "badge": "DDD DISCIPLINE",
+    "title": "Ubiquitous Language",
+    "outcome": "Result: Crisp First-Pass Agent Accuracy",
+    "steps": [
+      {
+        "tag": "SYNC 01",
+        "title": "One Living Glossary",
+        "detail": "Versioned in repo right next to code"
+      },
+      {
+        "tag": "SYNC 02",
+        "title": "Exact Spec-to-Code Names",
+        "detail": "PRD, Entities & APIs share identical nouns"
+      },
+      {
+        "tag": "SYNC 03",
+        "title": "Bounded Context Scoping",
+        "detail": "Clear meaning inside Billing vs. Support"
+      },
+      {
+        "tag": "SYNC 04",
+        "title": "Zero-Guess Execution",
+        "detail": "Agents map specs to code deterministically"
+      }
+    ]
+  }
+}

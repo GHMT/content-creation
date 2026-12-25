@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-121",
+  "layout": "hub_and_spoke",
+  "slug": "v33-pure-domain-tests-ports",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "Pure Domain Tests Without Mocking Live LLMs",
+  "subtitle": "Isolate deterministic business logic behind clean ports so 90% of tests run in milliseconds.",
+  "ring_label": "HEXAGONAL PORTS (IN-MEMORY FAKES IN CI)",
+  "footer_left": "TEST STRATEGY: 90% Fast Deterministic Unit Tests  \u00b7  10% Targeted AI Evals at the Edge",
+  "footer_right": "MILLISECOND CI",
+  "hub": {
+    "badge": "TESTABLE CORE",
+    "title": "Domain Use Cases",
+    "sub1": "Zero HTTP / Zero Live LLMs",
+    "sub2": "100% Deterministic Assertions",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "PORT 01",
+      "title": "LLM Port",
+      "sub": "Stubbed JSON Replies",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PORT 02",
+      "title": "Vector Port",
+      "sub": "In-Memory Doc Store",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PORT 03",
+      "title": "Clock Port",
+      "sub": "Frozen Timestamps",
+      "accent": "#059669"
+    },
+    {
+      "badge": "PORT 04",
+      "title": "Tool Proxy",
+      "sub": "Recorded Trajectories",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "PORT 05",
+      "title": "Policy Port",
+      "sub": "Strict Invariant Rules",
+      "accent": "#059669"
+    },
+    {
+      "badge": "PORT 06",
+      "title": "Event Bus",
+      "sub": "Captured Domain Events",
+      "accent": "#2563eb"
+    }
+  ]
+}

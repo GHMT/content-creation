@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-136",
+  "layout": "hub_and_spoke",
+  "slug": "v40-prompt-injection-defense-hub",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "Defending Against Indirect Prompt Injection",
+  "subtitle": "Never concatenate untrusted web, email, or PDF text directly into privileged agent control.",
+  "ring_label": "STRICT DATA / INSTRUCTION SEPARATION BOUNDARY",
+  "footer_left": "SECURITY LAW: Break the Lethal Trifecta (Private Data + Untrusted Input + Write Tools)",
+  "footer_right": "DEFENSE IN DEPTH",
+  "hub": {
+    "badge": "SECURITY GATEWAY",
+    "title": "Agent Control Plane",
+    "sub1": "Treats External Text as Untrusted",
+    "sub2": "Validates Every Tool Call Externally",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "GUARD 01",
+      "title": "Input Delimiters",
+      "sub": "Isolate Untrusted Data",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "GUARD 02",
+      "title": "Injection Filter",
+      "sub": "Classifier Pre-Screen",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "GUARD 03",
+      "title": "Least Privilege",
+      "sub": "Read-Only by Default",
+      "accent": "#059669"
+    },
+    {
+      "badge": "GUARD 04",
+      "title": "Arg Validator",
+      "sub": "Strict Schema & Regex",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "GUARD 05",
+      "title": "Egress Allowlist",
+      "sub": "Block Exfil Domains",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "GUARD 06",
+      "title": "HITL Approval",
+      "sub": "Sign-Off on Writes",
+      "accent": "#059669"
+    }
+  ]
+}

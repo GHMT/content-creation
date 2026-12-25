@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-189",
+  "layout": "maturity_ladder",
+  "slug": "v51-fighting-comprehension-debt",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "5 Controls to Eliminate Comprehension Debt",
+  "subtitle": "Shipping 100k lines nobody understands is a board-level risk. Build these 5 defenses.",
+  "footer_left": "CTO TRUTH: Technical debt slows you down \u00b7 Comprehension debt blinds you at 3 AM",
+  "footer_right": "HUMAN CLARITY",
+  "levels": [
+    {
+      "badge": "DEFENSE 01",
+      "title": "Living Specs Next to Code",
+      "detail": "Keep /specs synced in Git so intent stays readable without reading diffs",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "DEFENSE 02",
+      "title": "Visual Execution Records",
+      "detail": "Attach traces, snapshots & before/after behavior runs to every PR",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DEFENSE 03",
+      "title": "Core Domain Ownership",
+      "detail": "Automate edges freely; keep senior humans owning core entities & schemas",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "DEFENSE 04",
+      "title": "Automated Cleanup Sweeps",
+      "detail": "Scheduled refactoring agents prune dead code & consolidate duplicates",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "DEFENSE 05",
+      "title": "Holdout Behavioral Suites",
+      "detail": "Independent E2E specs verify real behavior even as code evolves fast",
+      "accent": "#059669"
+    }
+  ]
+}

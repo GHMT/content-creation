@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-042",
+  "layout": "decision_tree",
+  "slug": "v13-ai-caching-decision-tree",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "Redis vs. Prefix Cache vs. Semantic Cache?",
+  "subtitle": "Stack the right AI cache layer to cut latency and boost gross margins by 30%.",
+  "footer_left": "MARGIN TIP: Always scope semantic caches by tenant_id and invalidate on doc updates",
+  "footer_right": "3-TIER AI CACHING",
+  "questions": [
+    {
+      "badge": "LAYER 01",
+      "text": "Is it an exact deterministic tool/API lookup?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "LAYER 02",
+      "text": "Do turns reuse a long static prompt/schema?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "LAYER 03",
+      "text": "Do users repeat similar intent with fresh TTL?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "EXACT CACHE",
+      "title": "Redis / CDN",
+      "line1": "Hash key + TTL for",
+      "line2": "deterministic lookups.",
+      "metric": "<5ms \u00b7 $0 LLM cost",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PROVIDER TIER",
+      "title": "Prefix Cache",
+      "line1": "Keep static rules &",
+      "line2": "schemas at prompt top.",
+      "metric": "40\u201370% token cut",
+      "accent": "#059669"
+    },
+    {
+      "badge": "LIVE REASONING",
+      "title": "Fresh LLM Run",
+      "line1": "Dynamic context or",
+      "line2": "real-time state.",
+      "metric": "Zero stale answers",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "INTENT CACHE",
+      "title": "Semantic Cache",
+      "line1": "Tenant-scoped vector",
+      "line2": "match (>0.96 cosine).",
+      "metric": "10x faster FAQs",
+      "accent": "#2563eb"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "anchor_id": "TOPIC-219",
+  "layout": "layered_stack",
+  "slug": "v58-small-senior-ai-pods",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "Anatomy of a High-Leverage 3-Person AI Pod",
+  "subtitle": "How 3 senior builders with specs, CI guardrails & coding agents out-ship a 12-person squad.",
+  "footer_left": "ORG DESIGN: Eliminate handoff bureaucracy; invest in clarity, architecture & automated QA",
+  "footer_right": "4X TEAM LEVERAGE",
+  "layers": [
+    {
+      "step": "ROLE 01",
+      "badge": "DISCOVERY & SPECS",
+      "title": "Product Lead (Spec Author)",
+      "sub": "Runs live AI prototypes with users & writes atomic acceptance specs",
+      "accent": "#2563eb",
+      "pills": [
+        "Live Prototypes",
+        "1-Page Specs"
+      ]
+    },
+    {
+      "step": "ROLE 02",
+      "badge": "ARCHITECTURE",
+      "title": "Principal Architect (System Director)",
+      "sub": "Owns Bounded Contexts, AGENTS.md rules & protected critical paths",
+      "accent": "#2563eb",
+      "pills": [
+        "DDD Boundaries",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "step": "ROLE 03",
+      "badge": "HARNESS & OPS",
+      "title": "Senior Harness / Platform Engineer",
+      "sub": "Maintains sandboxes, holdout E2E suites, MCP servers & telemetry",
+      "accent": "#059669",
+      "pills": [
+        "CI Safety Net",
+        "Holdout E2E"
+      ]
+    },
+    {
+      "step": "FLEET 04",
+      "badge": "EXECUTION",
+      "title": "Parallel Sandboxed Coding Agents",
+      "sub": "Execute specs across git worktrees & self-heal failing tests",
+      "accent": "#d97706",
+      "pills": [
+        "Git Worktrees",
+        "TDD Loops"
+      ]
+    },
+    {
+      "step": "OUTPUT 05",
+      "badge": "VELOCITY",
+      "title": "Continuous Verified Releases",
+      "sub": "Daily canary deploys with low incident rate & zero handoff drag",
+      "accent": "#059669",
+      "pills": [
+        "Daily Ships",
+        "Low MTTR"
+      ]
+    }
+  ]
+}

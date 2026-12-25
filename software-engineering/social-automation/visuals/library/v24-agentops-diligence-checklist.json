@@ -1,0 +1,108 @@
+{
+  "anchor_id": "TOPIC-080",
+  "layout": "pdf_carousel",
+  "slug": "v24-agentops-diligence-checklist",
+  "title": "The 5-Minute AgentOps Diligence Checklist for Investors",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "FOR CTOS, FOUNDERS & INVESTORS",
+      "title": "The 5-Minute AgentOps Diligence Checklist",
+      "subtitle": "Anyone can build a viral AI agent demo in a weekend. Ask these 5 questions to see if it can survive production.",
+      "swipe_cue": "Swipe to see the 5 checks  \u2192",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 01 \u00b7 QUALITY",
+      "title": "Show Me Your Automated Eval Suite",
+      "lead": "If a team edits a system prompt and 'tests it with 3 chats', they don't have evals\u2014they have hope.",
+      "bullets": [
+        "Deterministic assertions for schemas, tool order, latency & cost",
+        "Calibrated LLM-as-a-Judge rubrics for qualitative reasoning",
+        "CI gate that blocks regressions on every prompt or model change"
+      ],
+      "callout_label": "RED FLAG",
+      "callout": "Founders quoting public benchmarks instead of their own golden trajectory pass rate.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 02 \u00b7 SECURITY",
+      "title": "Prove Multi-Tenant Data Isolation",
+      "lead": "A system prompt saying 'only answer for Tenant A' is not security.",
+      "bullets": [
+        "Strict tenant namespaces enforced at the vector DB & cache layer",
+        "Permission-aware RAG filtering documents before they hit the prompt",
+        "Zero cross-customer contamination in long-term episodic memory"
+      ],
+      "callout_label": "WHY IT MATTERS",
+      "callout": "One missing tenant filter leaks Customer A's secrets to Customer B\u2014and ends enterprise deals.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 03 \u00b7 UNIT ECONOMICS",
+      "title": "What Is Your Cost Per Completed Task?",
+      "lead": "Naive AI startups pitch 80% SaaS margins while silently running 45% margins on unoptimized loops.",
+      "bullets": [
+        "Prompt prefix caching for repeated system rules & tool schemas",
+        "Tiered routing: cheap SLMs for 70% of steps, frontier models for 30%",
+        "Hard step & dollar ceilings inside the harness to kill runaway loops"
+      ],
+      "callout_label": "MARGIN CHECK",
+      "callout": "Verify that your happiest power users aren't your most unprofitable customers.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 04 \u00b7 CONTROL PLANE",
+      "title": "How Are Risky Tool Calls Sandboxed?",
+      "lead": "Indirect prompt injection stops being a joke the second an agent holds write-access APIs.",
+      "bullets": [
+        "Least-privilege MCP proxies\u2014never raw admin DB credentials",
+        "Ephemeral MicroVMs for any code or shell execution",
+        "Human-in-the-Loop (HITL) approval gates on external mutating actions"
+      ],
+      "callout_label": "ENTERPRISE REALITY",
+      "callout": "CISOs don't buy black-box autonomy\u2014they buy deterministic control planes wrapping smart models.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "SAVE THIS CHEATSHEET",
+      "title": "5 Pillars of Production-Ready AI",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Automated Evals in CI",
+          "sub": "Deterministic checks + calibrated rubrics on every change"
+        },
+        {
+          "head": "Storage-Layer Isolation",
+          "sub": "Tenant & RBAC boundaries enforced outside the prompt"
+        },
+        {
+          "head": "Disciplined Tokenomics",
+          "sub": "Tracked cost-per-task with caching, pruning & SLM routing"
+        },
+        {
+          "head": "Sandboxed Control Plane",
+          "sub": "Scoped MCP proxies, MicroVMs & HITL approval gates"
+        },
+        {
+          "head": "Full-Trace Observability",
+          "sub": "OpenTelemetry / Langfuse traces + offline trajectory replay"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Production AI is 20% model calls and 80% disciplined software engineering.",
+      "sub": "Bookmark this checklist for your next architecture review or startup diligence call.",
+      "tagline": "Save & share with your technical diligence team",
+      "accent": "#2563eb"
+    }
+  ]
+}

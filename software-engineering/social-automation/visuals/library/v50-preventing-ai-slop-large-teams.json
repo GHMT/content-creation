@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-187",
+  "layout": "concentric_rings",
+  "slug": "v50-preventing-ai-slop-large-teams",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "4 Rings That Stop 'AI Slop' Across Large Teams",
+  "subtitle": "Left unchecked, coding agents will write 7 slightly different date formatters in one repo.",
+  "footer_left": "TEAM RULE: Encode shared utilities & boundaries in repo rules + CI\u2014never rely on memory",
+  "footer_right": "ZERO CODE SPRAWL",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 DISCOVERY",
+      "title": "Repo Map & Utility Index",
+      "sub": "AGENTS.md lists shared helpers so agents reuse instead of reinventing",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 3 \u00b7 STANDARDS",
+      "title": "Scoped Specs & Small PRs",
+      "sub": "Strict PR line caps + explicit out-of-scope fences per ticket",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 2 \u00b7 AUTOMATED CI",
+      "title": "Duplication & Boundary Lint",
+      "sub": "Clone detectors, strict types & ArchUnit kill slop before review",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Clean Domain",
+      "sub": "Cohesive Modules",
+      "accent": "#059669"
+    }
+  ]
+}

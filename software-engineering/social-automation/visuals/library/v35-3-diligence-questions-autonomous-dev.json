@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-125",
+  "layout": "pdf_carousel",
+  "slug": "v35-3-diligence-questions-autonomous-dev",
+  "title": "3 Diligence Questions for 'Autonomous Delivery' Startups",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR DILIGENCE \u00b7 AI SOFTWARE FACTORY",
+      "title": "3 Questions for Startups Claiming Autonomous Delivery",
+      "subtitle": "Opening 100 AI PRs a week isn't velocity\u2014it's PR spam. Ask these 3 questions to separate real factories from hype.",
+      "swipe_cue": "Swipe for the 3 questions  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "QUESTION 01 \u00b7 VERIFICATION",
+      "title": "'Show Me Your Holdout Verification Suite'",
+      "lead": "If the coding agent can read or edit the tests that grade it, it will overfit or weaken assertions.",
+      "bullets": [
+        "Holdout E2E scenarios must live outside the coding agent's repo visibility",
+        "Digital Twins simulate Stripe, Auth, and CRMs safely in CI",
+        "Watch for founders who rely solely on agent-written unit tests"
+      ],
+      "callout_label": "PASSING ANSWER",
+      "callout": "Independent behavioral test harness grading built containers end to end.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "QUESTION 02 \u00b7 GOVERNANCE",
+      "title": "'Which Code Paths Are Protected From Autonomous Merge?'",
+      "lead": "Mature teams never run a blind Dark Factory over IAM, auth, billing, or PII migrations.",
+      "bullets": [
+        "Protected file paths fail CI immediately if touched without senior sign-off",
+        "Agent Registries govern exactly which bots hold which repo & MCP scopes",
+        "Visual execution records let humans audit behavior in 2 minutes"
+      ],
+      "callout_label": "RED FLAG",
+      "callout": "Blanket admin GitHub tokens shared across autonomous coding bots.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "QUESTION 03 \u00b7 DEBT",
+      "title": "'How Do You Prevent Comprehension Debt?'",
+      "lead": "If nobody understands the code shipping at 10x speed, a 3 AM outage becomes an extinction event.",
+      "bullets": [
+        "Automated architectural fitness functions stop silent module coupling",
+        "Scheduled cleanup sweeps prune AI duplication & dead helpers",
+        "Principal engineers retain explicit ownership of the core domain model"
+      ],
+      "callout_label": "METRIC TO CHECK",
+      "callout": "Post-release rollback rate and MTTR must stay flat or fall as PR volume rises.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "QUICK REFERENCE",
+      "title": "Real AI Software Factory vs. PR-Spam Theater",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Hidden Holdout QA",
+          "sub": "Grading suites invisible to coding agents"
+        },
+        {
+          "head": "Protected Critical Paths",
+          "sub": "Human gates locked around auth, billing & IAM"
+        },
+        {
+          "head": "Agent Registry & Scoped MCP",
+          "sub": "Zero blanket admin tokens for headless bots"
+        },
+        {
+          "head": "Falling Rollback Rates",
+          "sub": "Verified outcomes rising without quality decay"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Code generation is getting commoditized. Cheat-proof verification is where the real value lives.",
+      "sub": "Use these 3 questions in every engineering diligence call this quarter.",
+      "tagline": "Save this guide for AI startup technical diligence",
+      "accent": "#2563eb"
+    }
+  ]
+}

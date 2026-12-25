@@ -1,0 +1,67 @@
+{
+  "anchor_id": "TOPIC-134",
+  "layout": "layered_stack",
+  "slug": "v39-rag-80-to-98-accuracy-stack",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "Taking RAG From 80% Demo to 98% Production",
+  "subtitle": "The first 80% takes an afternoon. The last 18% requires these 5 engineering layers.",
+  "footer_left": "LEFT: Ingestion & Retrieval Flow   |   RIGHT: Golden Eval & Correction Feedback Loop",
+  "footer_right": "98% PRECISION",
+  "layers": [
+    {
+      "step": "STAGE 01",
+      "badge": "INGESTION",
+      "title": "Structure-Aware Chunking & CDC",
+      "sub": "Preserves tables/headings & re-embeds only changed docs incrementally",
+      "accent": "#2563eb",
+      "pills": [
+        "Semantic Chunks",
+        "Doc Hashing"
+      ]
+    },
+    {
+      "step": "STAGE 02",
+      "badge": "SECURITY",
+      "title": "Metadata & Permission Pre-Filtering",
+      "sub": "Enforces tenant_id, doc type, date & user ACLs before vector search",
+      "accent": "#d97706",
+      "pills": [
+        "Tenant Filter",
+        "Live ACLs"
+      ]
+    },
+    {
+      "step": "STAGE 03",
+      "badge": "RECALL",
+      "title": "Hybrid Search (BM25 + Dense Vectors)",
+      "sub": "Captures both exact SKUs/error codes and semantic meaning",
+      "accent": "#2563eb",
+      "pills": [
+        "BM25",
+        "Vector Top-50"
+      ]
+    },
+    {
+      "step": "STAGE 04",
+      "badge": "PRECISION",
+      "title": "Cross-Encoder Reranker + GraphRAG",
+      "sub": "Compresses top-50 to top-5 exact chunks & resolves multi-hop links",
+      "accent": "#059669",
+      "pills": [
+        "Reranker",
+        "Knowledge Graph"
+      ]
+    },
+    {
+      "step": "STAGE 05",
+      "badge": "GROUNDING",
+      "title": "Cited Generation & Retrieval Evals",
+      "sub": "Forces clickable doc citations & tracks recall@5 on golden queries",
+      "accent": "#059669",
+      "pills": [
+        "Citations",
+        "Recall@5 CI"
+      ]
+    }
+  ]
+}

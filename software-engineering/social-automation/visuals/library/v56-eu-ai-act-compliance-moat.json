@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-200",
+  "layout": "pdf_carousel",
+  "slug": "v56-eu-ai-act-compliance-moat",
+  "title": "Why EU AI Act & Governance Create Moats for AI Startups",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR THESIS \u00b7 AGENTOPS & GOVERNANCE",
+      "title": "Why AI Regulation Creates Moats for Prepared Startups",
+      "subtitle": "Strict AI governance doesn't kill the best startups\u2014it kills their sloppy competitors and unlocks Fortune 500 budgets.",
+      "swipe_cue": "Swipe for the 4 compliance moat levers  \u2192",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 01 \u00b7 PROCUREMENT",
+      "title": "Most Enterprise AI Pilots Die in Legal Review",
+      "lead": "Accuracy wins the pilot. Governance, privacy, and auditability win the 3-year contract.",
+      "bullets": [
+        "Zero-data-retention model contracts & automatic PII redaction",
+        "Regional EU/US inference routing built into the gateway layer",
+        "Clean tenant isolation across vector DBs, caches & episodic memory"
+      ],
+      "callout_label": "MARKET DYNAMIC",
+      "callout": "Prepared startups close enterprise deals while unprepared rivals stall for 9 months.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 02 \u00b7 AUDITABILITY",
+      "title": "Explainability & Decision Trails Are Mandatory",
+      "lead": "Under the EU AI Act and SOC2, high-risk automated decisions must be traceable.",
+      "bullets": [
+        "Immutable logs of inputs, cited sources, tool actions & human approvers",
+        "Deterministic HITL approval gates for high-impact customer actions",
+        "1-click audit export turns compliance teams from blockers into champions"
+      ],
+      "callout_label": "SWITCHING COST",
+      "callout": "Once embedded in a regulated company's audit pipeline, churn drops near zero.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "MOAT 03 \u00b7 CATEGORY",
+      "title": "Why 'Boring' Governance Startups Outperform AI Toys",
+      "lead": "Consumer AI toys spike and churn. Enterprise governance & AgentOps print recurring revenue.",
+      "bullets": [
+        "Every CISO needs runtime guardrails, red-teaming & MCP auditing",
+        "Every regulated enterprise needs continuous drift & bias monitoring",
+        "Multi-year enterprise contracts with 95%+ gross retention"
+      ],
+      "callout_label": "HISTORICAL PARALLEL",
+      "callout": "SOC2 unlocked cloud SaaS. Verifiable AgentOps unlocks Fortune 500 autonomous AI.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "INVESTOR SCORECARD",
+      "title": "4 Governance Signals That Predict Enterprise Wins",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Compliance by Design",
+          "sub": "Built into architecture early\u2014never bolted on after Series A"
+        },
+        {
+          "head": "Regional & Zero-Retention",
+          "sub": "Passes EU GDPR & enterprise data residency day one"
+        },
+        {
+          "head": "Auditable Decision Logs",
+          "sub": "Full traceability for every autonomous action"
+        },
+        {
+          "head": "Continuous Red-Teaming",
+          "sub": "Automated security & fairness evals running in CI"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Heavy regulation scares tourists away\u2014and hands enterprise markets to disciplined builders.",
+      "sub": "Look for startups turning governance and auditability into their sharpest sales weapon.",
+      "tagline": "Save this thesis for regulated B2B AI investing",
+      "accent": "#2563eb"
+    }
+  ]
+}

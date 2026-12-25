@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-039",
+  "layout": "pdf_carousel",
+  "slug": "v12-multi-tenant-isolation-aaas",
+  "title": "Multi-Tenant Data Isolation in Agentic Products",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "CTO SECURITY GUIDE \u00b7 SAAS TO AAAS",
+      "title": "Multi-Tenant Data Isolation in Agentic AI",
+      "subtitle": "One missing tenant filter in a vector store or memory cache can leak Customer A's secrets to Customer B\u2014and end your company.",
+      "swipe_cue": "Swipe for the 4 isolation layers  \u2192",
+      "accent": "#e11d48"
+    },
+    {
+      "type": "content",
+      "badge": "LAYER 01 \u00b7 VECTOR & RAG",
+      "title": "Isolate Embeddings at the Storage Layer",
+      "lead": "A system prompt saying 'only answer for Tenant A' is NOT security.",
+      "bullets": [
+        "Use dedicated tenant namespaces or mandatory row-level security filters",
+        "Inject tenant_id from verified JWT auth\u2014never from LLM-generated args",
+        "Enforce document-level RBAC before chunks ever enter the context window"
+      ],
+      "callout_label": "HARD RULE",
+      "callout": "Never trust the LLM to filter out another customer's retrieved chunks.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "LAYER 02 \u00b7 MEMORY & CACHE",
+      "title": "Key Every Cache & Memory Store by Tenant",
+      "lead": "Shared semantic caches are one of the most common silent cross-tenant leaks.",
+      "bullets": [
+        "Prefix every Redis, semantic cache, and episodic memory key with tenant_id",
+        "Never reuse prompt-cache prefixes containing customer-specific facts",
+        "Provide a 1-click tenant memory wipe for GDPR right-to-be-forgotten"
+      ],
+      "callout_label": "WATCH OUT",
+      "callout": "Semantic caching without tenant scoping will serve Customer A's answer to Customer B.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "LAYER 03 \u00b7 TOOLS & MCP",
+      "title": "Inherit User RBAC on Every Tool Call",
+      "lead": "Never execute customer-facing agents using a shared super-admin service account.",
+      "bullets": [
+        "Issue short-lived, tenant-scoped tokens inside your MCP proxy",
+        "Validate tenant ownership deterministically on every read and write",
+        "Log every tool invocation with tenant_id, user_id, and trace_id"
+      ],
+      "callout_label": "ENTERPRISE WIN",
+      "callout": "Clean storage-layer isolation shaves months off Fortune 500 security reviews.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "ARCHITECTURE CHECKLIST",
+      "title": "4 Non-Negotiables Before Enterprise Launch",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "JWT-Derived Tenant IDs",
+          "sub": "Never accept tenant_id as an LLM tool parameter"
+        },
+        {
+          "head": "Partitioned Vector Indexes",
+          "sub": "Strict tenant namespaces + pre-retrieval ACL checks"
+        },
+        {
+          "head": "Tenant-Scoped Caches",
+          "sub": "Isolated Redis, semantic cache, and episodic memory"
+        },
+        {
+          "head": "Automated Cross-Tenant Tests",
+          "sub": "CI red-team probes verifying zero data bleed"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Multi-tenant security belongs in your infrastructure and query layer\u2014never in your prompt.",
+      "sub": "Audit your vector DB, semantic cache, and MCP proxy before scaling AaaS.",
+      "tagline": "Save this checklist for your next security architecture review",
+      "accent": "#2563eb"
+    }
+  ]
+}

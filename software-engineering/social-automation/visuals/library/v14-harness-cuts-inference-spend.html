@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>How a Great Harness Cuts AI Inference Spend by 80%</title>
+<style>
+  @page {
+    size: 1080px 1350px;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    padding: 92px 86px 112px 86px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f6fa 100%);
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1.2px, transparent 1.2px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  .slide::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #2563eb 0%, #059669 100%);
+  }
+  .slide > * { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    background: var(--soft);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    margin-bottom: 34px;
+  }
+  .eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Cover */
+  .cover-title {
+    font-size: 76px;
+    line-height: 1.07;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    color: #0f172a;
+    margin-bottom: 34px;
+  }
+  .cover-sub {
+    font-size: 30px;
+    line-height: 1.48;
+    color: #475569;
+    max-width: 860px;
+    margin-bottom: 58px;
+  }
+  .cover-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .cover-pill {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .cover-meta {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 1px;
+  }
+
+  /* Content */
+  .slide-title {
+    font-size: 52px;
+    line-height: 1.14;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin-bottom: 22px;
+  }
+  .slide-lead {
+    font-size: 26px;
+    line-height: 1.45;
+    color: #475569;
+    margin-bottom: 40px;
+  }
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .bullet-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    font-size: 25px;
+    line-height: 1.42;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1.2px solid #e2e8f0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
+    padding: 24px 28px;
+    border-radius: 14px;
+  }
+  .bullet-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 6px 10px;
+    border-radius: 8px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .callout {
+    padding: 26px 30px;
+    border-radius: 14px;
+    background: var(--soft);
+    border-left: 5px solid var(--accent);
+  }
+  .callout-label {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .callout-text {
+    font-size: 23px;
+    line-height: 1.45;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  /* Summary */
+  .sum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .sum-row {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 26px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.2px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.045);
+  }
+  .sum-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 10px 14px;
+    border-radius: 10px;
+    min-width: 60px;
+    text-align: center;
+  }
+  .sum-head {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .sum-sub {
+    font-size: 19px;
+    color: #475569;
+  }
+
+  /* Closing */
+  .closing-quote {
+    font-size: 56px;
+    line-height: 1.18;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin-bottom: 34px;
+  }
+  .closing-sub {
+    font-size: 27px;
+    line-height: 1.48;
+    color: #475569;
+    margin-bottom: 50px;
+  }
+  .closing-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 20px 30px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  /* Footer (no brand signature) */
+  .slide-footer {
+    position: absolute;
+    left: 86px;
+    right: 86px;
+    bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .progress-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .pdot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: #cbd5e1;
+  }
+  .pdot.active {
+    width: 30px;
+    background: var(--accent);
+  }
+  .page-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+        <section class="slide cover" style="--accent: #059669; --soft: #ecfdf5;">
+          <div class="eyebrow"><span class="dot"></span>CTO MARGIN PLAYBOOK · HARNESS ENGINEERING</div>
+          <h1 class="cover-title">How a Great Harness Lets Smaller Models Beat Frontier LLMs</h1>
+          <p class="cover-sub">A disciplined harness lets a $0.50 model outperform an unharnessed $10 frontier model—transforming your gross margins.</p>
+          <div class="cover-card">
+            <span class="cover-pill">Swipe for the 4 cost-crushing levers  →</span>
+            <span class="cover-meta">6 SLIDES · 2 MIN READ</span>
+          </div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">01 / 06</span>
+      </div>
+    
+        </section>
+        
+
+    <section class="slide content" style="--accent: #2563eb; --soft: #eff6ff;">
+      <div class="eyebrow"><span class="dot"></span>LEVER 01 · CONTEXT HYGIENE</div>
+      <h2 class="slide-title">Progressive Disclosure Cuts Input Bloat</h2>
+      <p class="slide-lead">Dumping 40 tool schemas and a full wiki on every turn burns cash and confuses models.</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Load AGENTS.md instructions and tool schemas lazily on demand</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Truncate noisy 50KB tool logs down to clean error signals</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Compact state between phases and reset stale context windows</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">IMPACT</div>
+          <div class="callout-text">Smaller models suddenly look 2x smarter when their context isn&#x27;t buried in noise.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">02 / 06</span>
+      </div>
+    
+    </section>
+    
+
+    <section class="slide content" style="--accent: #059669; --soft: #ecfdf5;">
+      <div class="eyebrow"><span class="dot"></span>LEVER 02 · SELF-CORRECTION</div>
+      <h2 class="slide-title">Cheap Model + Deterministic Verifier Loop</h2>
+      <p class="slide-lead">Instead of paying 10x for a frontier model to get syntax right on try one, verify cheaply.</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Run a fast SLM or mid-tier model inside a strict schema/type verifier loop</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Feed deterministic error hints back so it self-repairs in 500ms</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Escalate to a frontier reasoning model only on the 15% of hard retries</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">UNIT ECONOMICS</div>
+          <div class="callout-text">Two fast verified SLM turns still cost 85% less than one frontier call.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">03 / 06</span>
+      </div>
+    
+    </section>
+    
+
+    <section class="slide content" style="--accent: #d97706; --soft: #fffbeb;">
+      <div class="eyebrow"><span class="dot"></span>LEVER 03 · BOUNDED LOOPS</div>
+      <h2 class="slide-title">Hard Step &amp; Token Ceilings Stop Spend Spikes</h2>
+      <p class="slide-lead">Unbounded retry loops are the #1 hidden COGS killer in agentic startups.</p>
+      <div class="bullets"><div class="bullet-row">
+              <span class="bullet-num">01</span>
+              <span>Enforce strict max_steps, wall-clock timeouts, and dollar caps per run</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">02</span>
+              <span>Detect identical repeated tool calls and break the loop automatically</span>
+            </div><div class="bullet-row">
+              <span class="bullet-num">03</span>
+              <span>Tag every token to a task ID and review top-5 costliest loops weekly</span>
+            </div></div>
+      
+        <div class="callout">
+          <div class="callout-label">RULE OF THUMB</div>
+          <div class="callout-text">Stop a runaway bug at $0.50 inside the harness—not at $50,000 on an invoice.</div>
+        </div>
+        
+      
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span><span class="pdot "></span></div>
+        <span class="page-num">04 / 06</span>
+      </div>
+    
+    </section>
+    
+
+        <section class="slide summary" style="--accent: #059669; --soft: #ecfdf5;">
+          <div class="eyebrow"><span class="dot"></span>MARGIN CHEATSHEET</div>
+          <h2 class="slide-title">The 4 Harness Levers for 80% AI Margins</h2>
+          <div class="sum-list"><div class="sum-row">
+                  <span class="sum-num">01</span>
+                  <div>
+                    <div class="sum-head">Progressive Disclosure</div>
+                    <div class="sum-sub">Cut input tokens 50%+ by loading rules &amp; tools on demand</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">02</span>
+                  <div>
+                    <div class="sum-head">Prompt Prefix Caching</div>
+                    <div class="sum-sub">Freeze static system prefixes to hit provider cache tiers</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">03</span>
+                  <div>
+                    <div class="sum-head">SLM + Verifier Cascade</div>
+                    <div class="sum-sub">Escalate to frontier models only when cheap verified loops fail</div>
+                  </div>
+                </div><div class="sum-row">
+                  <span class="sum-num">04</span>
+                  <div>
+                    <div class="sum-head">Offline Replay Evals</div>
+                    <div class="sum-sub">Prove a cheaper model matches accuracy in CI before switching</div>
+                  </div>
+                </div></div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span><span class="pdot "></span></div>
+        <span class="page-num">05 / 06</span>
+      </div>
+    
+        </section>
+        
+
+        <section class="slide closing" style="--accent: #2563eb; --soft: #eff6ff;">
+          <div class="eyebrow"><span class="dot"></span>THE BOTTOM LINE</div>
+          <h2 class="closing-quote">“You rent the model. You own the harness. That&#x27;s where your gross margin lives.”</h2>
+          <p class="closing-sub">Fix your harness first—then pocket every future LLM price drop as pure margin.</p>
+          <div class="closing-pill">Save this playbook for your next AI cost review</div>
+          
+      <div class="slide-footer">
+        <div class="progress-dots"><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot "></span><span class="pdot active"></span></div>
+        <span class="page-num">06 / 06</span>
+      </div>
+    
+        </section>
+        
+</body>
+</html>

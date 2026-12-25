@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-123",
+  "layout": "split_comparison",
+  "slug": "v34-ai-prototypes-vs-prds",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "10-Page PRDs vs. 30-Min Live AI Prototypes",
+  "subtitle": "Validate demand with a clickable prototype first\u2014then engineer cleanly from a crisp spec.",
+  "footer_left": "PRODUCT RULE: Vibe-code to validate demand in 30 minutes \u00b7 Engineer properly to scale",
+  "footer_right": "10X DISCOVERY",
+  "left": {
+    "badge": "SLOW DISCOVERY",
+    "title": "10-Page Static PRD",
+    "outcome": "Result: 6 Weeks Lost Building the Wrong Feature",
+    "steps": [
+      {
+        "tag": "WEEK 01",
+        "title": "Write Dense 10-Page Doc",
+        "detail": "Stakeholders skim & miss core UX gaps"
+      },
+      {
+        "tag": "WEEK 02",
+        "title": "Static Figma Wireframes",
+        "detail": "Fake data hides real workflow friction"
+      },
+      {
+        "tag": "WEEK 04",
+        "title": "2 Sprints of Full Build",
+        "detail": "Engineers build before 1 user clicks it"
+      },
+      {
+        "tag": "WEEK 06",
+        "title": "Launch & Low Adoption",
+        "detail": "Realize core assumption was flawed"
+      }
+    ]
+  },
+  "right": {
+    "badge": "AI-NATIVE DISCOVERY",
+    "title": "Live AI Prototype -> Spec",
+    "outcome": "Result: Validated Demand Before Line 1 of Prod",
+    "steps": [
+      {
+        "tag": "MIN 30",
+        "title": "Build Live AI Prototype",
+        "detail": "Interactive UI with real sample data"
+      },
+      {
+        "tag": "DAY 01",
+        "title": "Test With 5 Customers",
+        "detail": "Watch real users click & spot friction"
+      },
+      {
+        "tag": "DAY 02",
+        "title": "Write Crisp 1-Page Spec",
+        "detail": "Throw away prototype; lock domain rules"
+      },
+      {
+        "tag": "DAY 03",
+        "title": "Ship Verified Prod Code",
+        "detail": "Agents build clean, tested production code"
+      }
+    ]
+  }
+}

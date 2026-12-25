@@ -1,0 +1,52 @@
+{
+  "layout": "layered_stack",
+  "slug": "agentops-stack",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "The 5-Layer Production AgentOps Stack",
+  "subtitle": "Demos work on happy-path prompts. Production requires defense-in-depth across 5 layers.",
+  "footer_left": "LEFT RAIL: Request Execution Flow   |   RIGHT RAIL: OpenTelemetry Trace & Eval Feedback",
+  "footer_right": "ENTERPRISE READY",
+  "preview_t": 0.32,
+  "layers": [
+    {
+      "step": "LAYER 01",
+      "badge": "PERIMETER & PRIVACY",
+      "title": "Input Guardrails & PII Redaction",
+      "sub": "Blocks prompt injection and scrubs secrets before external model calls",
+      "accent": "#38bdf8",
+      "pills": ["Injection Filter", "PII Scrubber"]
+    },
+    {
+      "step": "LAYER 02",
+      "badge": "CONTROL PLANE",
+      "title": "Bounded Harness & LLM Gateway",
+      "sub": "Tiered model routing, prefix caching, step caps & failover circuits",
+      "accent": "#818cf8",
+      "pills": ["LiteLLM", "Step Caps", "Prefix Cache"]
+    },
+    {
+      "step": "LAYER 03",
+      "badge": "ACTUATION BOUNDARY",
+      "title": "Sandboxed Tools & Scoped MCP Proxy",
+      "sub": "Least-privilege RBAC, idempotency keys & HITL gates on risky writes",
+      "accent": "#a855f7",
+      "pills": ["MicroVMs", "RBAC", "HITL Gates"]
+    },
+    {
+      "step": "LAYER 04",
+      "badge": "STATE & KNOWLEDGE",
+      "title": "Multi-Tenant Memory & Hybrid RAG",
+      "sub": "Strict tenant namespaces, permission-aware retrieval & reranking",
+      "accent": "#f59e0b",
+      "pills": ["Tenant Isolation", "GraphRAG"]
+    },
+    {
+      "step": "LAYER 05",
+      "badge": "TELEMETRY & QUALITY",
+      "title": "Full-Trace Observability & CI Evals",
+      "sub": "OpenTelemetry spans, cost-per-task tracking & regression eval suites",
+      "accent": "#10b981",
+      "pills": ["OTel / Langfuse", "CI Evals", "Tokenomics"]
+    }
+  ]
+}

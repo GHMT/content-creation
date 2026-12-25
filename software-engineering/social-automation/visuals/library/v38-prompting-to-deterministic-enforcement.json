@@ -1,0 +1,36 @@
+{
+  "anchor_id": "TOPIC-132",
+  "layout": "concentric_rings",
+  "slug": "v38-prompting-to-deterministic-enforcement",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "Shift From Prompting to Enforcement",
+  "subtitle": "Stop adding ALL-CAPS rules to system prompts. Move critical invariants into the harness.",
+  "footer_left": "HARNESS TRUTH: Prompts are suggestions \u00b7 Compilers, schemas & policy engines are guarantees",
+  "footer_right": "ENFORCED BY CODE",
+  "rings": [
+    {
+      "badge": "OUTER RING \u00b7 SOFT GUIDANCE",
+      "title": "System Prompt & Skills",
+      "sub": "Style, tone, domain context & progressive instructions",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 3 \u00b7 STATIC GATES",
+      "title": "Compilers, Types & Linters",
+      "sub": "Strict JSON Schema \u00b7 TypeScript / mypy \u00b7 ArchUnit",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "RING 2 \u00b7 RUNTIME GUARDS",
+      "title": "Policy & Budget Engine",
+      "sub": "OPA rules \u00b7 Step caps \u00b7 Scoped MCP \u00b7 HITL gates",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "INNER CORE",
+      "title": "Hard Sandbox",
+      "sub": "Isolated MicroVM",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-166",
+  "layout": "decision_tree",
+  "slug": "v47-agent-ergonomic-tool-design",
+  "eyebrow": "CORE AGENTIC AI & MCP",
+  "title": "Why Your Agent Picks the Wrong Tool",
+  "subtitle": "Your LLM isn't dumb\u2014your tool surface is bloated, vague, or missing self-repair hints.",
+  "footer_left": "TOOL ERGONOMICS: 4\u20138 atomic tools with crisp docstrings beat 40 raw API wrappers",
+  "footer_right": "AGENT-READY TOOLS",
+  "questions": [
+    {
+      "badge": "AUDIT 01",
+      "text": "Does the agent see more than 10\u201312 tools?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "AUDIT 02",
+      "text": "Do two tools overlap in name or purpose?",
+      "yes_label": "YES",
+      "no_label": "NO"
+    },
+    {
+      "badge": "AUDIT 03",
+      "text": "Do errors explain how to fix invalid args?",
+      "yes_label": "NO",
+      "no_label": "YES"
+    }
+  ],
+  "outcomes": [
+    {
+      "badge": "FIX 01 \u00b7 PRUNE",
+      "title": "Scope Toolset",
+      "line1": "Lazy-load 4\u20138 tools",
+      "line2": "per task phase.",
+      "metric": "Higher selection %",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "FIX 02 \u00b7 CLARIFY",
+      "title": "Merge / Rename",
+      "line1": "State when to use",
+      "line2": "& when NOT to use.",
+      "metric": "Zero ambiguity",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "FIX 03 \u00b7 HINTS",
+      "title": "Semantic Errors",
+      "line1": "Return exact schema",
+      "line2": "hint, not raw 400.",
+      "metric": "Auto self-repair",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PRODUCTION",
+      "title": "Crisp Tool API",
+      "line1": "Atomic, typed &",
+      "line2": "self-correcting.",
+      "metric": "98%+ tool accuracy",
+      "accent": "#059669"
+    }
+  ]
+}

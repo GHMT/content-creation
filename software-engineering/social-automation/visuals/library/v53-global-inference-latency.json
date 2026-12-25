@@ -1,0 +1,64 @@
+{
+  "anchor_id": "TOPIC-194",
+  "layout": "split_comparison",
+  "slug": "v53-global-inference-latency",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "Single-Region AI vs. Global Regional Inference",
+  "subtitle": "In a 10-step agent loop, saving 300ms per round trip saves 3 full seconds\u2014and unlocks EU deals.",
+  "footer_left": "CTO ARCHITECTURE: Regional endpoints + edge SLMs fix both P95 latency and GDPR residency",
+  "footer_right": "GLOBAL LOW LATENCY",
+  "left": {
+    "badge": "SINGLE REGION",
+    "title": "US-Only Frontier Calls",
+    "outcome": "Result: Sluggish UX & Blocked EU Deals",
+    "steps": [
+      {
+        "tag": "DRAG 01",
+        "title": "Cross-Ocean Round Trips",
+        "detail": "+300ms added to every single agent turn"
+      },
+      {
+        "tag": "DRAG 02",
+        "title": "10-Step Latency Tax",
+        "detail": "3+ seconds wasted purely on network hops"
+      },
+      {
+        "tag": "DRAG 03",
+        "title": "GDPR Procurement Block",
+        "detail": "EU enterprises reject US data transit"
+      },
+      {
+        "tag": "DRAG 04",
+        "title": "One-Size Frontier Model",
+        "detail": "Slow heavy model runs trivial routing steps"
+      }
+    ]
+  },
+  "right": {
+    "badge": "REGIONAL + EDGE",
+    "title": "Geo-Routed Tiered AI",
+    "outcome": "Result: 2x Faster UX & Global Compliance",
+    "steps": [
+      {
+        "tag": "FAST 01",
+        "title": "Regional LLM Endpoints",
+        "detail": "EU data stays inside EU workers & inference"
+      },
+      {
+        "tag": "FAST 02",
+        "title": "Edge SLMs for Triage",
+        "detail": "Sub-100ms local classification & PII scrub"
+      },
+      {
+        "tag": "FAST 03",
+        "title": "Regional Prefix Cache",
+        "detail": "Hot static context cuts TTFT dramatically"
+      },
+      {
+        "tag": "FAST 04",
+        "title": "Zero-Friction Compliance",
+        "detail": "Passes GDPR & SOC2 residency checks day 1"
+      }
+    ]
+  }
+}

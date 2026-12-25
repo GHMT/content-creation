@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-069",
+  "layout": "maturity_ladder",
+  "slug": "v19-dark-factory-enterprise-reality",
+  "eyebrow": "AI SOFTWARE FACTORY",
+  "title": "Earning Autonomy: From Copilots to Factories",
+  "subtitle": "Jumping straight to a 'lights-out' Dark Factory creates silent debt. Climb step by step.",
+  "footer_left": "CTO PLAYBOOK: Build sandboxes, protected paths & holdout suites before lowering human gates",
+  "footer_right": "EARNED AUTONOMY",
+  "levels": [
+    {
+      "badge": "STAGE 01",
+      "title": "Unstructured AI IDEs",
+      "detail": "Solo devs prompt locally; inconsistent patterns & PR bottlenecks",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "STAGE 02",
+      "title": "Spec & Rules Foundation",
+      "detail": "Shared AGENTS.md, Markdown specs & strict type/lint CI gates",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "STAGE 03",
+      "title": "Sandboxed Headless PRs",
+      "detail": "Issues trigger ephemeral MicroVMs that open tested PRs async",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "STAGE 04",
+      "title": "Governed Light Factory",
+      "detail": "Protected paths + execution records + mandatory senior merge gates",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "STAGE 05",
+      "title": "Selective Dark Factory",
+      "detail": "Hidden holdout E2E + Digital Twins for bounded low-risk services",
+      "accent": "#059669"
+    }
+  ]
+}

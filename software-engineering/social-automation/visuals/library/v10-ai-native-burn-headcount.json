@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-035",
+  "layout": "pdf_carousel",
+  "slug": "v10-ai-native-burn-headcount",
+  "title": "How AI-Native Teams Redefine Startup Burn & Headcount",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR LENS \u00b7 AI-NATIVE SDLC",
+      "title": "How AI-Native Teams Redefine Startup Burn",
+      "subtitle": "A disciplined 5-engineer AI-native startup now ships the product footprint that used to require 25 engineers.",
+      "swipe_cue": "Swipe for the new capital efficiency math  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 01 \u00b7 TEAM SHAPE",
+      "title": "Small Senior Pods Beat Bloated Squads",
+      "lead": "Headcount used to signal momentum. Today, bloated headcount often signals slow legacy workflows.",
+      "bullets": [
+        "2\u20133 senior architects + coding agents eliminate heavy handoff chains",
+        "PM + Architect co-author 1-page specs and ship verified features same day",
+        "Communication overhead drops while architectural coherence rises"
+      ],
+      "callout_label": "NEW BENCHMARK",
+      "callout": "Top AI-native software startups are targeting $1M\u2013$3M+ ARR per employee.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 02 \u00b7 DILIGENCE",
+      "title": "How to Tell Real Leverage From Chaos",
+      "lead": "Shipping 3x more code with 3x more production bugs is not AI leverage\u2014it's faster debt.",
+      "bullets": [
+        "Ask for release frequency alongside production incident & rollback rates",
+        "Check for spec-first workflows, AGENTS.md rules, and automated CI gates",
+        "Verify strict static typing and architectural boundary checks in CI"
+      ],
+      "callout_label": "DILIGENCE QUESTION",
+      "callout": "Don't ask if they use AI to code. Ask how they verify and govern what AI ships.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "content",
+      "badge": "SHIFT 03 \u00b7 MOAT SHIFT",
+      "title": "When Code Is Cheap, Distribution Wins",
+      "lead": "Any competitor can replicate shallow CRUD features in a weekend with coding agents.",
+      "bullets": [
+        "Feature checklists are no longer a durable startup moat",
+        "Shallow SaaS faces 'build vs. buy' churn from enterprise internal dev teams",
+        "Winners invest saved R&D dollars into distribution, data & deep workflows"
+      ],
+      "callout_label": "PORTFOLIO PLAY",
+      "callout": "Upgrading portfolio CTOs to an AI-native SDLC can double roadmap output without a bridge round.",
+      "accent": "#059669"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "INVESTOR SUMMARY",
+      "title": "4 Signals of a True AI-Native Eng Org",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Lean Senior Density",
+          "sub": "High output per engineer without layers of middle management"
+        },
+        {
+          "head": "Spec-Driven Delivery",
+          "sub": "Executable Markdown specs instead of vague Jira backlogs"
+        },
+        {
+          "head": "4-Layer CI Safety Net",
+          "sub": "Types, fast tests, boundary linters & automated SAST"
+        },
+        {
+          "head": "Flat/Falling Bug Rates",
+          "sub": "Higher shipping speed paired with stronger production reliability"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Buying AI IDE seats is not a strategy. Redesigning the SDLC around verification is.",
+      "sub": "Look for lean teams compounding architecture, specs, and automated quality.",
+      "tagline": "Save this checklist for Seed & Series A team diligence",
+      "accent": "#2563eb"
+    }
+  ]
+}

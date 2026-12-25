@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-099",
+  "layout": "maturity_ladder",
+  "slug": "v26-enterprise-ai-coding-rollout",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "5-Step Enterprise AI Coding Rollout",
+  "subtitle": "Buying AI IDE seats without upgrading your SDLC just ships bugs faster. Follow this sequence.",
+  "footer_left": "CTO PLAYBOOK: Governance -> Repo Rules -> CI Safety Net -> Pilot Squads -> Org Scale",
+  "footer_right": "CONTROLLED ROLLOUT",
+  "levels": [
+    {
+      "badge": "STEP 01 \u00b7 PRIVACY",
+      "title": "Zero-Retention Contracts",
+      "detail": "Approve enterprise IDE vendors, secret scanning & IP rules first",
+      "accent": "#64748b"
+    },
+    {
+      "badge": "STEP 02 \u00b7 STANDARDS",
+      "title": "Shared Repo Rulesets",
+      "detail": "Commit AGENTS.md / .cursorrules encoding architecture & style",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "STEP 03 \u00b7 GUARDRAILS",
+      "title": "4-Layer Automated CI",
+      "detail": "Enforce strict types, fast unit tests, boundary lint & SAST",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "STEP 04 \u00b7 PILOT",
+      "title": "Hands-On Champion Pods",
+      "detail": "Run 2-day spec-first workshops on real repos\u2014measure cycle time",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "STEP 05 \u00b7 SCALE",
+      "title": "Self-Healing Org SDLC",
+      "detail": "Roll out internal MCP servers, AI PR bots & weekly velocity metrics",
+      "accent": "#059669"
+    }
+  ]
+}

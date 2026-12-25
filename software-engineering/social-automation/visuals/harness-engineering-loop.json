@@ -1,0 +1,83 @@
+{
+  "slug": "harness-engineering-loop",
+  "eyebrow": "HARNESS ENGINEERING",
+  "title": "The Model Is the CPU. The Harness Is the OS.",
+  "subtitle": "Most agent failures aren't model problems—they're context, tool, and verifier problems.",
+  "footer_left": "RELIABILITY FORMULA: Clean Context  ×  Ergonomic Tools  ×  Deterministic Verifiers",
+  "footer_right": "BOUNDED AUTONOMY",
+  "edge_labels": {
+    "e1": "Scoped Context",
+    "e2": "Typed Tool Call",
+    "e3": "Verify Output",
+    "e_retry": "Fail → Self-Correct",
+    "e4": "Pass → Commit"
+  },
+  "governance_title": "HARNESS CONTROL PLANE (OUTSIDE THE LLM)",
+  "governance_items": [
+    ["Bounded Autonomy", "Hard step, token & wall-clock limits"],
+    ["Context Hygiene", "Compaction & pruning stop context rot"],
+    ["Deterministic Replay", "Offline CI evals from full trajectories"]
+  ],
+  "nodes": [
+    {
+      "id": "context",
+      "step": "01",
+      "title": "Context Loader",
+      "badge": "ON-DEMAND CONTEXT",
+      "details": ["Loads AGENTS.md Lazily", "Scoped Tool Schemas", "Compacted State Only"],
+      "accent": "#38bdf8",
+      "x": 70,
+      "y": 240,
+      "w": 280,
+      "h": 180
+    },
+    {
+      "id": "model",
+      "step": "02",
+      "title": "LLM Reasoning",
+      "badge": "THE CPU (MODEL)",
+      "details": ["Plans Next Action", "Selects Scoped Tool", "Emits Strict JSON Args"],
+      "accent": "#818cf8",
+      "x": 400,
+      "y": 240,
+      "w": 280,
+      "h": 180
+    },
+    {
+      "id": "runtime",
+      "step": "03",
+      "title": "Tool Sandbox",
+      "badge": "ISOLATED RUNTIME",
+      "details": ["Ephemeral MicroVM", "Least-Privilege Proxy", "Truncates Noisy Output"],
+      "accent": "#a855f7",
+      "x": 730,
+      "y": 240,
+      "w": 280,
+      "h": 180
+    },
+    {
+      "id": "verifier",
+      "step": "04",
+      "title": "Deterministic Verifier",
+      "badge": "ZERO-PROMPT GUARDS",
+      "details": ["Compilers, Types & Schemas", "Architectural Linters", "Crisp 'Done' Predicates"],
+      "accent": "#f59e0b",
+      "x": 630,
+      "y": 555,
+      "w": 380,
+      "h": 195
+    },
+    {
+      "id": "trajectory",
+      "step": "05",
+      "title": "Trajectory & Output",
+      "badge": "RECORD + REPLAY",
+      "details": ["Logs Full Execution Trace", "Surfaces Verified Result", "Feeds CI Regression Suite"],
+      "accent": "#10b981",
+      "x": 70,
+      "y": 555,
+      "w": 340,
+      "h": 195
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "anchor_id": "TOPIC-153",
+  "layout": "maturity_ladder",
+  "slug": "v41-business-invariants-ladder",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "5 Levels of Enforcing Business Invariants in AI",
+  "subtitle": "Move critical company rules up the ladder\u2014from fragile prompts to ironclad domain code.",
+  "footer_left": "PRODUCT & ARCH RULE: If breaking a rule hurts a customer, enforce it at Level 4 or 5",
+  "footer_right": "UNBREAKABLE RULES",
+  "levels": [
+    {
+      "badge": "LEVEL 1 \u00b7 FRAGILE",
+      "title": "System Prompt Wishes",
+      "detail": "Writing 'never issue refunds over $500' in prose & hoping it obeys",
+      "accent": "#e11d48"
+    },
+    {
+      "badge": "LEVEL 2 \u00b7 REACTIVE",
+      "title": "Post-Hoc Output Filters",
+      "detail": "Regex or secondary LLM checks catching bad answers after generation",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "LEVEL 3 \u00b7 SCHEMA",
+      "title": "Typed Value Objects",
+      "detail": "Immutable Money/Email/DateRange types rejecting invalid LLM outputs",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "LEVEL 4 \u00b7 DOMAIN",
+      "title": "Aggregate State Machines",
+      "detail": "Domain entities block illegal transitions regardless of LLM output",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "LEVEL 5 \u00b7 GUARANTEED",
+      "title": "Policy Engine + Audit Log",
+      "detail": "Deterministic OPA/code invariants + immutable compliance record",
+      "accent": "#059669"
+    }
+  ]
+}

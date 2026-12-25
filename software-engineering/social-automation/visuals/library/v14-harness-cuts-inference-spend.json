@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-044",
+  "layout": "pdf_carousel",
+  "slug": "v14-harness-cuts-inference-spend",
+  "title": "How a Great Harness Cuts AI Inference Spend by 80%",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "CTO MARGIN PLAYBOOK \u00b7 HARNESS ENGINEERING",
+      "title": "How a Great Harness Lets Smaller Models Beat Frontier LLMs",
+      "subtitle": "A disciplined harness lets a $0.50 model outperform an unharnessed $10 frontier model\u2014transforming your gross margins.",
+      "swipe_cue": "Swipe for the 4 cost-crushing levers  \u2192",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "LEVER 01 \u00b7 CONTEXT HYGIENE",
+      "title": "Progressive Disclosure Cuts Input Bloat",
+      "lead": "Dumping 40 tool schemas and a full wiki on every turn burns cash and confuses models.",
+      "bullets": [
+        "Load AGENTS.md instructions and tool schemas lazily on demand",
+        "Truncate noisy 50KB tool logs down to clean error signals",
+        "Compact state between phases and reset stale context windows"
+      ],
+      "callout_label": "IMPACT",
+      "callout": "Smaller models suddenly look 2x smarter when their context isn't buried in noise.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "LEVER 02 \u00b7 SELF-CORRECTION",
+      "title": "Cheap Model + Deterministic Verifier Loop",
+      "lead": "Instead of paying 10x for a frontier model to get syntax right on try one, verify cheaply.",
+      "bullets": [
+        "Run a fast SLM or mid-tier model inside a strict schema/type verifier loop",
+        "Feed deterministic error hints back so it self-repairs in 500ms",
+        "Escalate to a frontier reasoning model only on the 15% of hard retries"
+      ],
+      "callout_label": "UNIT ECONOMICS",
+      "callout": "Two fast verified SLM turns still cost 85% less than one frontier call.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "LEVER 03 \u00b7 BOUNDED LOOPS",
+      "title": "Hard Step & Token Ceilings Stop Spend Spikes",
+      "lead": "Unbounded retry loops are the #1 hidden COGS killer in agentic startups.",
+      "bullets": [
+        "Enforce strict max_steps, wall-clock timeouts, and dollar caps per run",
+        "Detect identical repeated tool calls and break the loop automatically",
+        "Tag every token to a task ID and review top-5 costliest loops weekly"
+      ],
+      "callout_label": "RULE OF THUMB",
+      "callout": "Stop a runaway bug at $0.50 inside the harness\u2014not at $50,000 on an invoice.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "MARGIN CHEATSHEET",
+      "title": "The 4 Harness Levers for 80% AI Margins",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Progressive Disclosure",
+          "sub": "Cut input tokens 50%+ by loading rules & tools on demand"
+        },
+        {
+          "head": "Prompt Prefix Caching",
+          "sub": "Freeze static system prefixes to hit provider cache tiers"
+        },
+        {
+          "head": "SLM + Verifier Cascade",
+          "sub": "Escalate to frontier models only when cheap verified loops fail"
+        },
+        {
+          "head": "Offline Replay Evals",
+          "sub": "Prove a cheaper model matches accuracy in CI before switching"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "You rent the model. You own the harness. That's where your gross margin lives.",
+      "sub": "Fix your harness first\u2014then pocket every future LLM price drop as pure margin.",
+      "tagline": "Save this playbook for your next AI cost review",
+      "accent": "#2563eb"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-155",
+  "layout": "pdf_carousel",
+  "slug": "v42-revenue-per-employee-ai-benchmark",
+  "title": "Revenue per Employee: The New AI Startup Benchmark",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR METRICS \u00b7 AI-NATIVE SDLC",
+      "title": "Revenue per Employee: The New AI Valuation Benchmark",
+      "subtitle": "AI-native engineering and autonomous operations are rewriting SaaS efficiency from $200k to $1M\u2013$3M+ ARR per employee.",
+      "swipe_cue": "Swipe for the 4 efficiency drivers  \u2192",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "DRIVER 01 \u00b7 R&D LEVERAGE",
+      "title": "5 Spec-Driven Engineers = 25 Traditional Devs",
+      "lead": "Headcount used to scale linearly with roadmap scope. AI-native SDLC breaks that curve.",
+      "bullets": [
+        "Markdown specs + AGENTS.md rules eliminate slow alignment meetings",
+        "Parallel coding agents + self-healing CI multiply verified throughput",
+        "Lean senior teams preserve high architectural coherence"
+      ],
+      "callout_label": "BENCHMARK",
+      "callout": "Compare ARR/employee and features shipped per engineer\u2014not total headcount.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "DRIVER 02 \u00b7 AUTONOMOUS OPS",
+      "title": "Support, Onboarding & QA Scale Sub-Linearly",
+      "lead": "Traditional SaaS needed huge support and CS armies to scale past $20M ARR.",
+      "bullets": [
+        "Agent-readable docs and RAG resolve 70%+ of L1/L2 support automatically",
+        "Holdout E2E suites and AI review bots replace manual QA bottlenecks",
+        "Internal MCP catalogs automate finance, enrichment, and CRM hygiene"
+      ],
+      "callout_label": "MARGIN IMPACT",
+      "callout": "Free cash flow inflects years earlier than in 2015\u20132021 SaaS cohorts.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "DRIVER 03 \u00b7 WATCH OUT",
+      "title": "High ARR/Employee Must Still Be Sustainable",
+      "lead": "Check that efficiency comes from systems\u2014not founder heroics or hidden technical debt.",
+      "bullets": [
+        "Verify automated CI testing and low production incident rates",
+        "Inspect true gross margins after LLM inference & vector DB costs",
+        "Confirm onboarding customer #50 doesn't require bespoke consulting"
+      ],
+      "callout_label": "DILIGENCE RULE",
+      "callout": "Sustainable leverage = high ARR/employee + >75% gross margin + low churn.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "VALUATION LENS",
+      "title": "4 Questions to Test True Capital Efficiency",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "ARR per Employee Trajectory",
+          "sub": "Is revenue scaling 3x\u20135x faster than headcount?"
+        },
+        {
+          "head": "R&D % of Revenue",
+          "sub": "Are spec-driven workflows compressing R&D burn?"
+        },
+        {
+          "head": "True AI Gross Margin",
+          "sub": "Are inference & observability included cleanly in COGS?"
+        },
+        {
+          "head": "Incident & Churn Stability",
+          "sub": "Is lean speed preserving enterprise-grade reliability?"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "In the AI era, bloated headcount doesn't signal momentum\u2014it signals un-automated workflows.",
+      "sub": "Back lean, high-agency teams turning architecture and AI into compounding leverage.",
+      "tagline": "Save this benchmark for growth & Series A evaluations",
+      "accent": "#2563eb"
+    }
+  ]
+}

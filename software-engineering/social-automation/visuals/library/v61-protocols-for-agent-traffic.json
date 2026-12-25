@@ -1,0 +1,56 @@
+{
+  "anchor_id": "TOPIC-226",
+  "layout": "hub_and_spoke",
+  "slug": "v61-protocols-for-agent-traffic",
+  "eyebrow": "DISTRIBUTED SYSTEMS & SCALE FOR AI",
+  "title": "Choosing the Right Protocol for Agent Traffic",
+  "subtitle": "Match the transport to the latency profile\u2014never force a 2-minute agent over sync REST.",
+  "ring_label": "API GATEWAY & PROTOCOL ROUTING LAYER",
+  "footer_left": "SYSTEMS RULE: SSE at the UI edge \u00b7 gRPC for fast internal retrieval \u00b7 Queues for agent jobs",
+  "footer_right": "PROTOCOL FIT",
+  "hub": {
+    "badge": "EDGE & ROUTER",
+    "title": "Agent Gateway",
+    "sub1": "Token Quotas & Auth Scopes",
+    "sub2": "Routes by Latency Profile",
+    "accent": "#2563eb"
+  },
+  "spokes": [
+    {
+      "badge": "USER STREAM",
+      "title": "SSE / WebSockets",
+      "sub": "Live Tokens & Progress",
+      "accent": "#059669"
+    },
+    {
+      "badge": "INTERNAL FAST",
+      "title": "gRPC",
+      "sub": "Embeddings & Retrieval",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "LONG JOBS",
+      "title": "Kafka / Temporal",
+      "sub": "Async Multi-Step Runs",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "TOOL LAYER",
+      "title": "Stateless MCP",
+      "sub": "Scoped HTTP Tool Calls",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "PUBLIC CRUD",
+      "title": "OpenAPI REST",
+      "sub": "Cacheable External APIs",
+      "accent": "#059669"
+    },
+    {
+      "badge": "CROSS-ORG",
+      "title": "A2A Protocol",
+      "sub": "External Agent Handoffs",
+      "accent": "#2563eb"
+    }
+  ]
+}

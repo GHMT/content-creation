@@ -1,0 +1,34 @@
+{
+  "layout": "split_comparison",
+  "slug": "saas-vs-aaas",
+  "eyebrow": "SAAS TO AAAS & MULTI-AGENT",
+  "title": "From SaaS Dashboards to AaaS Outcomes",
+  "subtitle": "Traditional SaaS sells tools for humans to click. AaaS sells finished work with a review gate.",
+  "footer_left": "BUSINESS MODEL SHIFT: Per-Seat Software Spend  →  Outcome-Based Labor Spend",
+  "footer_right": "SYSTEM OF ACTION",
+  "preview_t": 0.35,
+  "left": {
+    "badge": "LEGACY MODEL",
+    "title": "Traditional SaaS",
+    "accent": "#f43f5e",
+    "outcome": "Result: Per-Seat Ceiling & Manual Bottleneck",
+    "steps": [
+      { "tag": "STEP 01", "title": "Human Opens 6 Tabs", "detail": "Manually hunts across CRM, email & docs" },
+      { "tag": "STEP 02", "title": "Clicks 40 UI Buttons", "detail": "Copies data between rigid form fields" },
+      { "tag": "STEP 03", "title": "Manual QA & Follow-Up", "detail": "Errors slip through under high volume" },
+      { "tag": "STEP 04", "title": "Linear Headcount Scale", "detail": "More customers = hire more operators" }
+    ]
+  },
+  "right": {
+    "badge": "AGENTIC MODEL",
+    "title": "Agents as a Service (AaaS)",
+    "accent": "#10b981",
+    "outcome": "Result: Autonomous Scale & 130%+ NDR",
+    "steps": [
+      { "tag": "STEP 01", "title": "Domain Event Trigger", "detail": "Ticket, invoice or lead starts async job" },
+      { "tag": "STEP 02", "title": "Autonomous Execution", "detail": "Agent queries MCP tools & drafts outcome" },
+      { "tag": "STEP 03", "title": "1-Click HITL Approval", "detail": "Humans review only high-risk exceptions" },
+      { "tag": "STEP 04", "title": "Compounding Memory", "detail": "Agent improves every month per tenant" }
+    ]
+  }
+}

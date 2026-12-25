@@ -1,0 +1,119 @@
+{
+  "anchor_id": "TOPIC-016",
+  "layout": "pipeline_loop",
+  "slug": "v08-agent-trace-observability",
+  "eyebrow": "AGENTOPS, SECURITY & TOKENOMICS",
+  "title": "Full-Trace Observability for AI Agents",
+  "subtitle": "Debugging multi-step agents with plain logs is like debugging microservices with print().",
+  "footer_left": "STACK: OpenTelemetry Trace IDs  \u00b7  Langfuse / Arize Spans  \u00b7  Cost-per-Task Tagging",
+  "footer_right": "FULL TRACEABILITY",
+  "edge_labels": {
+    "e1": "Attach Trace ID",
+    "e2": "Log Prompt Span",
+    "e3": "Capture Tool I/O",
+    "e_retry": "Drift \u2192 Golden Eval",
+    "e4": "Tag Cost & SLO"
+  },
+  "governance_title": "WHAT EVERY AGENT TRACE MUST CAPTURE",
+  "governance_items": [
+    [
+      "Prompt & Model Version",
+      "Exact snapshot ID + pinned template"
+    ],
+    [
+      "Tool Payloads & Latency",
+      "Inputs, outputs, retries & P95 spans"
+    ],
+    [
+      "Unit Economics Tag",
+      "Input/cached/output tokens per task"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "step": "01",
+      "badge": "ENTRY",
+      "title": "User Request",
+      "details": [
+        "Assign OTel Trace ID",
+        "Tag Tenant & Task",
+        "Start Wall Clock"
+      ],
+      "accent": "#2563eb",
+      "icon": "doc",
+      "x": 70,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n2",
+      "step": "02",
+      "badge": "LLM SPAN",
+      "title": "Reasoning Turn",
+      "details": [
+        "Log Model & Temp",
+        "Capture Token Usage",
+        "Record Prompt Hash"
+      ],
+      "accent": "#2563eb",
+      "icon": "graph",
+      "x": 400,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n3",
+      "step": "03",
+      "badge": "TOOL SPAN",
+      "title": "MCP / API Call",
+      "details": [
+        "Scrub PII & Secrets",
+        "Log Args & Latency",
+        "Capture Error Code"
+      ],
+      "accent": "#2563eb",
+      "icon": "box",
+      "x": 730,
+      "y": 238,
+      "w": 280,
+      "h": 182
+    },
+    {
+      "id": "n4",
+      "step": "04",
+      "badge": "EVAL ENGINE",
+      "title": "Online Scoring",
+      "details": [
+        "Check Tool Precision",
+        "Flag Cost Spikes",
+        "Detect Silent Drift"
+      ],
+      "accent": "#d97706",
+      "icon": "shield",
+      "x": 630,
+      "y": 550,
+      "w": 380,
+      "h": 196
+    },
+    {
+      "id": "n5",
+      "step": "05",
+      "badge": "DASHBOARD",
+      "title": "Replay & Alert",
+      "details": [
+        "1-Click Trace Tree",
+        "Export to CI Evals",
+        "Per-Tenant ROI"
+      ],
+      "accent": "#059669",
+      "icon": "rocket",
+      "x": 70,
+      "y": 550,
+      "w": 340,
+      "h": 196
+    }
+  ]
+}

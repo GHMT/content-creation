@@ -1,0 +1,90 @@
+{
+  "anchor_id": "TOPIC-065",
+  "layout": "pdf_carousel",
+  "slug": "v17-spot-fragile-ai-architecture",
+  "title": "How to Spot Fragile Architecture in an AI Pitch",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "INVESTOR DILIGENCE \u00b7 CLEAN ARCHITECTURE",
+      "title": "How to Spot Fragile Architecture in an AI Pitch",
+      "subtitle": "One 10-minute architectural audit separates defensible vertical AI platforms from brittle prompt wrappers.",
+      "swipe_cue": "Swipe for the 4 diligence checks  \u2192",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 01 \u00b7 SWAP SPEED",
+      "title": "The 24-Hour Model Swap Test",
+      "lead": "Ask: 'If your primary LLM doubles prices or goes down tomorrow, how long to switch?'",
+      "bullets": [
+        "Under 1 day: Clean hexagonal ports + gateway = strong engineering DNA",
+        "Weeks of rewrite: Hardcoded vendor SDKs leaked into core business logic",
+        "Model-agnostic startups capture every future foundation price drop"
+      ],
+      "callout_label": "SIGNAL",
+      "callout": "Tightly coupled wrappers lose pricing power the moment model labs shift.",
+      "accent": "#2563eb"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 02 \u00b7 REAL IP",
+      "title": "Domain Ontologies vs. Disposable Prompts",
+      "lead": "If a better system prompt next quarter replicates the product, it's a feature\u2014not a moat.",
+      "bullets": [
+        "Look for structured domain models, business invariants & stateful workflows",
+        "Verify deterministic rules enforce compliance, math, and policy outside the LLM",
+        "Check whether customer state creates System-of-Record switching costs"
+      ],
+      "callout_label": "MOAT CHECK",
+      "callout": "Chat history has zero lock-in. Structured domain state has 10-year retention.",
+      "accent": "#059669"
+    },
+    {
+      "type": "content",
+      "badge": "CHECK 03 \u00b7 DEBT CLIFF",
+      "title": "Vibe-Coded MVP vs. Series-A Readiness",
+      "lead": "Fast prototyping wins Demo Day; modular boundaries win post-Series A scaling.",
+      "bullets": [
+        "Verify automated unit tests run in milliseconds without mocking live LLMs",
+        "Check for clear Bounded Contexts instead of one giant shared schema",
+        "Ensure architectural fitness functions stop AI coding drift in CI"
+      ],
+      "callout_label": "CAPITAL EFFICIENCY",
+      "callout": "Clean modular codebases let 6 engineers out-ship a 30-person spaghetti org.",
+      "accent": "#d97706"
+    },
+    {
+      "type": "summary",
+      "eyebrow": "DILIGENCE SCORECARD",
+      "title": "4 Architecture Signals of Durable AI Winners",
+      "accent": "#059669",
+      "items": [
+        {
+          "head": "Model-Agnostic Ports",
+          "sub": "Swap LLM providers in hours with zero domain rewrite"
+        },
+        {
+          "head": "Deterministic Core Rules",
+          "sub": "Compliance & invariants enforced in code, not prompts"
+        },
+        {
+          "head": "Domain Ontology & State",
+          "sub": "Structured customer state that compounds switching costs"
+        },
+        {
+          "head": "Fast Automated Verification",
+          "sub": "Pure domain tests + CI evals protecting release speed"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "eyebrow": "THE BOTTOM LINE",
+      "quote": "Production AI is 80% classical software architecture and 20% model calls.",
+      "sub": "Back founders who treat foundation models as replaceable adapters around a rock-solid domain.",
+      "tagline": "Save this scorecard for your next AI technical diligence",
+      "accent": "#2563eb"
+    }
+  ]
+}

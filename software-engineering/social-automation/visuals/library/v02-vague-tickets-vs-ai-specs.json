@@ -1,0 +1,66 @@
+{
+  "anchor_id": "TOPIC-003",
+  "layout": "cheatsheet_grid",
+  "slug": "v02-vague-tickets-vs-ai-specs",
+  "eyebrow": "AI-NATIVE SDLC",
+  "title": "6 Spec Upgrades That Stop AI Bugs",
+  "subtitle": "Vague Jira tickets force coding agents to guess. Lock down these 6 blocks first.",
+  "footer_left": "RULE: Every unanswered product question becomes an assumption an AI agent invents",
+  "footer_right": "SPEC-FIRST SDLC",
+  "cards": [
+    {
+      "badge": "BLOCK 01 \u00b7 INTENT",
+      "title": "Exact User & Trigger",
+      "line1": "Name the actor, starting state, and",
+      "line2": "exact event that initiates the flow.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Wrong permissions & missing auth checks",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "BLOCK 02 \u00b7 SCOPE",
+      "title": "Out-of-Scope Fence",
+      "line1": "Explicitly list what the agent must",
+      "line2": "NOT refactor, rename, or touch.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Unwanted 30-file diff sprawl",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "BLOCK 03 \u00b7 DATA",
+      "title": "Typed I/O Contracts",
+      "line1": "Provide exact JSON schemas, field",
+      "line2": "types, nullability & error codes.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Hallucinated fields & broken APIs",
+      "accent": "#2563eb"
+    },
+    {
+      "badge": "BLOCK 04 \u00b7 EDGES",
+      "title": "5-Row Edge Table",
+      "line1": "Empty state, timeout, invalid input,",
+      "line2": "duplicate click & denied access.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Polished happy-path-only bugs",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "BLOCK 05 \u00b7 RULES",
+      "title": "Business Invariants",
+      "line1": "State hard limits (caps, quotas, SLAs)",
+      "line2": "that must live in deterministic code.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Silent policy violations in prod",
+      "accent": "#d97706"
+    },
+    {
+      "badge": "BLOCK 06 \u00b7 DONE",
+      "title": "Executable Criteria",
+      "line1": "Given/When/Then scenarios an agent",
+      "line2": "can verify automatically in CI.",
+      "pill_label": "PREVENTS",
+      "pill_text": "Endless chat ping-pong & rework",
+      "accent": "#059669"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "anchor_id": "TOPIC-097",
+  "layout": "layered_stack",
+  "slug": "v25-anti-corruption-layer-ai",
+  "eyebrow": "CLEAN ARCHITECTURE & DDD FOR AI",
+  "title": "Anti-Corruption Layers for Legacy APIs + AI",
+  "subtitle": "Never expose cryptic legacy SOAP/SQL schemas to an LLM\u2014translate them cleanly first.",
+  "footer_left": "DDD PATTERN: An Anti-Corruption Layer (ACL) shields agents from messy legacy models",
+  "footer_right": "ZERO SCHEMA HALLUCINATION",
+  "layers": [
+    {
+      "step": "TIER 01",
+      "badge": "AI CALLER",
+      "title": "Autonomous Agent / MCP Client",
+      "sub": "Sees crisp, domain-aligned tool names and plain English descriptions",
+      "accent": "#2563eb",
+      "pills": [
+        "Clean Schema",
+        "Ubiquitous Terms"
+      ]
+    },
+    {
+      "step": "TIER 02",
+      "badge": "CONTRACT GATE",
+      "title": "Typed Validation & Idempotency",
+      "sub": "Rejects malformed LLM args with actionable self-repair hints",
+      "accent": "#2563eb",
+      "pills": [
+        "Zod / Pydantic",
+        "Idempotency"
+      ]
+    },
+    {
+      "step": "TIER 03",
+      "badge": "THE ACL",
+      "title": "Anti-Corruption Translation Layer",
+      "sub": "Maps clean domain DTOs to cryptic legacy codes (e.g. CUST_FLG_04)",
+      "accent": "#d97706",
+      "pills": [
+        "DTO Mapper",
+        "Error Normalizer"
+      ]
+    },
+    {
+      "step": "TIER 04",
+      "badge": "RESILIENCY",
+      "title": "Rate Limits, Retries & Circuit Breaker",
+      "sub": "Protects fragile legacy backends from parallel agent traffic spikes",
+      "accent": "#059669",
+      "pills": [
+        "Bulkhead",
+        "Backpressure"
+      ]
+    },
+    {
+      "step": "TIER 05",
+      "badge": "LEGACY SYSTEM",
+      "title": "ERP, Mainframe or Monolith DB",
+      "sub": "Stays untouched & safe\u2014zero risky big-bang rewrite required",
+      "accent": "#64748b",
+      "pills": [
+        "SOAP / REST",
+        "Legacy SQL"
+      ]
+    }
+  ]
+}
