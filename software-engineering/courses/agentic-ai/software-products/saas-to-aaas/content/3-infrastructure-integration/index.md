@@ -19,15 +19,19 @@ This chapter covers the technical plumbing of agentic platforms: standardizing t
     - **Declarative HTML API**: Annotating standard `<form>` elements (`toolname`, `tooldescription`) so browsers automatically expose form actions as agent tools.
 *   **Best Practice**: Use WebMCP when the agent operates alongside a logged-in user in the browser (inheriting cookies, session state, and permissions automatically), and reserve Backend MCP servers for headless, background, or server-to-server agent workflows.
 
-### 3. AEO (AI Engine Optimization) & Agentic Discovery
-*   **Concept**: Evolving from traditional SEO (ranking for human clicks) to making your product, pricing, APIs, and documentation legible, retrievable, and citable by AI answer engines (ChatGPT, Perplexity, Claude, Gemini) and autonomous research/buying agents.
-*   **Machine-Readable Discovery Manifests**:
+### 3. AEO vs. AX (AI Engine Optimization & Agent Experience)
+*   **The New SEO vs. UX/DX**:
+    - **AEO (AI Engine Optimization — Discovery)**: Making your product, pricing, APIs, and documentation legible, retrievable, and citable by AI answer engines (ChatGPT, Perplexity, Claude, Gemini) and autonomous agents.
+    - **AX (Agent Experience — Usability & Execution)**: Designing how reliably, cheaply, and deterministically an AI agent can authenticate, operate, recover from errors, and complete tasks once it arrives. *Great AEO with poor AX means agents find your product, hit friction, and immediately route the user to a competitor.*
+*   **AEO — Machine-Readable Discovery Manifests**:
     - **`llms.txt` / `llms-full.txt`**: Concise, Markdown-formatted site/docs indexes curated specifically for LLM ingestion.
     - **`JSON-LD` / Schema.org**: Embedded structured entities (products, pricing, FAQs, APIs) for deterministic semantic extraction.
     - **`/.well-known/ai-catalog.json`**: Domain-level inventory listing the MCP servers, A2A cards, APIs, and skills a service exposes.
     - **`/.well-known/ard.json` (Agentic Resource Discovery)**: Search-ready manifest (`representativeQueries`) enabling agent harnesses to discover and load tools dynamically via progressive disclosure.
-    - **`/.well-known/poppy.json` (Personal Agent Protocol)**: Declares organization identity, OAuth issuers, permitted scopes, safety/reversibility hints, and links to commerce protocols (e.g., UCP) for personal agents acting on a user's behalf.
-*   **Crawler & Rendering Hygiene**: Supporting Markdown content negotiation (`Accept: text/markdown`), avoiding JS-only rendering traps, configuring `robots.txt` / WAF rules to distinguish *model-training crawlers* from *live retrieval fetchers*, and tracking **Share of Model** / citation visibility.
+    - **Crawler & Rendering Hygiene**: Supporting Markdown content negotiation (`Accept: text/markdown`), avoiding JS-only rendering traps, distinguishing *model-training crawlers* from *live retrieval fetchers* in `robots.txt` / WAFs, and tracking **Share of Model**.
+*   **AX — Designing Frictionless Agent Surfaces**:
+    - **`/.well-known/poppy.json` (Personal Agent Protocol)** & **`auth.md`**: Declaring OAuth issuers, permitted scopes, safety/reversibility hints, and clean machine-readable auth handshakes without CAPTCHAs or human-only login walls.
+    - **Agent-Ergonomic Interfaces**: Clean MCP/WebMCP/OpenAPI schemas, `--json` CLI outputs, low-token concise responses (no noisy HTML dumps), idempotency keys, dry-run/preview modes, and **actionable error messages** that tell the agent exactly how to self-correct.
 
 ### 4. Open Agent Interoperability: NLWeb, A2A & `auth.md`
 *   **NLWeb (Natural Language Web)**: Open protocol (introduced by Microsoft) turning any website into a conversational, queryable `/ask` endpoint (and MCP server) backed by Schema.org structured data so agents can query sites in natural language and receive structured JSON.

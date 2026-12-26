@@ -38,7 +38,7 @@ graph TD
 
 ### 🎓 Courses
 *   **[Flagship Masterclass]** **[The Modern Software Architect: Master Curriculum](courses/master-course-curriculum.md)**
-    *   *Description*: A unified 24-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Harness Engineering, AI Software Factories, Agentic AI, MCP/WebMCP, Agentic Frontend UI (AG-UI/A2UI/OpenUI/MCP Apps), Agentic Commerce (ACP/UCP/AP2/MPP), Personal AI Agents, the AI-Native SDLC, and AI Technical Due Diligence.
+    *   *Description*: A unified 25-section masterclass connecting Clean Architecture, DDD, Microservices, and Systems Design with Harness Engineering, AI Software Factories, Agentic AI, MCP/WebMCP, Agentic Frontend UI (AG-UI/A2UI/OpenUI/MCP Apps), Agentic Commerce (ACP/UCP/AP2/MPP), Personal AI Agents, Agent Guardrails, the AI-Native SDLC, and AI Technical Due Diligence.
     *   *Status*: 📋 Master Program Defined
 *   **[Active]** **[Harness Engineering: Designing Reliable Agent Runtimes](courses/agentic-ai/harness-engineering/content/index.md)**
     *   *Description*: The shared foundational discipline of building the execution environment around any LLM—covering context engineering & compaction, bounded execution loops, tool sandboxing, deterministic verification loops, and trajectory replay harnesses.
